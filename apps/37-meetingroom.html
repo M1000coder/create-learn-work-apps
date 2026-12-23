@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Meetings that end with decisions: timed agenda, live notes, action items with owners, and clean minutes export.">
+<title>MeetingRoom — free, offline, local-first</title>
+<style>:root{--bg:#f7fee7;--surface:#ffffff;--ink:#26330c;--muted:#66744a;--accent:#4d7c0f;--on:#ffffff;--line:#e0ecc2;--font:'Palatino Linotype',Palatino,Georgia,serif;--radius:18px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);line-height:1.5}
+a{color:var(--accent)}button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:4px}
+.skip{position:absolute;left:-999px}.skip:focus{left:12px;top:12px;background:var(--surface);padding:8px 14px;z-index:9}
+.shell{max-width:1180px;margin:0 auto;padding:20px 16px 48px}
+header.top{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;padding:18px 0 14px;border-bottom:2px solid var(--line)}
+.brand{display:flex;gap:14px;align-items:center;min-width:0}
+.mark{width:52px;height:52px;flex:0 0 52px;background:var(--accent);color:var(--on);display:grid;place-items:center;font-weight:800;font-size:22px;border-radius:var(--radius)}
+.mark.diamond{transform:rotate(45deg);border-radius:10px}.mark.diamond span{transform:rotate(-45deg)}
+.mark.circle{border-radius:50%}.mark.square{border-radius:4px}
+h1{font-size:clamp(26px,4.5vw,40px);line-height:1.05;margin:0;letter-spacing:-.02em}
+.tag{color:var(--muted);margin:4px 0 0;max-width:56ch}
+.cat{font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+.toolbar{display:flex;flex-wrap:wrap;gap:8px}
+.btn{background:var(--accent);color:var(--on);border:2px solid var(--accent);border-radius:var(--radius);padding:9px 15px;font-weight:700;cursor:pointer;min-height:44px}
+.btn:hover{filter:brightness(1.08)}.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn.small{padding:6px 11px;min-height:38px;font-size:14px}.btn.danger{background:transparent;color:#c62828;border-color:#e5b4b4}
+main{padding-top:20px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:16px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}.grid-side{display:grid;grid-template-columns:340px 1fr;gap:16px;align-items:start}
+@media(max-width:820px){.grid2,.grid-side{grid-template-columns:1fr}}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px;box-shadow:0 1px 3px rgba(0,0,0,.06)}
+.card h2{margin:0 0 10px;font-size:19px}.card h3{margin:16px 0 8px;font-size:16px}
+label{display:block;font-weight:650;font-size:14px;margin:12px 0 5px}
+input[type=text],input[type=number],input[type=date],input[type=email],input[type=search],input[type=time],select,textarea{width:100%;background:var(--bg);border:1px solid var(--line);border-radius:calc(var(--radius)*.7);padding:10px 12px;min-height:44px}
+textarea{min-height:110px;resize:vertical}.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.row>*{flex:1}.row>.btn{flex:0 0 auto}
+.stat{font-size:30px;font-weight:800;line-height:1.1}.muted{color:var(--muted)}.small{font-size:13px}
+.pill{display:inline-block;padding:2px 10px;border:1px solid var(--line);border-radius:999px;font-size:12px;font-weight:700}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+ul.clean{list-style:none;padding:0;margin:0}ul.clean li{padding:9px 0;border-bottom:1px solid var(--line)}
+.bar{height:12px;background:var(--bg);border:1px solid var(--line);border-radius:999px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--accent)}
+canvas.stage{width:100%;height:auto;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius)}
+pre.out{background:var(--bg);border:1px solid var(--line);border-radius:calc(var(--radius)*.7);padding:12px;overflow:auto;white-space:pre-wrap;word-break:break-word;font-size:13px}
+footer{margin-top:28px;color:var(--muted);font-size:13px;border-top:1px solid var(--line);padding-top:14px}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(80px);background:var(--ink);color:var(--bg);padding:11px 18px;border-radius:999px;font-weight:700;transition:transform .25s;z-index:20;max-width:92vw;text-align:center}
+.toast.show{transform:translateX(-50%)}
+body.layout-side .shell{max-width:1240px}body.layout-center .shell{max-width:880px}
+body.layout-center header.top{flex-direction:column;text-align:center;justify-content:center}
+body.layout-center .brand{flex-direction:column;text-align:center}
+@media print{.toolbar,.no-print{display:none!important}body{background:#fff}.card{box-shadow:none;break-inside:avoid}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body class="layout-top">
+<a class="skip" href="#main">Skip to main content</a>
+<div class="shell">
+<header class="top">
+  <div class="brand">
+    <div class="mark " aria-hidden="true"><span>M</span></div>
+    <div><div class="cat">Work · Meetings · Wave 2</div>
+    <h1>MeetingRoom</h1><p class="tag">Meetings that end with decisions: timed agenda, live notes, action items with owners, and clean minutes export.</p></div>
+  </div>
+  <nav class="toolbar" aria-label="Data tools">
+    <button class="btn ghost" id="btn-export" type="button">Export JSON</button>
+    <button class="btn ghost" id="btn-import" type="button">Import</button>
+    <input type="file" id="file-import" accept="application/json" hidden aria-label="Import JSON file">
+    <button class="btn ghost" id="btn-reset" type="button">Reset</button>
+  </nav>
+</header>
+<main id="main">
+<div class="grid2"><section class="card"><h2>Meeting</h2>
+ <label>Title<input id="title" type="text"></label>
+ <div class="row"><label>Attendees (count)<input id="people" type="number" min="1"></label>
+ <label>Avg hourly cost €<input id="rate" type="number" min="0"></label></div>
+ <div class="row"><span class="stat" id="clock">00:00</span>
+ <button class="btn" id="start">Start</button><button class="btn ghost" id="reset-t">Reset</button></div>
+ <p class="small" id="cost"></p>
+ <h3>Agenda</h3><div id="agenda"></div>
+ <div class="row"><input id="newitem" type="text" placeholder="Agenda item" aria-label="Agenda item">
+ <input id="newmins" type="number" value="10" min="1" style="max-width:90px" aria-label="Minutes">
+ <button class="btn" id="additem">Add</button></div></section>
+ <section class="card"><h2>Decisions &amp; actions</h2>
+ <label>Decision made<input id="decision" type="text"></label>
+ <button class="btn ghost" id="adddec">Log decision</button><ul class="clean" id="decisions"></ul>
+ <h3>Action items</h3><div class="row"><label style="flex:2">Task<input id="task" type="text"></label>
+ <label>Owner<input id="owner" type="text"></label>
+ <label>Due<input id="due" type="date"></label></div>
+ <button class="btn ghost" id="addaction">Add action</button><div id="actions"></div>
+ <h3>Notes</h3><label for="notes">Discussion notes</label><textarea id="notes"></textarea>
+ <button class="btn" id="minutes">Download minutes (.md)</button></section></div>
+<section class="card" style="margin-top:16px" aria-labelledby="about-h">
+  <h2 id="about-h">What this app really does</h2>
+  <div class="grid2"><ul class="clean"><li>Agenda items with minute budgets and a running timer</li><li>Decisions log separate from discussion notes</li><li>Action items with owner + due date, carried to a checklist</li><li>Meeting cost calculator (people × rate × time) — eye-opening</li><li>Export minutes as Markdown</li></ul>
+  <div><p class="muted">Facilitation aid for one device; no video, recording or shared live editing.</p>
+  <p class="small muted">Free &amp; open source (MIT). Works offline from a single file (<code>file://</code>).
+  Your data never leaves this browser: it is kept in <code>localStorage</code> under
+  <code>meetingroom-v1</code>. Export regularly — clearing browser data erases it. Press Ctrl/Cmd+S to save.</p></div></div>
+</section>
+</main>
+<footer>MeetingRoom · single-file local-first app · no account, no tracking, no paid tier.</footer>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+"use strict";
+const KEY="meetingroom-v1";
+const Core=(()=>{
+
+function agendaMinutes(agenda){return agenda.reduce((a,i)=>a+i.mins,0)}
+function meetingCost(people,rate,minutes){return Math.round(people*rate*minutes/60*100)/100}
+function minutesMarkdown(s){return `# ${s.title}\n\nAttendees: ${s.people} · Planned: ${agendaMinutes(s.agenda)} min\n\n`+
+ `## Agenda\n${s.agenda.map(i=>`- [${i.done?"x":" "}] ${i.text} (${i.mins} min)`).join("\n")}\n\n`+
+ `## Decisions\n${s.decisions.map(d=>"- "+d).join("\n")||"- (none)"}\n\n`+
+ `## Action items\n${s.actions.map(a=>`- [${a.done?"x":" "}] ${a.task} — @${a.owner} by ${a.due}`).join("\n")||"- (none)"}\n\n`+
+ `## Notes\n${s.notes||""}\n`}
+function sample(){return{title:"Harbour film — weekly sync",people:4,rate:45,notes:"",
+ agenda:[{id:"a1",text:"Review rough cut",mins:20,done:false},
+         {id:"a2",text:"Sound mix feedback",mins:10,done:false},
+         {id:"a3",text:"Release plan",mins:10,done:false}],
+ decisions:["Release on the first Friday of next month"],
+ actions:[{id:"x1",task:"Export final subtitles",owner:"Mara",due:new Date(Date.now()+4*86400000).toISOString().slice(0,10),done:false}]}}
+function test(){const s=sample();
+ return agendaMinutes(s.agenda)===40&&meetingCost(4,45,60)===180
+ &&minutesMarkdown(s).includes("## Decisions")&&minutesMarkdown(s).includes("@Mara")}
+return{agendaMinutes,meetingCost,minutesMarkdown,sample,test};
+
+})();
+if(typeof module!=="undefined")module.exports=Core;
+if(typeof document!=="undefined"){
+
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const fmt=(n,d=2)=>Number(n||0).toLocaleString(undefined,{maximumFractionDigits:d});
+let S; try{S=JSON.parse(localStorage.getItem(KEY))||Core.sample()}catch(e){S=Core.sample()}
+if(!S||typeof S!=="object")S=Core.sample();
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){toast("Storage full — export your data")}}
+function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("show");clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove("show"),2600)}
+function download(name,text,type="application/json"){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),800)}
+$("#btn-export").onclick=()=>download(KEY+".json",JSON.stringify(S,null,2));
+$("#btn-import").onclick=()=>$("#file-import").click();
+$("#file-import").onchange=e=>{const f=e.target.files[0];if(!f)return;f.text().then(t=>{try{const d=JSON.parse(t);if(!d||typeof d!=="object")throw 0;S=d;save();render();toast("Imported ✓")}catch(_){toast("Invalid JSON file")}})};
+$("#btn-reset").onclick=()=>{if(confirm("Reset this app to its sample data?")){S=Core.sample();save();render();toast("Reset done")}};
+document.addEventListener("keydown",e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="s"){e.preventDefault();save();toast("Saved locally ✓")}});
+
+
+let timer=null,elapsed=0;
+function fmtClock(s){return String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0")}
+function render(){$("#title").value=S.title;$("#people").value=S.people;$("#rate").value=S.rate;
+ if($("#notes").value!==S.notes)$("#notes").value=S.notes;
+ const planned=Core.agendaMinutes(S.agenda);
+ $("#cost").innerHTML=`Planned <strong>${planned} min</strong> · estimated cost at plan: <strong>€${Core.meetingCost(S.people,S.rate,planned)}</strong>
+ ${elapsed?` · so far: <strong>€${Core.meetingCost(S.people,S.rate,elapsed/60)}</strong>`:""}`;
+ $("#agenda").innerHTML="<ul class='clean'>"+S.agenda.map(i=>`<li class="row">
+  <input type="checkbox" data-agenda="${i.id}" ${i.done?"checked":""} style="flex:0" aria-label="Done: ${esc(i.text)}">
+  <span style="flex:2;${i.done?"text-decoration:line-through":""}">${esc(i.text)}</span>
+  <span class="pill">${i.mins} min</span>
+  <button class="btn danger small" data-delagenda="${i.id}" aria-label="Delete agenda item">✕</button></li>`).join("")+"</ul>";
+ $$("[data-agenda]").forEach(c=>c.onchange=()=>{S.agenda.find(i=>i.id===c.dataset.agenda).done=c.checked;save();render()});
+ $$("[data-delagenda]").forEach(b=>b.onclick=()=>{S.agenda=S.agenda.filter(i=>i.id!==b.dataset.delagenda);save();render()});
+ $("#decisions").innerHTML=S.decisions.map((d,i)=>`<li class="row"><span style="flex:2">✓ ${esc(d)}</span>
+  <button class="btn danger small" data-deldec="${i}" aria-label="Delete decision">✕</button></li>`).join("");
+ $$("[data-deldec]").forEach(b=>b.onclick=()=>{S.decisions.splice(+b.dataset.deldec,1);save();render()});
+ const today=new Date().toISOString().slice(0,10);
+ $("#actions").innerHTML="<ul class='clean'>"+S.actions.map(a=>`<li class="row">
+  <input type="checkbox" data-action="${a.id}" ${a.done?"checked":""} style="flex:0" aria-label="Done: ${esc(a.task)}">
+  <span style="flex:2;${a.done?"text-decoration:line-through":""}">${esc(a.task)}</span>
+  <span class="small">@${esc(a.owner)} · ${a.due}${!a.done&&a.due<today?" ⚠ overdue":""}</span></li>`).join("")+"</ul>";
+ $$("[data-action]").forEach(c=>c.onchange=()=>{S.actions.find(a=>a.id===c.dataset.action).done=c.checked;save();render()})}
+$("#title").addEventListener("input",e=>{S.title=e.target.value;save()});
+$("#people").onchange=e=>{S.people=Math.max(1,+e.target.value||1);save();render()};
+$("#rate").onchange=e=>{S.rate=Math.max(0,+e.target.value||0);save();render()};
+$("#notes").addEventListener("input",e=>{S.notes=e.target.value;save()});
+$("#additem").onclick=()=>{const t=$("#newitem").value.trim();if(!t)return;
+ S.agenda.push({id:uid(),text:t,mins:Math.max(1,+$("#newmins").value||10),done:false});
+ $("#newitem").value="";save();render()};
+$("#adddec").onclick=()=>{const t=$("#decision").value.trim();if(!t)return;
+ S.decisions.push(t);$("#decision").value="";save();render()};
+$("#addaction").onclick=()=>{const t=$("#task").value.trim();if(!t)return;
+ S.actions.push({id:uid(),task:t,owner:$("#owner").value.trim()||"me",
+  due:$("#due").value||new Date().toISOString().slice(0,10),done:false});
+ $("#task").value="";save();render()};
+$("#start").onclick=e=>{if(timer){clearInterval(timer);timer=null;e.target.textContent="Resume";return}
+ e.target.textContent="Pause";
+ timer=setInterval(()=>{elapsed++;$("#clock").textContent=fmtClock(elapsed);
+  if(elapsed%15===0)render()},1000)};
+$("#reset-t").onclick=()=>{clearInterval(timer);timer=null;elapsed=0;
+ $("#clock").textContent="00:00";$("#start").textContent="Start";render()};
+$("#minutes").onclick=()=>download("minutes.md",Core.minutesMarkdown(S),"text/markdown");
+
+render();
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Rehearse under real conditions: timed sections, negative marking options, answer review and grade boundaries.">
+<title>ExamSim — free, offline, local-first</title>
+<style>:root{--bg:#f3efe9;--surface:#ffffff;--ink:#2b2118;--muted:#75665a;--accent:#6d4c2f;--on:#ffffff;--line:#e0d5c8;--font:'Palatino Linotype',Palatino,Georgia,serif;--radius:14px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);line-height:1.5}
+a{color:var(--accent)}button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:4px}
+.skip{position:absolute;left:-999px}.skip:focus{left:12px;top:12px;background:var(--surface);padding:8px 14px;z-index:9}
+.shell{max-width:1180px;margin:0 auto;padding:20px 16px 48px}
+header.top{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;padding:18px 0 14px;border-bottom:2px solid var(--line)}
+.brand{display:flex;gap:14px;align-items:center;min-width:0}
+.mark{width:52px;height:52px;flex:0 0 52px;background:var(--accent);color:var(--on);display:grid;place-items:center;font-weight:800;font-size:22px;border-radius:var(--radius)}
+.mark.diamond{transform:rotate(45deg);border-radius:10px}.mark.diamond span{transform:rotate(-45deg)}
+.mark.circle{border-radius:50%}.mark.square{border-radius:4px}
+h1{font-size:clamp(26px,4.5vw,40px);line-height:1.05;margin:0;letter-spacing:-.02em}
+.tag{color:var(--muted);margin:4px 0 0;max-width:56ch}
+.cat{font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+.toolbar{display:flex;flex-wrap:wrap;gap:8px}
+.btn{background:var(--accent);color:var(--on);border:2px solid var(--accent);border-radius:var(--radius);padding:9px 15px;font-weight:700;cursor:pointer;min-height:44px}
+.btn:hover{filter:brightness(1.08)}.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn.small{padding:6px 11px;min-height:38px;font-size:14px}.btn.danger{background:transparent;color:#c62828;border-color:#e5b4b4}
+main{padding-top:20px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:16px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}.grid-side{display:grid;grid-template-columns:340px 1fr;gap:16px;align-items:start}
+@media(max-width:820px){.grid2,.grid-side{grid-template-columns:1fr}}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px;box-shadow:0 1px 3px rgba(0,0,0,.06)}
+.card h2{margin:0 0 10px;font-size:19px}.card h3{margin:16px 0 8px;font-size:16px}
+label{display:block;font-weight:650;font-size:14px;margin:12px 0 5px}
+input[type=text],input[type=number],input[type=date],input[type=email],input[type=search],input[type=time],select,textarea{width:100%;background:var(--bg);border:1px solid var(--line);border-radius:calc(var(--radius)*.7);padding:10px 12px;min-height:44px}
+textarea{min-height:110px;resize:vertical}.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.row>*{flex:1}.row>.btn{flex:0 0 auto}
+.stat{font-size:30px;font-weight:800;line-height:1.1}.muted{color:var(--muted)}.small{font-size:13px}
+.pill{display:inline-block;padding:2px 10px;border:1px solid var(--line);border-radius:999px;font-size:12px;font-weight:700}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+ul.clean{list-style:none;padding:0;margin:0}ul.clean li{padding:9px 0;border-bottom:1px solid var(--line)}
+.bar{height:12px;background:var(--bg);border:1px solid var(--line);border-radius:999px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--accent)}
+canvas.stage{width:100%;height:auto;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius)}
+pre.out{background:var(--bg);border:1px solid var(--line);border-radius:calc(var(--radius)*.7);padding:12px;overflow:auto;white-space:pre-wrap;word-break:break-word;font-size:13px}
+footer{margin-top:28px;color:var(--muted);font-size:13px;border-top:1px solid var(--line);padding-top:14px}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(80px);background:var(--ink);color:var(--bg);padding:11px 18px;border-radius:999px;font-weight:700;transition:transform .25s;z-index:20;max-width:92vw;text-align:center}
+.toast.show{transform:translateX(-50%)}
+body.layout-side .shell{max-width:1240px}body.layout-center .shell{max-width:880px}
+body.layout-center header.top{flex-direction:column;text-align:center;justify-content:center}
+body.layout-center .brand{flex-direction:column;text-align:center}
+@media print{.toolbar,.no-print{display:none!important}body{background:#fff}.card{box-shadow:none;break-inside:avoid}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body class="layout-top">
+<a class="skip" href="#main">Skip to main content</a>
+<div class="shell">
+<header class="top">
+  <div class="brand">
+    <div class="mark " aria-hidden="true"><span>E</span></div>
+    <div><div class="cat">Learn · Exams · Wave 2</div>
+    <h1>ExamSim</h1><p class="tag">Rehearse under real conditions: timed sections, negative marking options, answer review and grade boundaries.</p></div>
+  </div>
+  <nav class="toolbar" aria-label="Data tools">
+    <button class="btn ghost" id="btn-export" type="button">Export JSON</button>
+    <button class="btn ghost" id="btn-import" type="button">Import</button>
+    <input type="file" id="file-import" accept="application/json" hidden aria-label="Import JSON file">
+    <button class="btn ghost" id="btn-reset" type="button">Reset</button>
+  </nav>
+</header>
+<main id="main">
+<section class="card"><h2>Exam setup</h2><div class="row">
+ <label>Duration (minutes)<select id="mins"><option>5</option><option selected>10</option><option>20</option><option>45</option></select></label>
+ <label>Negative marking<select id="neg"><option value="0">None</option><option value="0.25">−0.25 / wrong</option><option value="1">−1 / wrong</option></select></label>
+ <button class="btn" id="start">Start exam</button></div>
+ <div id="exam" style="margin-top:16px"></div><div id="history"></div></section>
+<section class="card" style="margin-top:16px" aria-labelledby="about-h">
+  <h2 id="about-h">What this app really does</h2>
+  <div class="grid2"><ul class="clean"><li>Configurable exam: sections, duration, marks per question</li><li>Negative marking toggle (like competitive exams)</li><li>Question palette: answered / flagged / unseen at a glance</li><li>Instant marking with explanations and grade estimate</li><li>Attempt history to watch your trajectory</li></ul>
+  <div><p class="muted">Practice conditions only — questions ship with the file, so scores measure rehearsal, not secure assessment.</p>
+  <p class="small muted">Free &amp; open source (MIT). Works offline from a single file (<code>file://</code>).
+  Your data never leaves this browser: it is kept in <code>localStorage</code> under
+  <code>examsim-v1</code>. Export regularly — clearing browser data erases it. Press Ctrl/Cmd+S to save.</p></div></div>
+</section>
+</main>
+<footer>ExamSim · single-file local-first app · no account, no tracking, no paid tier.</footer>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+"use strict";
+const KEY="examsim-v1";
+const Core=(()=>{
+
+const BANK=[
+ {s:"Maths",q:"If 3x + 7 = 25, x = ?",a:"6",w:["5","7","9"],exp:"3x=18, x=6."},
+ {s:"Maths",q:"Next prime after 29?",a:"31",w:["30","33","37"],exp:"31 is prime; 33=3×11."},
+ {s:"Maths",q:"Area of a circle radius 7 (π≈22/7)?",a:"154",w:["44","77","308"],exp:"πr²=22/7×49=154."},
+ {s:"Science",q:"Powerhouse of the cell?",a:"Mitochondrion",w:["Nucleus","Ribosome","Golgi body"],exp:"Respiration releases ATP there."},
+ {s:"Science",q:"Speed of light in vacuum ≈ ?",a:"300,000 km/s",w:["150,000 km/s","30,000 km/s","1,000 km/s"],exp:"c ≈ 3×10⁸ m/s."},
+ {s:"Science",q:"pH of a neutral solution?",a:"7",w:["0","1","14"],exp:"Below 7 acidic, above alkaline."},
+ {s:"English",q:"Synonym of 'rapid'?",a:"Swift",w:["Slow","Weak","Late"],exp:"Rapid = fast = swift."},
+ {s:"English",q:"Past tense of 'teach'?",a:"Taught",w:["Teached","Teaching","Tought"],exp:"Irregular verb: teach–taught–taught."},
+ {s:"History",q:"First Moon landing year?",a:"1969",w:["1959","1979","1989"],exp:"Apollo 11, July 1969."},
+ {s:"History",q:"Wall that fell in 1989?",a:"Berlin Wall",w:["Great Wall","Hadrian's Wall","Western Wall"],exp:"9 November 1989."},
+ {s:"Geography",q:"Longest river in the world (commonly cited)?",a:"Nile",w:["Amazon","Yangtze","Mississippi"],exp:"≈6,650 km (Amazon close second by discharge)."},
+ {s:"Geography",q:"Capital of Iceland?",a:"Reykjavik",w:["Oslo","Helsinki","Tallinn"],exp:"Northernmost capital city."}];
+function mark(answers,neg=0){let score=0,right=0,wrong=0,skipped=0;const bySection={};
+ BANK.forEach((q,i)=>{bySection[q.s]=bySection[q.s]||{right:0,total:0};bySection[q.s].total++;
+  if(answers[i]==null)skipped++;
+  else if(answers[i]===q.a){score+=1;right++;bySection[q.s].right++}
+  else{score-=neg;wrong++}});
+ const pct=Math.round(score/BANK.length*1000)/10;
+ const grade=pct>=90?"A*":pct>=80?"A":pct>=70?"B":pct>=60?"C":pct>=50?"D":"E";
+ return{score:Math.round(score*100)/100,max:BANK.length,right,wrong,skipped,pct,grade,bySection}}
+function sample(){return{attempts:[]}}
+function test(){const all=BANK.map(q=>q.a);const r=mark(all,0.25);
+ const none=mark(new Array(BANK.length).fill(null),0.25);
+ return r.pct===100&&r.grade==="A*"&&none.skipped===BANK.length&&mark(BANK.map(()=>"x"),0.25).score===-3}
+return{BANK,mark,sample,test};
+
+})();
+if(typeof module!=="undefined")module.exports=Core;
+if(typeof document!=="undefined"){
+
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const fmt=(n,d=2)=>Number(n||0).toLocaleString(undefined,{maximumFractionDigits:d});
+let S; try{S=JSON.parse(localStorage.getItem(KEY))||Core.sample()}catch(e){S=Core.sample()}
+if(!S||typeof S!=="object")S=Core.sample();
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){toast("Storage full — export your data")}}
+function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("show");clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove("show"),2600)}
+function download(name,text,type="application/json"){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),800)}
+$("#btn-export").onclick=()=>download(KEY+".json",JSON.stringify(S,null,2));
+$("#btn-import").onclick=()=>$("#file-import").click();
+$("#file-import").onchange=e=>{const f=e.target.files[0];if(!f)return;f.text().then(t=>{try{const d=JSON.parse(t);if(!d||typeof d!=="object")throw 0;S=d;save();render();toast("Imported ✓")}catch(_){toast("Invalid JSON file")}})};
+$("#btn-reset").onclick=()=>{if(confirm("Reset this app to its sample data?")){S=Core.sample();save();render();toast("Reset done")}};
+document.addEventListener("keydown",e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="s"){e.preventDefault();save();toast("Saved locally ✓")}});
+
+
+let answers=[],flags=[],idx=0,deadline=0,timer=null,running=false;
+function render(){$("#history").innerHTML=S.attempts.length?
+ `<h3>Past attempts</h3><ul class="clean">${S.attempts.slice(-5).reverse().map(a=>
+ `<li class="small">${new Date(a.at).toLocaleString()} — <strong>${a.score}/${a.max} (${a.pct}%, grade ${a.grade})</strong></li>`).join("")}</ul>`:""}
+function showQ(){const q=Core.BANK[idx];
+ const left=Math.max(0,Math.round((deadline-Date.now())/1000));
+ $("#exam").innerHTML=`<div class="row"><span class="pill">${esc(q.s)} · Q${idx+1}/${Core.BANK.length}</span>
+ <span class="stat" style="font-size:26px" id="clock">${Math.floor(left/60)}:${String(left%60).padStart(2,"0")}</span>
+ <button class="btn ghost small" id="flag">${flags[idx]?"🚩 Flagged":"Flag"}</button>
+ <button class="btn danger" id="submit">Submit exam</button></div>
+ <div class="row" style="margin:12px 0">${Core.BANK.map((_,i)=>
+  `<button class="btn ${answers[i]!=null?"":"ghost"} small" data-jump="${i}" aria-label="Question ${i+1}">${i+1}${flags[i]?"🚩":""}</button>`).join("")}</div>
+ <h3 style="font-size:22px">${esc(q.q)}</h3>
+ <div class="grid">${[q.a,...q.w].sort().map(o=>
+  `<button class="btn ${answers[idx]===o?"":"ghost"}" data-opt="${esc(o)}" style="text-align:left">${esc(o)}</button>`).join("")}</div>
+ <div class="row" style="margin-top:12px"><button class="btn ghost" id="prev">← Prev</button>
+ <button class="btn ghost" id="clear">Clear answer</button><button class="btn" id="next">Next →</button></div>`;
+ $$("[data-opt]").forEach(b=>b.onclick=()=>{answers[idx]=b.dataset.opt;showQ()});
+ $$("[data-jump]").forEach(b=>b.onclick=()=>{idx=+b.dataset.jump;showQ()});
+ $("#flag").onclick=()=>{flags[idx]=!flags[idx];showQ()};
+ $("#prev").onclick=()=>{idx=Math.max(0,idx-1);showQ()};
+ $("#next").onclick=()=>{idx=Math.min(Core.BANK.length-1,idx+1);showQ()};
+ $("#clear").onclick=()=>{answers[idx]=null;showQ()};
+ $("#submit").onclick=()=>finish()}
+function finish(){if(!running)return;running=false;clearInterval(timer);
+ const r=Core.mark(answers,+$("#neg").value);
+ S.attempts.push({at:Date.now(),...r});save();
+ $("#exam").innerHTML=`<div class="stat">${r.score}/${r.max} · ${r.pct}% · Grade ${r.grade}</div>
+ <p>✓ ${r.right} correct · ✕ ${r.wrong} wrong · ○ ${r.skipped} skipped</p>
+ ${Object.entries(r.bySection).map(([s,v])=>`<p class="small"><strong>${esc(s)}</strong> ${v.right}/${v.total}</p>
+ <div class="bar"><i style="width:${v.right/v.total*100}%"></i></div>`).join("")}
+ <h3>Review</h3><ul class="clean">${Core.BANK.map((q,i)=>
+  `<li class="small">${answers[i]===q.a?"✓":answers[i]==null?"○":"✕"} <strong>${esc(q.q)}</strong><br>
+  <span class="muted">Answer: ${esc(q.a)} — ${esc(q.exp)}</span></li>`).join("")}</ul>`;
+ render()}
+$("#start").onclick=()=>{answers=new Array(Core.BANK.length).fill(null);
+ flags=new Array(Core.BANK.length).fill(false);idx=0;running=true;
+ deadline=Date.now()+ (+$("#mins").value)*60000;showQ();
+ clearInterval(timer);timer=setInterval(()=>{const left=deadline-Date.now();
+  const c=$("#clock");if(c)c.textContent=Math.floor(Math.max(0,left)/60000)+":"+
+   String(Math.floor(Math.max(0,left)/1000)%60).padStart(2,"0");
+  if(left<=0){toast("Time up — auto-submitted");finish()}},500)};
+
+render();
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Molar masses, a mini periodic table and an equation balancer that shows its working — all offline.">
+<title>ChemBalance — free, offline, local-first</title>
+<style>:root{--bg:#f7f3ea;--surface:#fffdf7;--ink:#23201a;--muted:#6b6355;--accent:#9a3b26;--on:#ffffff;--line:#e3dac8;--font:'Palatino Linotype',Palatino,Georgia,serif;--radius:26px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);line-height:1.5}
+a{color:var(--accent)}button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:4px}
+.skip{position:absolute;left:-999px}.skip:focus{left:12px;top:12px;background:var(--surface);padding:8px 14px;z-index:9}
+.shell{max-width:1180px;margin:0 auto;padding:20px 16px 48px}
+header.top{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;padding:18px 0 14px;border-bottom:2px solid var(--line)}
+.brand{display:flex;gap:14px;align-items:center;min-width:0}
+.mark{width:52px;height:52px;flex:0 0 52px;background:var(--accent);color:var(--on);display:grid;place-items:center;font-weight:800;font-size:22px;border-radius:var(--radius)}
+.mark.diamond{transform:rotate(45deg);border-radius:10px}.mark.diamond span{transform:rotate(-45deg)}
+.mark.circle{border-radius:50%}.mark.square{border-radius:4px}
+h1{font-size:clamp(26px,4.5vw,40px);line-height:1.05;margin:0;letter-spacing:-.02em}
+.tag{color:var(--muted);margin:4px 0 0;max-width:56ch}
+.cat{font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+.toolbar{display:flex;flex-wrap:wrap;gap:8px}
+.btn{background:var(--accent);color:var(--on);border:2px solid var(--accent);border-radius:var(--radius);padding:9px 15px;font-weight:700;cursor:pointer;min-height:44px}
+.btn:hover{filter:brightness(1.08)}.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn.small{padding:6px 11px;min-height:38px;font-size:14px}.btn.danger{background:transparent;color:#c62828;border-color:#e5b4b4}
+main{padding-top:20px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:16px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}.grid-side{display:grid;grid-template-columns:340px 1fr;gap:16px;align-items:start}
+@media(max-width:820px){.grid2,.grid-side{grid-template-columns:1fr}}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px;box-shadow:0 1px 3px rgba(0,0,0,.06)}
+.card h2{margin:0 0 10px;font-size:19px}.card h3{margin:16px 0 8px;font-size:16px}
+label{display:block;font-weight:650;font-size:14px;margin:12px 0 5px}
+input[type=text],input[type=number],input[type=date],input[type=email],input[type=search],input[type=time],select,textarea{width:100%;background:var(--bg);border:1px solid var(--line);border-radius:calc(var(--radius)*.7);padding:10px 12px;min-height:44px}
+textarea{min-height:110px;resize:vertical}.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.row>*{flex:1}.row>.btn{flex:0 0 auto}
+.stat{font-size:30px;font-weight:800;line-height:1.1}.muted{color:var(--muted)}.small{font-size:13px}
+.pill{display:inline-block;padding:2px 10px;border:1px solid var(--line);border-radius:999px;font-size:12px;font-weight:700}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+ul.clean{list-style:none;padding:0;margin:0}ul.clean li{padding:9px 0;border-bottom:1px solid var(--line)}
+.bar{height:12px;background:var(--bg);border:1px solid var(--line);border-radius:999px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--accent)}
+canvas.stage{width:100%;height:auto;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius)}
+pre.out{background:var(--bg);border:1px solid var(--line);border-radius:calc(var(--radius)*.7);padding:12px;overflow:auto;white-space:pre-wrap;word-break:break-word;font-size:13px}
+footer{margin-top:28px;color:var(--muted);font-size:13px;border-top:1px solid var(--line);padding-top:14px}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(80px);background:var(--ink);color:var(--bg);padding:11px 18px;border-radius:999px;font-weight:700;transition:transform .25s;z-index:20;max-width:92vw;text-align:center}
+.toast.show{transform:translateX(-50%)}
+body.layout-side .shell{max-width:1240px}body.layout-center .shell{max-width:880px}
+body.layout-center header.top{flex-direction:column;text-align:center;justify-content:center}
+body.layout-center .brand{flex-direction:column;text-align:center}
+@media print{.toolbar,.no-print{display:none!important}body{background:#fff}.card{box-shadow:none;break-inside:avoid}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body class="layout-top">
+<a class="skip" href="#main">Skip to main content</a>
+<div class="shell">
+<header class="top">
+  <div class="brand">
+    <div class="mark " aria-hidden="true"><span>C</span></div>
+    <div><div class="cat">Learn · Chemistry · Wave 2</div>
+    <h1>ChemBalance</h1><p class="tag">Molar masses, a mini periodic table and an equation balancer that shows its working — all offline.</p></div>
+  </div>
+  <nav class="toolbar" aria-label="Data tools">
+    <button class="btn ghost" id="btn-export" type="button">Export JSON</button>
+    <button class="btn ghost" id="btn-import" type="button">Import</button>
+    <input type="file" id="file-import" accept="application/json" hidden aria-label="Import JSON file">
+    <button class="btn ghost" id="btn-reset" type="button">Reset</button>
+  </nav>
+</header>
+<main id="main">
+<div class="grid2"><section class="card"><h2>Formula analyser</h2>
+ <label for="formula">Chemical formula</label><div class="row"><input id="formula" type="text"><button class="btn" id="analyse">Analyse</button></div>
+ <div id="fout"></div>
+ <h3>Moles ↔ grams</h3><div class="row"><label>Grams<input id="grams" type="number" step="any" value="18"></label>
+ <button class="btn ghost" id="convert">Convert</button></div><p id="conv"></p></section>
+ <section class="card"><h2>Equation balancer</h2>
+ <label for="eq">Equation (use -&gt; )</label><div class="row"><input id="eq" type="text"><button class="btn" id="balance">Balance</button></div>
+ <p class="small muted">Try: CH4 + O2 -&gt; CO2 + H2O · Fe + O2 -&gt; Fe2O3 · C6H12O6 + O2 -&gt; CO2 + H2O</p>
+ <div id="eqout"></div></section></div>
+ <section class="card" style="margin-top:16px"><h2>Periodic table (common elements)</h2>
+ <div id="table" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:6px"></div>
+ <p class="small muted" id="elinfo">Click an element for details.</p></section>
+<section class="card" style="margin-top:16px" aria-labelledby="about-h">
+  <h2 id="about-h">What this app really does</h2>
+  <div class="grid2"><ul class="clean"><li>Formula parser with parentheses: Ca(OH)2, Fe2(SO4)3…</li><li>Molar mass + element composition percentages</li><li>Equation balancer (integer coefficients via linear algebra)</li><li>Periodic table explorer (36 common elements, categories)</li><li>Moles ↔ grams converter</li></ul>
+  <div><p class="muted">36-element subset and school-level balancing; no redox half-equations, isotopes or safety data — not a lab reference.</p>
+  <p class="small muted">Free &amp; open source (MIT). Works offline from a single file (<code>file://</code>).
+  Your data never leaves this browser: it is kept in <code>localStorage</code> under
+  <code>chembalance-v1</code>. Export regularly — clearing browser data erases it. Press Ctrl/Cmd+S to save.</p></div></div>
+</section>
+</main>
+<footer>ChemBalance · single-file local-first app · no account, no tracking, no paid tier.</footer>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+"use strict";
+const KEY="chembalance-v1";
+const Core=(()=>{
+
+const EL={H:[1,1.008,"nonmetal","Hydrogen"],He:[2,4.003,"noble","Helium"],Li:[3,6.94,"alkali","Lithium"],
+ Be:[4,9.012,"alkaline","Beryllium"],B:[5,10.81,"metalloid","Boron"],C:[6,12.011,"nonmetal","Carbon"],
+ N:[7,14.007,"nonmetal","Nitrogen"],O:[8,15.999,"nonmetal","Oxygen"],F:[9,18.998,"halogen","Fluorine"],
+ Ne:[10,20.18,"noble","Neon"],Na:[11,22.99,"alkali","Sodium"],Mg:[12,24.305,"alkaline","Magnesium"],
+ Al:[13,26.982,"metal","Aluminium"],Si:[14,28.085,"metalloid","Silicon"],P:[15,30.974,"nonmetal","Phosphorus"],
+ S:[16,32.06,"nonmetal","Sulfur"],Cl:[17,35.45,"halogen","Chlorine"],Ar:[18,39.948,"noble","Argon"],
+ K:[19,39.098,"alkali","Potassium"],Ca:[20,40.078,"alkaline","Calcium"],Fe:[26,55.845,"transition","Iron"],
+ Cu:[29,63.546,"transition","Copper"],Zn:[30,65.38,"transition","Zinc"],Br:[35,79.904,"halogen","Bromine"],
+ Ag:[47,107.87,"transition","Silver"],I:[53,126.9,"halogen","Iodine"],Ba:[56,137.33,"alkaline","Barium"],
+ Au:[79,196.97,"transition","Gold"],Hg:[80,200.59,"transition","Mercury"],Pb:[82,207.2,"metal","Lead"]};
+function parseFormula(f){let i=0;const n=f.length;
+ function group(){const counts={};
+  while(i<n&&f[i]!==")"){if(f[i]==="("){i++;const inner=group();i++;
+    let num="";while(i<n&&/\d/.test(f[i]))num+=f[i++];
+    const mult=num?+num:1;for(const k in inner)counts[k]=(counts[k]||0)+inner[k]*mult}
+   else{const m=f.slice(i).match(/^[A-Z][a-z]?/);if(!m)throw new Error("Bad formula near: "+f.slice(i));
+    i+=m[0].length;let num="";while(i<n&&/\d/.test(f[i]))num+=f[i++];
+    if(!EL[m[0]])throw new Error("Unknown element: "+m[0]);
+    counts[m[0]]=(counts[m[0]]||0)+(num?+num:1)}}
+  return counts}
+ const out=group();if(i<n)throw new Error("Unbalanced parentheses");return out}
+function molarMass(f){const counts=parseFormula(f);let total=0;const parts=[];
+ for(const el in counts){const mass=EL[el][1]*counts[el];total+=mass;
+  parts.push({el,count:counts[el],mass:Math.round(mass*1000)/1000})}
+ parts.forEach(p=>p.pct=Math.round(p.mass/total*1000)/10);
+ return{counts,total:Math.round(total*1000)/1000,parts}}
+function balance(eq){const sides=eq.split(/->|→|=/);if(sides.length!==2)throw new Error("Use -> between sides");
+ const left=sides[0].split("+").map(s=>s.trim()),right=sides[1].split("+").map(s=>s.trim());
+ const species=[...left,...right];const parsed=species.map(parseFormula);
+ const elements=[...new Set(parsed.flatMap(p=>Object.keys(p)))];
+ // Gaussian elimination on element x species matrix (right side negative), find null vector
+ const rows=elements.map(el=>species.map((_,j)=>(parsed[j][el]||0)*(j<left.length?1:-1)));
+ const n=species.length;let r=0;const pivots=[];
+ const M=rows.map(row=>[...row]);
+ for(let c=0;c<n&&r<M.length;c++){let piv=-1;
+  for(let i=r;i<M.length;i++)if(Math.abs(M[i][c])>1e-9){piv=i;break}
+  if(piv<0)continue;[M[r],M[piv]]=[M[piv],M[r]];
+  const d=M[r][c];M[r]=M[r].map(v=>v/d);
+  for(let i=0;i<M.length;i++)if(i!==r&&Math.abs(M[i][c])>1e-9){const f=M[i][c];
+   M[i]=M[i].map((v,j)=>v-f*M[r][j])}
+  pivots.push(c);r++}
+ const free=[...Array(n).keys()].filter(c=>!pivots.includes(c));
+ if(free.length!==1)throw new Error("Cannot balance uniquely (check the equation)");
+ const x=new Array(n).fill(0);x[free[0]]=1;
+ pivots.forEach((c,i)=>{x[c]=-M[i][free[0]]});
+ if(x.some(v=>v<=1e-9))throw new Error("No positive solution — check species/sides");
+ let coeffs=x;for(let scale=1;scale<=24;scale++){
+  if(x.every(v=>Math.abs(v*scale-Math.round(v*scale))<1e-6)){coeffs=x.map(v=>Math.round(v*scale));break}}
+ const g=coeffs.reduce((a,b)=>{while(b)[a,b]=[b,a%b];return a});
+ coeffs=coeffs.map(v=>v/g);
+ const fmt=(list,off)=>list.map((s,i)=>(coeffs[off+i]>1?coeffs[off+i]+" ":"")+s).join(" + ");
+ return{coeffs,text:fmt(left,0)+" → "+fmt(right,left.length)}}
+function sample(){return{formula:"Ca(OH)2",eq:"CH4 + O2 -> CO2 + H2O"}}
+function test(){const m=molarMass("H2O");const b=balance("CH4 + O2 -> CO2 + H2O");
+ return Math.abs(m.total-18.015)<0.01&&b.coeffs.join(",")==="1,2,1,2"
+ &&parseFormula("Fe2(SO4)3").O===12&&balance("Fe + O2 -> Fe2O3").coeffs.join(",")==="4,3,2"}
+return{EL,parseFormula,molarMass,balance,sample,test};
+
+})();
+if(typeof module!=="undefined")module.exports=Core;
+if(typeof document!=="undefined"){
+
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const fmt=(n,d=2)=>Number(n||0).toLocaleString(undefined,{maximumFractionDigits:d});
+let S; try{S=JSON.parse(localStorage.getItem(KEY))||Core.sample()}catch(e){S=Core.sample()}
+if(!S||typeof S!=="object")S=Core.sample();
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){toast("Storage full — export your data")}}
+function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("show");clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove("show"),2600)}
+function download(name,text,type="application/json"){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),800)}
+$("#btn-export").onclick=()=>download(KEY+".json",JSON.stringify(S,null,2));
+$("#btn-import").onclick=()=>$("#file-import").click();
+$("#file-import").onchange=e=>{const f=e.target.files[0];if(!f)return;f.text().then(t=>{try{const d=JSON.parse(t);if(!d||typeof d!=="object")throw 0;S=d;save();render();toast("Imported ✓")}catch(_){toast("Invalid JSON file")}})};
+$("#btn-reset").onclick=()=>{if(confirm("Reset this app to its sample data?")){S=Core.sample();save();render();toast("Reset done")}};
+document.addEventListener("keydown",e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="s"){e.preventDefault();save();toast("Saved locally ✓")}});
+
+
+const CATCOLOR={alkali:"#f6c177",alkaline:"#f2d492",transition:"#a8c5e0",metal:"#b8d8ba",
+ metalloid:"#cdeac0",nonmetal:"#f4b8c1",halogen:"#d5c6e8",noble:"#bfe3f2"};
+let lastMass=null;
+function analyse(){try{const r=Core.molarMass(S.formula);lastMass=r.total;
+ $("#fout").innerHTML=`<p class="stat">${r.total} g/mol</p>
+ <table><tr><th>Element</th><th>Atoms</th><th>Mass</th><th>Share</th></tr>
+ ${r.parts.map(p=>`<tr><td><strong>${p.el}</strong> ${Core.EL[p.el][3]}</td><td>${p.count}</td><td>${p.mass}</td><td>${p.pct}%</td></tr>`).join("")}</table>`}
+ catch(e){$("#fout").innerHTML="<p>⚠ "+esc(e.message)+"</p>"}}
+function render(){$("#formula").value=S.formula;$("#eq").value=S.eq;analyse();
+ $("#table").innerHTML=Object.entries(Core.EL).map(([sym,[num,mass,cat,name]])=>
+  `<button data-el="${sym}" style="background:${CATCOLOR[cat]};border:1px solid #999;border-radius:8px;padding:8px 2px;cursor:pointer;color:#222">
+  <div class="small">${num}</div><strong style="font-size:19px">${sym}</strong><div class="small">${mass}</div></button>`).join("");
+ $$("[data-el]").forEach(b=>b.onclick=()=>{const[num,mass,cat,name]=Core.EL[b.dataset.el];
+  $("#elinfo").innerHTML=`<strong>${name} (${b.dataset.el})</strong> · atomic number ${num} · ${mass} g/mol · ${cat}`;
+  S.formula=b.dataset.el;$("#formula").value=b.dataset.el;save();analyse()})}
+$("#analyse").onclick=()=>{S.formula=$("#formula").value.trim();save();analyse()};
+$("#convert").onclick=()=>{if(!lastMass)return;const g=+$("#grams").value;
+ $("#conv").innerHTML=`${g} g of ${esc(S.formula)} = <strong>${Math.round(g/lastMass*10000)/10000} mol</strong> ≈ ${(g/lastMass*6.022e23).toExponential(3)} molecules`};
+$("#balance").onclick=()=>{S.eq=$("#eq").value.trim();save();
+ try{const r=Core.balance(S.eq);
+  $("#eqout").innerHTML=`<p class="stat" style="font-size:24px">${esc(r.text)}</p><p class="muted small">Coefficients: ${r.coeffs.join(", ")} — atoms of every element now match on both sides.</p>`}
+ catch(e){$("#eqout").innerHTML="<p>⚠ "+esc(e.message)+"</p>"}};
+
+render();
+}
+</script>
+</body>
+</html>

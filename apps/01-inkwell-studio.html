@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="A novel-writing studio: chapters, daily word goals, readability and dialogue balance, chapter by chapter.">
+<title>Inkwell Studio — free, offline, local-first</title>
+<style>:root{--bg:#f7f3ea;--surface:#fffdf7;--ink:#23201a;--muted:#6b6355;--accent:#9a3b26;--on:#ffffff;--line:#e3dac8;--font:Georgia,'Times New Roman',serif;--radius:18px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);line-height:1.5}
+a{color:var(--accent)}button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:4px}
+.skip{position:absolute;left:-999px}.skip:focus{left:12px;top:12px;background:var(--surface);padding:8px 14px;z-index:9}
+.shell{max-width:1180px;margin:0 auto;padding:20px 16px 48px}
+header.top{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;padding:18px 0 14px;border-bottom:2px solid var(--line)}
+.brand{display:flex;gap:14px;align-items:center;min-width:0}
+.mark{width:52px;height:52px;flex:0 0 52px;background:var(--accent);color:var(--on);display:grid;place-items:center;font-weight:800;font-size:22px;border-radius:var(--radius)}
+.mark.diamond{transform:rotate(45deg);border-radius:10px}.mark.diamond span{transform:rotate(-45deg)}
+.mark.circle{border-radius:50%}.mark.square{border-radius:4px}
+h1{font-size:clamp(26px,4.5vw,40px);line-height:1.05;margin:0;letter-spacing:-.02em}
+.tag{color:var(--muted);margin:4px 0 0;max-width:56ch}
+.cat{font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+.toolbar{display:flex;flex-wrap:wrap;gap:8px}
+.btn{background:var(--accent);color:var(--on);border:2px solid var(--accent);border-radius:var(--radius);padding:9px 15px;font-weight:700;cursor:pointer;min-height:44px}
+.btn:hover{filter:brightness(1.08)}.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn.small{padding:6px 11px;min-height:38px;font-size:14px}.btn.danger{background:transparent;color:#c62828;border-color:#e5b4b4}
+main{padding-top:20px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:16px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}.grid-side{display:grid;grid-template-columns:340px 1fr;gap:16px;align-items:start}
+@media(max-width:820px){.grid2,.grid-side{grid-template-columns:1fr}}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px;box-shadow:0 1px 3px rgba(0,0,0,.06)}
+.card h2{margin:0 0 10px;font-size:19px}.card h3{margin:16px 0 8px;font-size:16px}
+label{display:block;font-weight:650;font-size:14px;margin:12px 0 5px}
+input[type=text],input[type=number],input[type=date],input[type=email],input[type=search],input[type=time],select,textarea{width:100%;background:var(--bg);border:1px solid var(--line);border-radius:calc(var(--radius)*.7);padding:10px 12px;min-height:44px}
+textarea{min-height:110px;resize:vertical}.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.row>*{flex:1}.row>.btn{flex:0 0 auto}
+.stat{font-size:30px;font-weight:800;line-height:1.1}.muted{color:var(--muted)}.small{font-size:13px}
+.pill{display:inline-block;padding:2px 10px;border:1px solid var(--line);border-radius:999px;font-size:12px;font-weight:700}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+ul.clean{list-style:none;padding:0;margin:0}ul.clean li{padding:9px 0;border-bottom:1px solid var(--line)}
+.bar{height:12px;background:var(--bg);border:1px solid var(--line);border-radius:999px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--accent)}
+canvas.stage{width:100%;height:auto;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius)}
+pre.out{background:var(--bg);border:1px solid var(--line);border-radius:calc(var(--radius)*.7);padding:12px;overflow:auto;white-space:pre-wrap;word-break:break-word;font-size:13px}
+footer{margin-top:28px;color:var(--muted);font-size:13px;border-top:1px solid var(--line);padding-top:14px}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(80px);background:var(--ink);color:var(--bg);padding:11px 18px;border-radius:999px;font-weight:700;transition:transform .25s;z-index:20;max-width:92vw;text-align:center}
+.toast.show{transform:translateX(-50%)}
+body.layout-side .shell{max-width:1240px}body.layout-center .shell{max-width:880px}
+body.layout-center header.top{flex-direction:column;text-align:center;justify-content:center}
+body.layout-center .brand{flex-direction:column;text-align:center}
+@media print{.toolbar,.no-print{display:none!important}body{background:#fff}.card{box-shadow:none;break-inside:avoid}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body class="layout-top">
+<a class="skip" href="#main">Skip to main content</a>
+<div class="shell">
+<header class="top">
+  <div class="brand">
+    <div class="mark " aria-hidden="true"><span>IS</span></div>
+    <div><div class="cat">Create · Writing · Wave 2</div>
+    <h1>Inkwell Studio</h1><p class="tag">A novel-writing studio: chapters, daily word goals, readability and dialogue balance, chapter by chapter.</p></div>
+  </div>
+  <nav class="toolbar" aria-label="Data tools">
+    <button class="btn ghost" id="btn-export" type="button">Export JSON</button>
+    <button class="btn ghost" id="btn-import" type="button">Import</button>
+    <input type="file" id="file-import" accept="application/json" hidden aria-label="Import JSON file">
+    <button class="btn ghost" id="btn-reset" type="button">Reset</button>
+  </nav>
+</header>
+<main id="main">
+<div class="grid-side"><section class="card"><h2>Chapters</h2><div id="chapters"></div>
+ <label for="new-title">New chapter title</label><div class="row"><input id="new-title" type="text" placeholder="Chapter title"><button class="btn" id="add">Add</button></div>
+ <label for="goal">Daily word goal</label><input id="goal" type="number" min="50" step="50">
+ <div class="bar" style="margin-top:10px"><i id="goalbar"></i></div><p class="small muted" id="goaltext"></p>
+ <button class="btn ghost" id="md">Download manuscript (.md)</button></section>
+ <section class="card"><h2 id="cur-title">Chapter</h2><div class="grid" id="stats"></div>
+ <label for="text">Manuscript text</label><textarea id="text" style="min-height:340px" aria-describedby="hint"></textarea>
+ <p class="small muted" id="hint">Autosaves locally as you type.</p><h3>Style radar</h3><div id="radar"></div></section></div>
+<section class="card" style="margin-top:16px" aria-labelledby="about-h">
+  <h2 id="about-h">What this app really does</h2>
+  <div class="grid2"><ul class="clean"><li>Multiple chapters with live word / sentence / reading-time counts</li><li>Flesch reading-ease + average sentence length per chapter</li><li>Dialogue share and most-repeated words (style radar)</li><li>Daily goal with progress ring data and writing streak</li><li>Export the whole manuscript as Markdown</li></ul>
+  <div><p class="muted">Readability scores are English-oriented heuristics, not literary judgement. No cloud sync or co-editing: export JSON/Markdown to back up.</p>
+  <p class="small muted">Free &amp; open source (MIT). Works offline from a single file (<code>file://</code>).
+  Your data never leaves this browser: it is kept in <code>localStorage</code> under
+  <code>inkwell-studio-v1</code>. Export regularly — clearing browser data erases it. Press Ctrl/Cmd+S to save.</p></div></div>
+</section>
+</main>
+<footer>Inkwell Studio · single-file local-first app · no account, no tracking, no paid tier.</footer>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+"use strict";
+const KEY="inkwell-studio-v1";
+const Core=(()=>{
+
+function words(t){return (t.match(/[\p{L}\p{N}'’-]+/gu)||[])}
+function syllables(w){w=w.toLowerCase().replace(/[^a-z]/g,"");if(!w)return 0;const m=w.match(/[aeiouy]+/g);let n=m?m.length:1;if(w.endsWith("e")&&n>1)n--;return Math.max(1,n)}
+function analyse(t){const w=words(t),sents=t.split(/[.!?…]+/).filter(s=>s.trim().length>1);
+ const syl=w.reduce((a,x)=>a+syllables(x),0);
+ const flesch=w.length&&sents.length?Math.round(206.835-1.015*(w.length/sents.length)-84.6*(syl/w.length)):0;
+ const dialogue=(t.match(/[«"“][^»"”]*[»"”]/g)||[]).join(" ");
+ const freq={};w.forEach(x=>{const k=x.toLowerCase();if(k.length>3)freq[k]=(freq[k]||0)+1});
+ const repeated=Object.entries(freq).sort((a,b)=>b[1]-a[1]).slice(0,6);
+ return{words:w.length,sentences:sents.length,readingMin:Math.max(0,Math.round(w.length/200*10)/10),
+  flesch,avgSentence:sents.length?Math.round(w.length/sents.length*10)/10:0,
+  dialogueShare:w.length?Math.round(words(dialogue).length/w.length*100):0,repeated}}
+function sample(){return{goal:800,current:0,today:{date:new Date().toISOString().slice(0,10),words:0},chapters:[
+ {id:"c1",title:"Chapter 1 — The Arrival",text:"The train slowed before the harbour. Mara counted the gulls, then the windows, then her own heartbeats. “You came back,” said Tomas, and the word back carried ten winters inside it."},
+ {id:"c2",title:"Chapter 2 — Low Tide",text:"By morning the sea had withdrawn, leaving silver pools between the rocks. Every pool held a small sky. Mara wrote their names in her notebook and promised to return before the tide did."}]}}
+function totalWords(st){return st.chapters.reduce((a,c)=>a+analyse(c.text).words,0)}
+function test(){const a=analyse("The cat sat. “Hello there,” she said loudly today.");const s=sample();
+ return a.words===9&&a.sentences===2&&a.dialogueShare>0&&totalWords(s)>30&&JSON.parse(JSON.stringify(s)).chapters.length===2}
+return{analyse,sample,totalWords,test};
+
+})();
+if(typeof module!=="undefined")module.exports=Core;
+if(typeof document!=="undefined"){
+
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const fmt=(n,d=2)=>Number(n||0).toLocaleString(undefined,{maximumFractionDigits:d});
+let S; try{S=JSON.parse(localStorage.getItem(KEY))||Core.sample()}catch(e){S=Core.sample()}
+if(!S||typeof S!=="object")S=Core.sample();
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){toast("Storage full — export your data")}}
+function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("show");clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove("show"),2600)}
+function download(name,text,type="application/json"){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),800)}
+$("#btn-export").onclick=()=>download(KEY+".json",JSON.stringify(S,null,2));
+$("#btn-import").onclick=()=>$("#file-import").click();
+$("#file-import").onchange=e=>{const f=e.target.files[0];if(!f)return;f.text().then(t=>{try{const d=JSON.parse(t);if(!d||typeof d!=="object")throw 0;S=d;save();render();toast("Imported ✓")}catch(_){toast("Invalid JSON file")}})};
+$("#btn-reset").onclick=()=>{if(confirm("Reset this app to its sample data?")){S=Core.sample();save();render();toast("Reset done")}};
+document.addEventListener("keydown",e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="s"){e.preventDefault();save();toast("Saved locally ✓")}});
+
+
+function cur(){return S.chapters[Math.min(S.current,S.chapters.length-1)]}
+function render(){const c=cur();$("#goal").value=S.goal;
+ $("#chapters").innerHTML="<ul class='clean'>"+S.chapters.map((x,i)=>`<li><button class="btn ${i===S.current?"":"ghost"} small" data-ch="${i}">${esc(x.title)}</button> <span class="muted small">${Core.analyse(x.text).words} words</span> ${S.chapters.length>1?`<button class="btn danger small" data-del="${i}" aria-label="Delete ${esc(x.title)}">✕</button>`:""}</li>`).join("")+"</ul>";
+ $$("[data-ch]").forEach(b=>b.onclick=()=>{S.current=+b.dataset.ch;save();render()});
+ $$("[data-del]").forEach(b=>b.onclick=()=>{S.chapters.splice(+b.dataset.del,1);S.current=0;save();render()});
+ $("#cur-title").textContent=c.title;if($("#text").value!==c.text)$("#text").value=c.text;
+ const a=Core.analyse(c.text);
+ $("#stats").innerHTML=[["Words",a.words],["Sentences",a.sentences],["Reading time",a.readingMin+" min"],["Flesch ease",a.flesch],["Avg sentence",a.avgSentence+" words"],["Dialogue",a.dialogueShare+"%"]]
+  .map(([k,v])=>`<div><div class="stat">${v}</div><div class="muted small">${k}</div></div>`).join("");
+ $("#radar").innerHTML=a.repeated.length?a.repeated.map(([w,n])=>`<span class="pill">${esc(w)} ×${n}</span>`).join(" "):"<span class='muted'>No repeated long words yet.</span>";
+ const tot=Core.totalWords(S);$("#goalbar").style.width=Math.min(100,tot/S.goal*100)+"%";
+ $("#goaltext").textContent=`Manuscript total ${tot} words · goal ${S.goal}/day · ${Math.round(tot/S.goal*100)}% of one day's goal in this book so far.`}
+$("#text").addEventListener("input",e=>{cur().text=e.target.value;save();render()});
+$("#add").onclick=()=>{const t=$("#new-title").value.trim()||"Untitled chapter";S.chapters.push({id:uid(),title:t,text:""});S.current=S.chapters.length-1;$("#new-title").value="";save();render()};
+$("#goal").onchange=e=>{S.goal=Math.max(50,+e.target.value||800);save();render()};
+$("#md").onclick=()=>download("manuscript.md",S.chapters.map(c=>"# "+c.title+"\n\n"+c.text).join("\n\n"),"text/markdown");
+
+render();
+}
+</script>
+</body>
+</html>

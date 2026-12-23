@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Format, validate, explore and query JSON: tree view, path queries, statistics and diff between two documents.">
+<title>JsonStudio — free, offline, local-first</title>
+<style>:root{--bg:#fff1e6;--surface:#fffaf5;--ink:#40220d;--muted:#85624c;--accent:#e65100;--on:#2b1400;--line:#f5d9c2;--font:Charter,Georgia,serif;--radius:6px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);line-height:1.5}
+a{color:var(--accent)}button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:4px}
+.skip{position:absolute;left:-999px}.skip:focus{left:12px;top:12px;background:var(--surface);padding:8px 14px;z-index:9}
+.shell{max-width:1180px;margin:0 auto;padding:20px 16px 48px}
+header.top{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;padding:18px 0 14px;border-bottom:2px solid var(--line)}
+.brand{display:flex;gap:14px;align-items:center;min-width:0}
+.mark{width:52px;height:52px;flex:0 0 52px;background:var(--accent);color:var(--on);display:grid;place-items:center;font-weight:800;font-size:22px;border-radius:var(--radius)}
+.mark.diamond{transform:rotate(45deg);border-radius:10px}.mark.diamond span{transform:rotate(-45deg)}
+.mark.circle{border-radius:50%}.mark.square{border-radius:4px}
+h1{font-size:clamp(26px,4.5vw,40px);line-height:1.05;margin:0;letter-spacing:-.02em}
+.tag{color:var(--muted);margin:4px 0 0;max-width:56ch}
+.cat{font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+.toolbar{display:flex;flex-wrap:wrap;gap:8px}
+.btn{background:var(--accent);color:var(--on);border:2px solid var(--accent);border-radius:var(--radius);padding:9px 15px;font-weight:700;cursor:pointer;min-height:44px}
+.btn:hover{filter:brightness(1.08)}.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn.small{padding:6px 11px;min-height:38px;font-size:14px}.btn.danger{background:transparent;color:#c62828;border-color:#e5b4b4}
+main{padding-top:20px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:16px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}.grid-side{display:grid;grid-template-columns:340px 1fr;gap:16px;align-items:start}
+@media(max-width:820px){.grid2,.grid-side{grid-template-columns:1fr}}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px;box-shadow:0 1px 3px rgba(0,0,0,.06)}
+.card h2{margin:0 0 10px;font-size:19px}.card h3{margin:16px 0 8px;font-size:16px}
+label{display:block;font-weight:650;font-size:14px;margin:12px 0 5px}
+input[type=text],input[type=number],input[type=date],input[type=email],input[type=search],input[type=time],select,textarea{width:100%;background:var(--bg);border:1px solid var(--line);border-radius:calc(var(--radius)*.7);padding:10px 12px;min-height:44px}
+textarea{min-height:110px;resize:vertical}.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.row>*{flex:1}.row>.btn{flex:0 0 auto}
+.stat{font-size:30px;font-weight:800;line-height:1.1}.muted{color:var(--muted)}.small{font-size:13px}
+.pill{display:inline-block;padding:2px 10px;border:1px solid var(--line);border-radius:999px;font-size:12px;font-weight:700}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+ul.clean{list-style:none;padding:0;margin:0}ul.clean li{padding:9px 0;border-bottom:1px solid var(--line)}
+.bar{height:12px;background:var(--bg);border:1px solid var(--line);border-radius:999px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--accent)}
+canvas.stage{width:100%;height:auto;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius)}
+pre.out{background:var(--bg);border:1px solid var(--line);border-radius:calc(var(--radius)*.7);padding:12px;overflow:auto;white-space:pre-wrap;word-break:break-word;font-size:13px}
+footer{margin-top:28px;color:var(--muted);font-size:13px;border-top:1px solid var(--line);padding-top:14px}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(80px);background:var(--ink);color:var(--bg);padding:11px 18px;border-radius:999px;font-weight:700;transition:transform .25s;z-index:20;max-width:92vw;text-align:center}
+.toast.show{transform:translateX(-50%)}
+body.layout-side .shell{max-width:1240px}body.layout-center .shell{max-width:880px}
+body.layout-center header.top{flex-direction:column;text-align:center;justify-content:center}
+body.layout-center .brand{flex-direction:column;text-align:center}
+@media print{.toolbar,.no-print{display:none!important}body{background:#fff}.card{box-shadow:none;break-inside:avoid}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body class="layout-rail">
+<a class="skip" href="#main">Skip to main content</a>
+<div class="shell">
+<header class="top">
+  <div class="brand">
+    <div class="mark diamond" aria-hidden="true"><span>J</span></div>
+    <div><div class="cat">Work · Developer · Wave 2</div>
+    <h1>JsonStudio</h1><p class="tag">Format, validate, explore and query JSON: tree view, path queries, statistics and diff between two documents.</p></div>
+  </div>
+  <nav class="toolbar" aria-label="Data tools">
+    <button class="btn ghost" id="btn-export" type="button">Export JSON</button>
+    <button class="btn ghost" id="btn-import" type="button">Import</button>
+    <input type="file" id="file-import" accept="application/json" hidden aria-label="Import JSON file">
+    <button class="btn ghost" id="btn-reset" type="button">Reset</button>
+  </nav>
+</header>
+<main id="main">
+<div class="grid2"><section class="card"><h2>JSON input</h2>
+ <label for="src">Document A</label><textarea id="src" style="min-height:300px;font-family:ui-monospace,Menlo,monospace"></textarea>
+ <div class="row"><button class="btn" id="format">Format</button><button class="btn ghost" id="minify">Minify</button>
+ <button class="btn ghost" id="dl">Download .json</button></div><p id="status"></p>
+ <h3>Path query</h3><div class="row"><label style="flex:2">Path<input id="path" type="text" placeholder="users.*.name"></label>
+ <button class="btn" id="query">Query</button></div><pre class="out" id="qout"></pre></section>
+ <section class="card"><h2>Tree &amp; stats</h2><div id="stats"></div><div id="tree" style="overflow:auto;max-height:420px"></div>
+ <h3>Diff with document B</h3><label for="srcb">Document B</label>
+ <textarea id="srcb" style="min-height:110px;font-family:ui-monospace,Menlo,monospace"></textarea>
+ <button class="btn ghost" id="diff">Compare A → B</button><div id="diffout"></div></section></div>
+<section class="card" style="margin-top:16px" aria-labelledby="about-h">
+  <h2 id="about-h">What this app really does</h2>
+  <div class="grid2"><ul class="clean"><li>Format / minify with clear syntax-error location</li><li>Collapsible tree explorer for nested data</li><li>Path query (users[0].name, items.*.price) with results</li><li>Document stats: depth, keys, types, size</li><li>Diff two JSON documents key by key</li></ul>
+  <div><p class="muted">JSON only (no YAML/XML); very large files (&gt;5 MB) may feel slow in the tree view.</p>
+  <p class="small muted">Free &amp; open source (MIT). Works offline from a single file (<code>file://</code>).
+  Your data never leaves this browser: it is kept in <code>localStorage</code> under
+  <code>jsonstudio-v1</code>. Export regularly — clearing browser data erases it. Press Ctrl/Cmd+S to save.</p></div></div>
+</section>
+</main>
+<footer>JsonStudio · single-file local-first app · no account, no tracking, no paid tier.</footer>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+"use strict";
+const KEY="jsonstudio-v1";
+const Core=(()=>{
+
+function parseSafe(text){try{return{ok:true,value:JSON.parse(text)}}
+ catch(e){const m=e.message.match(/position (\d+)/);
+  return{ok:false,error:e.message,position:m?+m[1]:null}}}
+function stats(value){let keys=0,arrays=0,objects=0,strings=0,numbers=0,bools=0,nulls=0,maxDepth=0;
+ (function walk(v,d){maxDepth=Math.max(maxDepth,d);
+  if(Array.isArray(v)){arrays++;v.forEach(x=>walk(x,d+1))}
+  else if(v&&typeof v==="object"){objects++;keys+=Object.keys(v).length;
+   Object.values(v).forEach(x=>walk(x,d+1))}
+  else if(typeof v==="string")strings++;else if(typeof v==="number")numbers++;
+  else if(typeof v==="boolean")bools++;else nulls++})(value,0);
+ return{keys,arrays,objects,strings,numbers,bools,nulls,maxDepth}}
+function query(value,path){const parts=path.replace(/\[(\d+)\]/g,".$1").split(".").filter(Boolean);
+ let current=[value];
+ for(const part of parts){const next=[];
+  for(const item of current){
+   if(part==="*"){if(Array.isArray(item))next.push(...item);
+    else if(item&&typeof item==="object")next.push(...Object.values(item))}
+   else if(item!=null&&part in Object(item))next.push(item[part])}
+  current=next}
+ return current}
+function diff(a,b,path=""){const out=[];
+ const type=v=>Array.isArray(v)?"array":v===null?"null":typeof v;
+ if(type(a)!==type(b)){out.push({path:path||"(root)",kind:"type",from:a,to:b});return out}
+ if(a&&typeof a==="object"){const keys=new Set([...Object.keys(a),...Object.keys(b)]);
+  for(const k of keys){const p=path?path+"."+k:k;
+   if(!(k in a))out.push({path:p,kind:"added",to:b[k]});
+   else if(!(k in b))out.push({path:p,kind:"removed",from:a[k]});
+   else out.push(...diff(a[k],b[k],p))}}
+ else if(a!==b)out.push({path:path||"(root)",kind:"changed",from:a,to:b});
+ return out}
+function sample(){return{src:JSON.stringify({project:"Harbour film",team:[{name:"Mara",role:"director"},{name:"Tomas",role:"sound"}],budget:1250,tags:["short","documentary"],published:false},null,2),
+ srcb:JSON.stringify({project:"Harbour film",team:[{name:"Mara",role:"director"},{name:"Tomas",role:"editor"}],budget:1500,published:true},null,2),
+ path:"team.*.name"}}
+function test(){const s=sample();const a=JSON.parse(s.src),b=JSON.parse(s.srcb);
+ return parseSafe("{bad").ok===false&&query(a,"team.*.name").join(",")==="Mara,Tomas"
+ &&stats(a).objects===3&&diff(a,b).length>=3&&query(a,"team[1].role")[0]==="sound"}
+return{parseSafe,stats,query,diff,sample,test};
+
+})();
+if(typeof module!=="undefined")module.exports=Core;
+if(typeof document!=="undefined"){
+
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const fmt=(n,d=2)=>Number(n||0).toLocaleString(undefined,{maximumFractionDigits:d});
+let S; try{S=JSON.parse(localStorage.getItem(KEY))||Core.sample()}catch(e){S=Core.sample()}
+if(!S||typeof S!=="object")S=Core.sample();
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){toast("Storage full — export your data")}}
+function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("show");clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove("show"),2600)}
+function download(name,text,type="application/json"){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),800)}
+$("#btn-export").onclick=()=>download(KEY+".json",JSON.stringify(S,null,2));
+$("#btn-import").onclick=()=>$("#file-import").click();
+$("#file-import").onchange=e=>{const f=e.target.files[0];if(!f)return;f.text().then(t=>{try{const d=JSON.parse(t);if(!d||typeof d!=="object")throw 0;S=d;save();render();toast("Imported ✓")}catch(_){toast("Invalid JSON file")}})};
+$("#btn-reset").onclick=()=>{if(confirm("Reset this app to its sample data?")){S=Core.sample();save();render();toast("Reset done")}};
+document.addEventListener("keydown",e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="s"){e.preventDefault();save();toast("Saved locally ✓")}});
+
+
+function treeHTML(v,key=""){const label=key?`<strong>${esc(key)}</strong>: `:"";
+ if(Array.isArray(v))return `<details open><summary>${label}[${v.length}]</summary>
+  <div style="margin-left:18px">${v.map((x,i)=>treeHTML(x,String(i))).join("")}</div></details>`;
+ if(v&&typeof v==="object")return `<details open><summary>${label}{${Object.keys(v).length}}</summary>
+  <div style="margin-left:18px">${Object.entries(v).map(([k,x])=>treeHTML(x,k)).join("")}</div></details>`;
+ const color=typeof v==="string"?"#1b8a43":typeof v==="number"?"#1565d8":"#c2185b";
+ return `<div>${label}<span style="color:${color}">${esc(JSON.stringify(v))}</span></div>`}
+function render(){if($("#src").value!==S.src)$("#src").value=S.src;
+ if($("#srcb").value!==S.srcb)$("#srcb").value=S.srcb;$("#path").value=S.path;
+ const r=Core.parseSafe(S.src);
+ if(!r.ok){$("#status").innerHTML=`<strong>✕ Invalid JSON</strong> — ${esc(r.error)}${r.position!=null?" (near character "+r.position+")":""}`;
+  $("#tree").innerHTML="";$("#stats").innerHTML="";return}
+ const st=Core.stats(r.value);
+ $("#status").innerHTML="<strong>✓ Valid JSON</strong> · "+new Blob([S.src]).size+" bytes";
+ $("#stats").innerHTML=`<p class="small">${st.objects} objects · ${st.arrays} arrays · ${st.keys} keys ·
+ ${st.strings} strings · ${st.numbers} numbers · depth ${st.maxDepth}</p>`;
+ $("#tree").innerHTML=treeHTML(r.value)}
+$("#src").addEventListener("input",e=>{S.src=e.target.value;save();render()});
+$("#srcb").addEventListener("input",e=>{S.srcb=e.target.value;save()});
+$("#path").addEventListener("input",e=>{S.path=e.target.value;save()});
+$("#format").onclick=()=>{const r=Core.parseSafe(S.src);if(r.ok){S.src=JSON.stringify(r.value,null,2);save();render()}};
+$("#minify").onclick=()=>{const r=Core.parseSafe(S.src);if(r.ok){S.src=JSON.stringify(r.value);save();render()}};
+$("#dl").onclick=()=>download("document.json",S.src);
+$("#query").onclick=()=>{const r=Core.parseSafe(S.src);if(!r.ok)return;
+ const res=Core.query(r.value,S.path);
+ $("#qout").textContent=res.length?JSON.stringify(res,null,2):"(no matches)"};
+$("#diff").onclick=()=>{const a=Core.parseSafe(S.src),b=Core.parseSafe(S.srcb);
+ if(!a.ok||!b.ok){$("#diffout").innerHTML="<p>⚠ Both documents must be valid JSON.</p>";return}
+ const d=Core.diff(a.value,b.value);
+ $("#diffout").innerHTML=d.length?"<ul class='clean'>"+d.map(x=>
+  `<li class="small"><span class="pill">${x.kind}</span> <code>${esc(x.path)}</code>
+  ${x.kind!=="added"?" from <code>"+esc(JSON.stringify(x.from))+"</code>":""}
+  ${x.kind!=="removed"?" to <code>"+esc(JSON.stringify(x.to))+"</code>":""}</li>`).join("")+"</ul>"
+  :"<p>✓ Documents are identical.</p>"};
+
+render();
+}
+</script>
+</body>
+</html>

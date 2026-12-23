@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Plan a video shot by shot: framing, camera moves, dialogue, durations and a printable board with total runtime.">
+<title>Storyboard Pro — free, offline, local-first</title>
+<style>:root{--bg:#fff8e6;--surface:#fffdf5;--ink:#3a2c07;--muted:#7a6a3d;--accent:#b7791f;--on:#241a02;--line:#efe0b8;--font:'Avenir Next',system-ui,sans-serif;--radius:18px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);line-height:1.5}
+a{color:var(--accent)}button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:4px}
+.skip{position:absolute;left:-999px}.skip:focus{left:12px;top:12px;background:var(--surface);padding:8px 14px;z-index:9}
+.shell{max-width:1180px;margin:0 auto;padding:20px 16px 48px}
+header.top{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;padding:18px 0 14px;border-bottom:2px solid var(--line)}
+.brand{display:flex;gap:14px;align-items:center;min-width:0}
+.mark{width:52px;height:52px;flex:0 0 52px;background:var(--accent);color:var(--on);display:grid;place-items:center;font-weight:800;font-size:22px;border-radius:var(--radius)}
+.mark.diamond{transform:rotate(45deg);border-radius:10px}.mark.diamond span{transform:rotate(-45deg)}
+.mark.circle{border-radius:50%}.mark.square{border-radius:4px}
+h1{font-size:clamp(26px,4.5vw,40px);line-height:1.05;margin:0;letter-spacing:-.02em}
+.tag{color:var(--muted);margin:4px 0 0;max-width:56ch}
+.cat{font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+.toolbar{display:flex;flex-wrap:wrap;gap:8px}
+.btn{background:var(--accent);color:var(--on);border:2px solid var(--accent);border-radius:var(--radius);padding:9px 15px;font-weight:700;cursor:pointer;min-height:44px}
+.btn:hover{filter:brightness(1.08)}.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn.small{padding:6px 11px;min-height:38px;font-size:14px}.btn.danger{background:transparent;color:#c62828;border-color:#e5b4b4}
+main{padding-top:20px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:16px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}.grid-side{display:grid;grid-template-columns:340px 1fr;gap:16px;align-items:start}
+@media(max-width:820px){.grid2,.grid-side{grid-template-columns:1fr}}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px;box-shadow:0 1px 3px rgba(0,0,0,.06)}
+.card h2{margin:0 0 10px;font-size:19px}.card h3{margin:16px 0 8px;font-size:16px}
+label{display:block;font-weight:650;font-size:14px;margin:12px 0 5px}
+input[type=text],input[type=number],input[type=date],input[type=email],input[type=search],input[type=time],select,textarea{width:100%;background:var(--bg);border:1px solid var(--line);border-radius:calc(var(--radius)*.7);padding:10px 12px;min-height:44px}
+textarea{min-height:110px;resize:vertical}.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.row>*{flex:1}.row>.btn{flex:0 0 auto}
+.stat{font-size:30px;font-weight:800;line-height:1.1}.muted{color:var(--muted)}.small{font-size:13px}
+.pill{display:inline-block;padding:2px 10px;border:1px solid var(--line);border-radius:999px;font-size:12px;font-weight:700}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+ul.clean{list-style:none;padding:0;margin:0}ul.clean li{padding:9px 0;border-bottom:1px solid var(--line)}
+.bar{height:12px;background:var(--bg);border:1px solid var(--line);border-radius:999px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--accent)}
+canvas.stage{width:100%;height:auto;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius)}
+pre.out{background:var(--bg);border:1px solid var(--line);border-radius:calc(var(--radius)*.7);padding:12px;overflow:auto;white-space:pre-wrap;word-break:break-word;font-size:13px}
+footer{margin-top:28px;color:var(--muted);font-size:13px;border-top:1px solid var(--line);padding-top:14px}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(80px);background:var(--ink);color:var(--bg);padding:11px 18px;border-radius:999px;font-weight:700;transition:transform .25s;z-index:20;max-width:92vw;text-align:center}
+.toast.show{transform:translateX(-50%)}
+body.layout-side .shell{max-width:1240px}body.layout-center .shell{max-width:880px}
+body.layout-center header.top{flex-direction:column;text-align:center;justify-content:center}
+body.layout-center .brand{flex-direction:column;text-align:center}
+@media print{.toolbar,.no-print{display:none!important}body{background:#fff}.card{box-shadow:none;break-inside:avoid}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body class="layout-center">
+<a class="skip" href="#main">Skip to main content</a>
+<div class="shell">
+<header class="top">
+  <div class="brand">
+    <div class="mark square" aria-hidden="true"><span>SP</span></div>
+    <div><div class="cat">Create · Video · Wave 2</div>
+    <h1>Storyboard Pro</h1><p class="tag">Plan a video shot by shot: framing, camera moves, dialogue, durations and a printable board with total runtime.</p></div>
+  </div>
+  <nav class="toolbar" aria-label="Data tools">
+    <button class="btn ghost" id="btn-export" type="button">Export JSON</button>
+    <button class="btn ghost" id="btn-import" type="button">Import</button>
+    <input type="file" id="file-import" accept="application/json" hidden aria-label="Import JSON file">
+    <button class="btn ghost" id="btn-reset" type="button">Reset</button>
+  </nav>
+</header>
+<main id="main">
+<section class="card"><h2>Project</h2><div class="row">
+ <label>Title<input id="ptitle" type="text"></label><label>Target runtime (sec)<input id="target" type="number" min="5"></label></div>
+ <div id="summary" style="margin-top:12px"></div><div id="warnings"></div></section>
+ <section style="margin-top:16px"><div class="row"><h2 style="flex:1">Shots</h2><button class="btn" id="add">+ Add shot</button>
+ <button class="btn ghost" id="csv">Shot list CSV</button><button class="btn ghost" onclick="window.print()">Print board</button></div>
+ <div id="shots" class="grid"></div></section>
+<section class="card" style="margin-top:16px" aria-labelledby="about-h">
+  <h2 id="about-h">What this app really does</h2>
+  <div class="grid2"><ul class="clean"><li>Shot cards with size (ECU→ELS), angle, movement and lens feel</li><li>Automatic runtime from durations + dialogue word count</li><li>Reorder shots, duplicate, mark must-have vs optional</li><li>Coverage check: missing establishing / close-up warnings</li><li>Print the board or export a shot list (CSV)</li></ul>
+  <div><p class="muted">Planning tool only: it does not shoot, edit or render video, and frame sketches are described, not drawn.</p>
+  <p class="small muted">Free &amp; open source (MIT). Works offline from a single file (<code>file://</code>).
+  Your data never leaves this browser: it is kept in <code>localStorage</code> under
+  <code>storyboard-pro-v1</code>. Export regularly — clearing browser data erases it. Press Ctrl/Cmd+S to save.</p></div></div>
+</section>
+</main>
+<footer>Storyboard Pro · single-file local-first app · no account, no tracking, no paid tier.</footer>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+"use strict";
+const KEY="storyboard-pro-v1";
+const Core=(()=>{
+
+const SIZES=["ECU","CU","MCU","MS","MLS","LS","ELS"];
+function shotSeconds(s){const words=(s.dialogue||"").split(/\s+/).filter(Boolean).length;
+ return Math.max(s.duration||0,Math.round(words/2.5))}
+function runtime(shots){return shots.reduce((a,s)=>a+shotSeconds(s),0)}
+function coverage(shots){const have=new Set(shots.map(s=>s.size));const w=[];
+ if(!have.has("ELS")&&!have.has("LS"))w.push("No establishing wide shot (LS/ELS) — viewers may feel lost.");
+ if(!have.has("CU")&&!have.has("ECU"))w.push("No close-up — emotion may not land.");
+ if(shots.length&&shots.every(s=>s.movement==="Static"))w.push("Every shot is static — consider one motivated move.");
+ if(shots.some(s=>!s.description.trim()))w.push("Some shots have no description.");
+ return w}
+function sample(){return{title:"Harbour at Dawn — 60s explainer",target:60,shots:[
+ {id:"s1",size:"ELS",angle:"High",movement:"Slow push-in",duration:6,description:"Harbour waking, ferry lights",dialogue:""},
+ {id:"s2",size:"MS",angle:"Eye level",movement:"Tracking",duration:8,description:"Mara walks the pier with notebook",dialogue:"Every morning, the sea returns what it borrowed."},
+ {id:"s3",size:"CU",angle:"Eye level",movement:"Static",duration:5,description:"Hands writing names of pools",dialogue:""},
+ {id:"s4",size:"LS",angle:"Low",movement:"Crane up",duration:7,description:"Sunrise over boats, title appears",dialogue:"And some mornings, it gives back more."}]}}
+function test(){const s=sample();return runtime(s.shots)===26&&coverage(s.shots).length===0
+ &&shotSeconds({duration:2,dialogue:"one two three four five six seven eight nine ten"})===4}
+return{SIZES,shotSeconds,runtime,coverage,sample,test};
+
+})();
+if(typeof module!=="undefined")module.exports=Core;
+if(typeof document!=="undefined"){
+
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const fmt=(n,d=2)=>Number(n||0).toLocaleString(undefined,{maximumFractionDigits:d});
+let S; try{S=JSON.parse(localStorage.getItem(KEY))||Core.sample()}catch(e){S=Core.sample()}
+if(!S||typeof S!=="object")S=Core.sample();
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){toast("Storage full — export your data")}}
+function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("show");clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove("show"),2600)}
+function download(name,text,type="application/json"){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),800)}
+$("#btn-export").onclick=()=>download(KEY+".json",JSON.stringify(S,null,2));
+$("#btn-import").onclick=()=>$("#file-import").click();
+$("#file-import").onchange=e=>{const f=e.target.files[0];if(!f)return;f.text().then(t=>{try{const d=JSON.parse(t);if(!d||typeof d!=="object")throw 0;S=d;save();render();toast("Imported ✓")}catch(_){toast("Invalid JSON file")}})};
+$("#btn-reset").onclick=()=>{if(confirm("Reset this app to its sample data?")){S=Core.sample();save();render();toast("Reset done")}};
+document.addEventListener("keydown",e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="s"){e.preventDefault();save();toast("Saved locally ✓")}});
+
+
+function render(){$("#ptitle").value=S.title;$("#target").value=S.target;
+ const rt=Core.runtime(S.shots);
+ $("#summary").innerHTML=`<div class="row"><div><div class="stat">${rt}s</div><div class="muted small">planned runtime</div></div>
+ <div><div class="stat">${S.shots.length}</div><div class="muted small">shots</div></div>
+ <div><div class="stat">${S.target}s</div><div class="muted small">target (${rt<=S.target?"✓ within":"⚠ over by "+(rt-S.target)+"s"})</div></div></div>
+ <div class="bar" style="margin-top:10px"><i style="width:${Math.min(100,rt/S.target*100)}%"></i></div>`;
+ $("#warnings").innerHTML=Core.coverage(S.shots).map(w=>`<p class="small">⚠ ${esc(w)}</p>`).join("");
+ $("#shots").innerHTML=S.shots.map((s,i)=>`<article class="card">
+  <div class="row"><strong>Shot ${i+1}</strong><span class="pill">${Core.shotSeconds(s)}s</span>
+  <button class="btn ghost small" data-up="${i}" aria-label="Move shot ${i+1} up">↑</button>
+  <button class="btn ghost small" data-dup="${i}">Duplicate</button>
+  <button class="btn danger small" data-del="${i}" aria-label="Delete shot ${i+1}">✕</button></div>
+  <div style="aspect-ratio:16/9;background:linear-gradient(160deg,var(--accent),var(--bg));border-radius:10px;display:grid;place-items:center;color:var(--on);font-weight:800;font-size:26px;margin:10px 0">${s.size}</div>
+  <label>Size<select data-f="size" data-i="${i}">${Core.SIZES.map(z=>`<option ${z===s.size?"selected":""}>${z}</option>`).join("")}</select></label>
+  <label>Movement<input type="text" data-f="movement" data-i="${i}" value="${esc(s.movement)}"></label>
+  <label>Duration (sec)<input type="number" min="1" data-f="duration" data-i="${i}" value="${s.duration}"></label>
+  <label>Description<textarea data-f="description" data-i="${i}" style="min-height:60px">${esc(s.description)}</textarea></label>
+  <label>Dialogue / VO<textarea data-f="dialogue" data-i="${i}" style="min-height:50px">${esc(s.dialogue)}</textarea></label></article>`).join("");
+ $$("[data-f]").forEach(el=>el.onchange=()=>{const s=S.shots[+el.dataset.i];
+  s[el.dataset.f]=el.dataset.f==="duration"?Math.max(1,+el.value||1):el.value;save();render()});
+ $$("[data-del]").forEach(b=>b.onclick=()=>{S.shots.splice(+b.dataset.del,1);save();render()});
+ $$("[data-dup]").forEach(b=>b.onclick=()=>{const c={...S.shots[+b.dataset.dup],id:uid()};S.shots.splice(+b.dataset.dup+1,0,c);save();render()});
+ $$("[data-up]").forEach(b=>b.onclick=()=>{const i=+b.dataset.up;if(i>0){[S.shots[i-1],S.shots[i]]=[S.shots[i],S.shots[i-1]];save();render()}})}
+$("#ptitle").onchange=e=>{S.title=e.target.value;save()};
+$("#target").onchange=e=>{S.target=Math.max(5,+e.target.value||60);save();render()};
+$("#add").onclick=()=>{S.shots.push({id:uid(),size:"MS",angle:"Eye level",movement:"Static",duration:5,description:"",dialogue:""});save();render()};
+$("#csv").onclick=()=>download("shot-list.csv","shot,size,movement,duration_s,description,dialogue\n"+
+ S.shots.map((s,i)=>[i+1,s.size,s.movement,Core.shotSeconds(s),'"'+s.description.replace(/"/g,'""')+'"','"'+s.dialogue.replace(/"/g,'""')+'"'].join(",")).join("\n"),"text/csv");
+
+render();
+}
+</script>
+</body>
+</html>

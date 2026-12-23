@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wave 2 — Create · Learn · Work (40 free local-first apps)</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,'Segoe UI',sans-serif;background:#f4f1ea;color:#211d16;line-height:1.55}
+.wrap{max-width:1180px;margin:0 auto;padding:28px 16px 56px}
+h1{font-size:clamp(30px,5vw,48px);line-height:1.05;margin:6px 0}
+.sub{color:#6b6355;max-width:70ch;font-size:18px}
+.bar{display:flex;gap:10px;flex-wrap:wrap;margin:22px 0;position:sticky;top:0;background:#f4f1ea;padding:12px 0;z-index:5}
+input[type=search]{flex:2;min-width:220px;padding:13px 16px;border:2px solid #ddd3bf;border-radius:14px;font-size:16px;background:#fff}
+select{padding:13px;border:2px solid #ddd3bf;border-radius:14px;background:#fff;font-size:16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:16px}
+.card{background:#fffdf7;border:1px solid #e3dac8;border-radius:18px;padding:20px;display:flex;flex-direction:column}
+.card h2{margin:4px 0 6px;font-size:21px}.card p{margin:4px 0;color:#4c463c}
+.card ul{margin:8px 0;padding-left:18px;color:#4c463c;font-size:14px;flex:1}
+.cat{font-size:12px;font-weight:800;letter-spacing:.13em;text-transform:uppercase;color:#9a3b26}
+.meta{font-size:13px;color:#8a8172}
+.btn{display:inline-block;background:#9a3b26;color:#fff;text-decoration:none;font-weight:750;padding:11px 18px;border-radius:12px;text-align:center}
+.btn:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #9a3b26;outline-offset:2px}
+footer{margin-top:36px;color:#6b6355;font-size:14px}
+</style></head><body><div class="wrap">
+<div class="cat">Wave 2 · Free · MIT · No account · Works offline</div>
+<h1>Create · Learn · Work</h1>
+<p class="sub">40 standalone apps, each in a single HTML file. Open one from disk
+(<code>file://</code>), use it offline, keep your data in your own browser.
+Export/import JSON in every app. Two apps offer an optional online lookup
+(Wikipedia / Open Library) that only runs when you click — everything else is 100% local.</p>
+<div class="bar">
+<input type="search" id="q" placeholder="Search 40 apps… (e.g. invoice, flashcards, photo)" aria-label="Search apps">
+<select id="cat" aria-label="Filter by category"><option value="">All</option>
+<option>Create</option><option>Learn</option><option>Work</option></select>
+<span id="count" role="status" aria-live="polite" style="align-self:center;font-weight:700"></span>
+</div>
+<main class="grid" id="grid">
+<article class="card" data-search="inkwell studio create · writing a novel-writing studio: chapters, daily word goals, readability and dialogue balance, chapter by chapter. multiple chapters with live word / sentence / reading-time counts flesch reading-ease + average sentence length per chapter dialogue share and most-repeated words (style radar) daily goal with progress ring data and writing streak export the whole manuscript as markdown">
+<div class="cat">Create · Writing</div><h2>01. Inkwell Studio</h2><p>A novel-writing studio: chapters, daily word goals, readability and dialogue balance, chapter by chapter.</p>
+<ul><li>Multiple chapters with live word / sentence / reading-time counts</li><li>Flesch reading-ease + average sentence length per chapter</li><li>Dialogue share and most-repeated words (style radar)</li></ul>
+<p class="meta">13 KB · single HTML file · offline · localStorage</p>
+<a class="btn" href="apps/01-inkwell-studio.html">Open app →</a></article>
+<article class="card" data-search="scriptforge create · screenwriting write in plain text, get a formatted screenplay: scene headings, dialogue blocks, page and runtime estimates. auto-detects int./ext. scene headings, characters and dialogue runtime estimate (1 page ≈ 1 minute) and scene list with locations dialogue share per character — spot who dominates the film shot-list extraction from scene headings print-ready screenplay layout">
+<div class="cat">Create · Screenwriting</div><h2>02. ScriptForge</h2><p>Write in plain text, get a formatted screenplay: scene headings, dialogue blocks, page and runtime estimates.</p>
+<ul><li>Auto-detects INT./EXT. scene headings, characters and dialogue</li><li>Runtime estimate (1 page ≈ 1 minute) and scene list with locations</li><li>Dialogue share per character — spot who dominates the film</li></ul>
+<p class="meta">12 KB · single HTML file · offline · localStorage</p>
+<a class="btn" href="apps/02-scriptforge.html">Open app →</a></article>
+<article class="card" data-search="poetry lab create · poetry a prosody workbench: syllable counts per line, rhyme scheme detection, meter feel and form templates. per-line syllable counting with visual meter bars automatic rhyme-scheme labelling (abab…) from line endings form templates: haiku, sonnet, limerick, free verse checks alliteration and repeated-word detection save multiple poems, export as text">
+<div class="cat">Create · Poetry</div><h2>03. Poetry Lab</h2><p>A prosody workbench: syllable counts per line, rhyme scheme detection, meter feel and form templates.</p>
+<ul><li>Per-line syllable counting with visual meter bars</li><li>Automatic rhyme-scheme labelling (ABAB…) from line endings</li><li>Form templates: haiku, sonnet, limerick, free verse checks</li></ul>
+<p class="meta">12 KB · single HTML file · offline · localStorage</p>
+<a class="btn" href="apps/03-poetry-lab.html">Open app →</a></article>
+<article class="card" data-search="photoforge local create · photo edit photos entirely on your device: filters, crop ratios, rotate, resize and png export — nothing is uploaded. load any local image (drag, drop or picker) — zero upload brightness / contrast / saturation / grayscale / sepia / blur filters crop ratios 1:1, 4:5, 16:9, 3:2 with centre crop rotate, flip, resize to exact pixels, histogram readout download the edited png">
+<div class="cat">Create · Photo</div><h2>04. PhotoForge Local</h2><p>Edit photos entirely on your device: filters, crop ratios, rotate, resize and PNG export — nothing is uploaded.</p>
+<ul><li>Load any local image (drag, drop or picker) — zero upload</li><li>Brightness / contrast / saturation / grayscale / sepia / blur filters</li><li>Crop ratios 1:1, 4:5, 16:9, 3:2 with centre crop</li></ul>
+<p class="meta">14 KB · single HTML file · offline · localStorage</p>
+<a class="btn" href="apps/04-photoforge-local.html">Open app →</a></article>
+<article class="card" data-search="paletteworks create · colour build colour palettes with harmony rules, wcag contrast checks and one-click css / tailwind-style exports. harmonies: complementary, analogous, triadic, split, tetradic, monochrome wcag contrast ratios for every pair, aa/aaa badges lock colours, shuffle the rest, name your palette export css variables, json and svg swatch sheet saved palette library in your browser">
+<div class="cat">Create · Colour</div><h2>05. PaletteWorks</h2><p>Build colour palettes with harmony rules, WCAG contrast checks and one-click CSS / Tailwind-style exports.</p>
+<ul><li>Harmonies: complementary, analogous, triadic, split, tetradic, monochrome</li><li>WCAG contrast ratios for every pair, AA/AAA badges</li><li>Lock colours, shuffle the rest, name your palette</li></ul>
+<p class="meta">13 KB · single HTML file · offline · localStorage</p>
+<a class="btn" href="apps/05-paletteworks.html">Open app →</a></article>
+<article class="card" data-search="typescale create · typography design a fluid type system: modular scale, clamp() css, line-height rhythm and live specimen preview. modular ratios (minor third → golden ratio) or custom fluid clamp() sizes between mobile and desktop widths specimen preview at every step with real text line-height and measure (characters per line) guidance export production css variables">
+<div class="cat">Create · Typography</div><h2>06. TypeScale</h2><p>Design a fluid type system: modular scale, clamp() CSS, line-height rhythm and live specimen preview.</p>
+<ul><li>Modular ratios (minor third → golden ratio) or custom</li><li>Fluid clamp() sizes between mobile and desktop widths</li><li>Specimen preview at every step with real text</li></ul>
+<p class="meta">11 KB · single HTML file · offline · localStorage</p>
+<a class="btn" href="apps/06-typescale.html">Open app →</a></article>
+<article class="card" data-search="storyboard pro create · video plan a video shot by shot: framing, camera moves, dialogue, durations and a printable board with total runtime. shot cards with size (ecu→els), angle, movement and lens feel automatic runtime from durations + dialogue word count reorder shots, duplicate, mark must-have vs optional coverage check: missing establishing / close-up warnings print the board or export a shot list (csv)">
+<div class="cat">Create · Video</div><h2>07. Storyboard Pro</h2><p>Plan a video shot by shot: framing, camera moves, dialogue, durations and a printable board with total runtime.</p>
+<ul><li>Shot cards with size (ECU→ELS), angle, movement and lens feel</li><li>Automatic runtime from durations + dialogue word count</li><li>Reorder shots, duplicate, mark must-have vs optional</li></ul>
+<p class="meta">14 KB · single HTML file · offline · localStorage</p>
+<a class="btn" href="apps/07-storyboard-pro.html">Open app →</a></article>
+<article class="card" data-search="slidesmith create · presentation build a clean slide deck in the browser: layouts, speaker notes, rehearsal timer and a standalone html export. slide layouts: title, bullets, big quote, two-column, image caption speaker notes + estimated talk time from notes word count present mode with keyboard arrows and progress rehearsal timer with per-slide pacing target export one self-contained html deck you can open anywhere">
+<div class="cat">Create · Presentation</div><h2>08. SlideSmith</h2><p>Build a clean slide deck in the browser: layouts, speaker notes, rehearsal timer and a standalone HTML export.</p>
+<ul><li>Slide layouts: title, bullets, big quote, two-column, image caption</li><li>Speaker notes + estimated talk time from notes word count</li><li>Present mode with keyboard arrows and progress</li></ul>
+<p class="meta">14 KB · single HTML file · offline · localStorage</p>
+<a class="btn" href="apps/08-slidesmith.html">Open app →</a></article>
+<article class="card" data-search="mindmap atlas create · thinking grow ideas as a real tree: add branches, auto-layout svg map, outline view and markdown export. unlimited branches with automatic tidy-tree layout (svg) colour by depth, collapse-free overview + outline mirror keyboard-friendly: select node, add child/sibling, rename, delete node count / depth / leaf statistics export outline as markdown or the map as svg">
+<div class="cat">Create · Thinking</div><h2>09. MindMap Atlas</h2><p>Grow ideas as a real tree: add branches, auto-layout SVG map, outline view and Markdown export.</p>
+<ul><li>Unlimited branches with automatic tidy-tree layout (SVG)</li><li>Colour by depth, collapse-free overview + outline mirror</li><li>Keyboard-friendly: select node, add child/sibling, rename, delete</li></ul>
+<p class="meta">13 KB · single HTML file · offline · localStorage</p>
+<a class="btn" href="apps/09-mindmap-atlas.html">Open app →</a></article>
+<article class="card" data-search="diagramdesk create · diagrams flowcharts and process diagrams from a tiny text language, rendered as clean svg with auto-layout. text syntax: a -> b, decisions {…}, labels on arrows automatic layered layout (longest-path ranking) cycle detection with a clear warning export svg for documents and slides templates: approval flow, support triage, study loop">
+<div class="cat">Create · Diagrams</div><h2>10. DiagramDesk</h2><p>Flowcharts and process diagrams from a tiny text language, rendered as clean SVG with auto-layout.</p>
+<ul><li>Text syntax: A -> B, decisions {…}, labels on arrows</li><li>Automatic layered layout (longest-path ranking)</li><li>Cycle detection with a clear warning</li></ul>
+<p class="meta">13 KB · single HTML file · offline · localStorage</p>
+<a class="btn" href="apps/10-diagramdesk.html">Open app →</a></article>
+<article class="card" data-search="musictheory lab create · music hear and see scales, chords and progressions: a playable piano, transposition and roman-numeral analysis. playable 2-octave piano (webaudio synth, no samples) scales: major, minor, modes, pentatonic, blues — highlighted on keys chord builder with inversions and note names progression player (i–v–vi–iv etc.) in any key frequency + interval reference for every note">
+<div class="cat">Create · Music</div><h2>11. MusicTheory Lab</h2><p>Hear and see scales, chords and progressions: a playable piano, transposition and Roman-numeral analysis.</p>
+<ul><li>Playable 2-octave piano (WebAudio synth, no samples)</li><li>Scales: major, minor, modes, pentatonic, blues — highlighted on keys</li><li>Chord builder with inversions and note names</li></ul>
+<p class="meta">13 KB · single HTML file · offline · localStorage</p>
+<a class="btn" href="apps/11-musictheory-lab.html">Open app →</a></article>
+<article class="card" data-search="beatgrid create · music a 16-step drum machine in the browser: synthesised kick, snare, hats and bass, swing, presets and pattern export. 4 tracks × 16 steps, all sounds synthesised (no samples) bpm + swing control, playhead that follows the beat presets: house, boom-bap, techno, bossa — then make them yours randomise with musical density rules, clear per track pattern export/import as json">
+<div class="cat">Create · Music</div><h2>12. BeatGrid</h2><p>A 16-step drum machine in the browser: synthesised kick, snare, hats and bass, swing, presets and pattern export.</p>
+<ul><li>4 tracks × 16 steps, all sounds synthesised (no samples)</li><li>BPM + swing control, playhead that follows the beat</li><li>Presets: house, boom-bap, techno, bossa — then make them yours</li></ul>
+<p class="meta">14 KB · single HTML file · offline · localStorage</p>
+<a class="btn" href="apps/12-beatgrid.html">Open app →</a></article>
+<article class="card" data-search="pixelsprite create · pixel art draw sprites and icons pixel by pixel: palette, fill, mirror mode, animation frames and png/svg export at any scale. grids 8×8 to 32×32 with paint, erase, fill and picker tools mirror symmetry mode for faces and icons up to 8 animation frames with onion-skin preview + play export crisp png (×1–×32) or vector svg rectangles starter sprites to remix">
+<div class="cat">Create · Pixel Art</div><h2>13. PixelSprite</h2><p>Draw sprites and icons pixel by pixel: palette, fill, mirror mode, animation frames and PNG/SVG export at any scale.</p>
+<ul><li>Grids 8×8 to 32×32 with paint, erase, fill and picker tools</li><li>Mirror symmetry mode for faces and icons</li><li>Up to 8 animation frames with onion-skin preview + play</li></ul>
+<p class="meta">15 KB · single HTML file · offline · localStorage</p>
+<a class="btn" href="apps/13-pixelsprite.html">Open app →</a></article>
+<article class="card" data-search="logosketch create · branding sketch logo concepts fast: geometric marks, wordmarks, colourways and small-size tests — export clean svg. mark shapes: circle, diamond, bars, leaf, wave, monogram letter wordmark with weight, tracking and layout controls one-colour, reversed and 16px favicon-size previews colourways from a curated accessible palette set export svg master + png">
+<div class="cat">Create · Branding</div><h2>14. LogoSketch</h2><p>Sketch logo concepts fast: geometric marks, wordmarks, colourways and small-size tests — export clean SVG.</p>
+<ul><li>Mark shapes: circle, diamond, bars, leaf, wave, monogram letter</li><li>Wordmark with weight, tracking and layout controls</li><li>One-colour, reversed and 16px favicon-size previews</li></ul>
+<p class="meta">14 KB · single HTML file · offline · localStorage</p>
+<a class="btn" href="apps/14-logosketch.html">Open app →</a></article>
+<article class="card" data-search="comicstrip create · comics make a 3–6 panel comic: scenes, characters, speech bubbles and captions, ready to print or share as an image. panel editor: background scene, character pose emoji-free svg figures speech / thought / shout bubbles with tail direction caption boxes and sound-effect words (pow!, splash…) reading-order check and dialogue word budget per panel print sheet + png export of the strip">
+<div class="cat">Create · Comics</div><h2>15. ComicStrip</h2><p>Make a 3–6 panel comic: scenes, characters, speech bubbles and captions, ready to print or share as an image.</p>
+<ul><li>Panel editor: background scene, character pose emoji-free SVG figures</li><li>Speech / thought / shout bubbles with tail direction</li><li>Caption boxes and sound-effect words (POW!, splash…)</li></ul>
+<p class="meta">15 KB · single HTML file · offline · localStorage</p>
+<a class="btn" href="apps/15-comicstrip.html">Open app →</a></article>
+<article class="card" data-search="recalldeck srs learn · memory flashcards with a real spaced-repetition engine (sm-2): due queue, grading, retention stats and deck import. sm-2 scheduling: intervals, ease factor, lapses per card due-today queue, new-card limit, grade again/hard/good/easy retention % and forecast of upcoming reviews create decks, bulk-add with tab/semicolon lines import/export decks as json or tsv">
+<div class="cat">Learn · Memory</div><h2>16. RecallDeck SRS</h2><p>Flashcards with a real spaced-repetition engine (SM-2): due queue, grading, retention stats and deck import.</p>
+<ul><li>SM-2 scheduling: intervals, ease factor, lapses per card</li><li>Due-today queue, new-card limit, grade Again/Hard/Good/Easy</li><li>Retention % and forecast of upcoming reviews</li></ul>
+<p class="meta">13 KB · single HTML file · offline · localStorage</p>
+<a class="btn" href="apps/16-recalldeck-srs.html">Open app →</a></article>
+<article class="card" data-search="quizarena learn · quiz build and run quizzes: question bank, timed mode, instant explanations, score history and shareable quiz files. question bank with categories, difficulty and explanations timed or relaxed mode, shuffled questions and answers per-category score breakdown after each run best score / attempts history kept locally export a quiz as json to share; import others'">
+<div class="cat">Learn · Quiz</div><h2>17. QuizArena</h2><p>Build and run quizzes: question bank, timed mode, instant explanations, score history and shareable quiz files.</p>
+<ul><li>Question bank with categories, difficulty and explanations</li><li>Timed or relaxed mode, shuffled questions and answers</li><li>Per-category score breakdown after each run</li></ul>
+<p class="meta">14 KB · single HTML file · offline · localStorage</p>
+<a class="btn" href="apps/17-quizarena.html">Open app →</a></article>
+<article class="card" data-search="linguapath learn · languages learn phrases that stick: themed phrasebooks (fr/es/de/it), listen with speech synthesis, and drill with mini-quizzes. built-in phrasebooks: greetings, food, travel, emergencies tap to hear pronunciation (device speech synthesis, offline voices) quiz mode: recognise, then recall — score per theme add your own phrases to any theme progress streaks stored locally">
+<div class="cat">Learn · Languages</div><h2>18. LinguaPath</h2><p>Learn phrases that stick: themed phrasebooks (FR/ES/DE/IT), listen with speech synthesis, and drill with mini-quizzes.</p>
+<ul><li>Built-in phrasebooks: greetings, food, travel, emergencies</li><li>Tap to hear pronunciation (device speech synthesis, offline voices)</li><li>Quiz mode: recognise, then recall — score per theme</li></ul>
+<p class="meta">14 KB · single HTML file · offline · localStorage</p>
+<a class="btn" href="apps/18-linguapath.html">Open app →</a></article>
+<article class="card" data-search="mathlab learn · mathematics plot functions, solve equations step by step, and practise arithmetic with generated drills that adapt to you. function plotter (polynomials, sin/cos, exp, log) on canvas quadratic & linear solver with discriminant and step explanation fraction simplifier and percentage toolkit adaptive arithmetic drills with streak and level saved explorations list">
+<div class="cat">Learn · Mathematics</div><h2>19. MathLab</h2><p>Plot functions, solve equations step by step, and practise arithmetic with generated drills that adapt to you.</p>
+<ul><li>Function plotter (polynomials, sin/cos, exp, log) on canvas</li><li>Quadratic & linear solver with discriminant and step explanation</li><li>Fraction simplifier and percentage toolkit</li></ul>
+<p class="meta">14 KB · single HTML file · offline · localStorage</p>
+<a class="btn" href="apps/19-mathlab.html">Open app →</a></article>
+<article class="card" data-search="geometrystudio learn · geometry see geometry move: shape explorer with live area/perimeter, triangle solver and pythagoras visual proof. shapes: rectangle, triangle, circle, trapezoid, regular polygon live drawing with dimension labels as you drag sliders triangle solver from three sides (angles via cosine law) pythagoras squares visual proof unit conversion cm ↔ m ↔ inches in results">
+<div class="cat">Learn · Geometry</div><h2>20. GeometryStudio</h2><p>See geometry move: shape explorer with live area/perimeter, triangle solver and Pythagoras visual proof.</p>
+<ul><li>Shapes: rectangle, triangle, circle, trapezoid, regular polygon</li><li>Live drawing with dimension labels as you drag sliders</li><li>Triangle solver from three sides (angles via cosine law)</li></ul>
+<p class="meta">15 KB · single HTML file · offline · localStorage</p>
+<a class="btn" href="apps/20-geometrystudio.html">Open app →</a></article>
+<article class="card" data-search="chembalance learn · chemistry molar masses, a mini periodic table and an equation balancer that shows its working — all offline. formula parser with parentheses: ca(oh)2, fe2(so4)3… molar mass + element composition percentages equation balancer (integer coefficients via linear algebra) periodic table explorer (36 common elements, categories) moles ↔ grams converter">
+<div class="cat">Learn · Chemistry</div><h2>21. ChemBalance</h2><p>Molar masses, a mini periodic table and an equation balancer that shows its working — all offline.</p>
+<ul><li>Formula parser with parentheses: Ca(OH)2, Fe2(SO4)3…</li><li>Molar mass + element composition percentages</li><li>Equation balancer (integer coefficients via linear algebra)</li></ul>
+<p class="meta">15 KB · single HTML file · offline · localStorage</p>
+<a class="btn" href="apps/21-chembalance.html">Open app →</a></article>
+<article class="card" data-search="physicsplayground learn · physics launch projectiles, swing pendulums and drop objects — interactive simulations with the maths shown beside them. projectile motion: angle, speed, gravity (earth/moon/mars) live trajectory + range, apex, flight-time readouts pendulum period explorer (length vs gravity) free-fall and energy (ke/pe) calculator compare two launches side by side (ghost trajectory)">
+<div class="cat">Learn · Physics</div><h2>22. PhysicsPlayground</h2><p>Launch projectiles, swing pendulums and drop objects — interactive simulations with the maths shown beside them.</p>
+<ul><li>Projectile motion: angle, speed, gravity (Earth/Moon/Mars)</li><li>Live trajectory + range, apex, flight-time readouts</li><li>Pendulum period explorer (length vs gravity)</li></ul>
+<p class="meta">14 KB · single HTML file · offline · localStorage</p>
+<a class="btn" href="apps/22-physics-playground.html">Open app →</a></article>
+<article class="card" data-search="biocell explorer learn · biology explore the cell interactively: labelled diagram, organelle cards, plant vs animal comparison and a self-test. clickable svg cell diagram (animal & plant modes) organelle function cards with 'what if it vanished?' prompts plant vs animal comparison table self-test quiz generated from the organelles classification mini-tool: kingdom sorting game">
+<div class="cat">Learn · Biology</div><h2>23. BioCell Explorer</h2><p>Explore the cell interactively: labelled diagram, organelle cards, plant vs animal comparison and a self-test.</p>
+<ul><li>Clickable SVG cell diagram (animal & plant modes)</li><li>Organelle function cards with 'what if it vanished?' prompts</li><li>Plant vs animal comparison table</li></ul>
+<p class="meta">14 KB · single HTML file · offline · localStorage</p>
+<a class="btn" href="apps/23-biocell-explorer.html">Open app →</a></article>
+<article class="card" data-search="geoatlas learn · geography master world geography offline: country explorer, capital quiz, flag-colour clues and region challenges. built-in dataset of 40 countries (capital, region, population band) capital quiz with streaks and region filter explorer: search, sort, compare two countries optional wikipedia summary lookup (online, with offline fallback) progress per region stored locally">
+<div class="cat">Learn · Geography</div><h2>24. GeoAtlas</h2><p>Master world geography offline: country explorer, capital quiz, flag-colour clues and region challenges.</p>
+<ul><li>Built-in dataset of 40 countries (capital, region, population band)</li><li>Capital quiz with streaks and region filter</li><li>Explorer: search, sort, compare two countries</li></ul>
+<p class="meta">14 KB · single HTML file · offline · localStorage</p>
+<a class="btn" href="apps/24-geoatlas.html">Open app →</a></article>
+<article class="card" data-search="historytimeline learn · history build and study timelines: place events, see eras at a glance, and test yourself with ordering challenges. visual timeline with era bands and zoom by century add your own events with year, era and significance ordering game: drag-free tap-to-order challenge with scoring 'years between' calculator for any two events starter timeline from antiquity to the space age">
+<div class="cat">Learn · History</div><h2>25. HistoryTimeline</h2><p>Build and study timelines: place events, see eras at a glance, and test yourself with ordering challenges.</p>
+<ul><li>Visual timeline with era bands and zoom by century</li><li>Add your own events with year, era and significance</li><li>Ordering game: drag-free tap-to-order challenge with scoring</li></ul>
+<p class="meta">13 KB · single HTML file · offline · localStorage</p>
+<a class="btn" href="apps/25-historytimeline.html">Open app →</a></article>
+<article class="card" data-search="readingshelf learn · reading your reading life in one shelf: track books, pages and pace, rate and review, and find your next read. shelf with status (want / reading / finished), rating, notes pages-per-day pace and finish-date estimate per book reading statistics: finished this year, average rating, genres optional open library search to add real books (online, fallback manual) export your shelf as csv">
+<div class="cat">Learn · Reading</div><h2>26. ReadingShelf</h2><p>Your reading life in one shelf: track books, pages and pace, rate and review, and find your next read.</p>
+<ul><li>Shelf with status (want / reading / finished), rating, notes</li><li>Pages-per-day pace and finish-date estimate per book</li><li>Reading statistics: finished this year, average rating, genres</li></ul>
+<p class="meta">14 KB · single HTML file · offline · localStorage</p>
+<a class="btn" href="apps/26-readingshelf.html">Open app →</a></article>
+<article class="card" data-search="researchnotes learn · research collect sources, take structured notes and generate clean citations (apa, mla, chicago) without an account. source library: book, article, website, video with metadata one-click citations in apa 7, mla 9 and chicago styles notes linked to sources with tags and quote capture bibliography export sorted alphabetically (markdown/text) fully offline source entry — nothing is fetched or sent anywhere">
+<div class="cat">Learn · Research</div><h2>27. ResearchNotes</h2><p>Collect sources, take structured notes and generate clean citations (APA, MLA, Chicago) without an account.</p>
+<ul><li>Source library: book, article, website, video with metadata</li><li>One-click citations in APA 7, MLA 9 and Chicago styles</li><li>Notes linked to sources with tags and quote capture</li></ul>
+<p class="meta">12 KB · single HTML file · offline · localStorage</p>
+<a class="btn" href="apps/27-researchnotes.html">Open app →</a></article>
+<article class="card" data-search="exam revision planner learn · study turn an exam date into a realistic revision plan: spaced sessions, pomodoro focus timer and progress tracking. plan generator: topics × exam date → spaced daily sessions pomodoro timer (25/5, adjustable) with session log topic confidence tracking that re-weights the plan today view: what to study, in what order, for how long streak and total focus minutes">
+<div class="cat">Learn · Study</div><h2>28. Exam Revision Planner</h2><p>Turn an exam date into a realistic revision plan: spaced sessions, Pomodoro focus timer and progress tracking.</p>
+<ul><li>Plan generator: topics × exam date → spaced daily sessions</li><li>Pomodoro timer (25/5, adjustable) with session log</li><li>Topic confidence tracking that re-weights the plan</li></ul>
+<p class="meta">14 KB · single HTML file · offline · localStorage</p>
+<a class="btn" href="apps/28-exam-revision-planner.html">Open app →</a></article>
+<article class="card" data-search="examsim learn · exams rehearse under real conditions: timed sections, negative marking options, answer review and grade boundaries. configurable exam: sections, duration, marks per question negative marking toggle (like competitive exams) question palette: answered / flagged / unseen at a glance instant marking with explanations and grade estimate attempt history to watch your trajectory">
+<div class="cat">Learn · Exams</div><h2>29. ExamSim</h2><p>Rehearse under real conditions: timed sections, negative marking options, answer review and grade boundaries.</p>
+<ul><li>Configurable exam: sections, duration, marks per question</li><li>Negative marking toggle (like competitive exams)</li><li>Question palette: answered / flagged / unseen at a glance</li></ul>
+<p class="meta">14 KB · single HTML file · offline · localStorage</p>
+<a class="btn" href="apps/29-examsim.html">Open app →</a></article>
+<article class="card" data-search="codeplayground learn · code write html/css/js and see it run instantly in a sandboxed preview — with console capture and starter projects. three editors (html, css, js) with live sandboxed preview (iframe sandbox) console output captured from your code, errors included starter projects: counter, canvas art, fetch-free to-do your code autosaves locally; download as one html file sandbox: preview cannot touch this page or your storage">
+<div class="cat">Learn · Code</div><h2>30. CodePlayground</h2><p>Write HTML/CSS/JS and see it run instantly in a sandboxed preview — with console capture and starter projects.</p>
+<ul><li>Three editors (HTML, CSS, JS) with live sandboxed preview (iframe sandbox)</li><li>Console output captured from your code, errors included</li><li>Starter projects: counter, canvas art, fetch-free to-do</li></ul>
+<p class="meta">13 KB · single HTML file · offline · localStorage</p>
+<a class="btn" href="apps/30-codeplayground.html">Open app →</a></article>
+<article class="card" data-search="regexlab work · developer test regular expressions with live match highlighting, capture groups, replacement preview and a cheat sheet. live highlighting of every match in your test text capture-group table per match (named groups supported) replace mode with $1 / $<name> substitution preview flag toggles (g i m s u) + common-pattern library plain-english explanation of your pattern's tokens">
+<div class="cat">Work · Developer</div><h2>31. RegexLab</h2><p>Test regular expressions with live match highlighting, capture groups, replacement preview and a cheat sheet.</p>
+<ul><li>Live highlighting of every match in your test text</li><li>Capture-group table per match (named groups supported)</li><li>Replace mode with $1 / $<name> substitution preview</li></ul>
+<p class="meta">13 KB · single HTML file · offline · localStorage</p>
+<a class="btn" href="apps/31-regexlab.html">Open app →</a></article>
+<article class="card" data-search="jsonstudio work · developer format, validate, explore and query json: tree view, path queries, statistics and diff between two documents. format / minify with clear syntax-error location collapsible tree explorer for nested data path query (users[0].name, items.*.price) with results document stats: depth, keys, types, size diff two json documents key by key">
+<div class="cat">Work · Developer</div><h2>32. JsonStudio</h2><p>Format, validate, explore and query JSON: tree view, path queries, statistics and diff between two documents.</p>
+<ul><li>Format / minify with clear syntax-error location</li><li>Collapsible tree explorer for nested data</li><li>Path query (users[0].name, items.*.price) with results</li></ul>
+<p class="meta">14 KB · single HTML file · offline · localStorage</p>
+<a class="btn" href="apps/32-jsonstudio.html">Open app →</a></article>
+<article class="card" data-search="resumeforge work · career build a clean, ats-friendly cv: structured sections, keyword check against a job ad, and print-perfect layout. structured editor: summary, experience, education, skills ats keyword match: paste a job ad, see coverage + missing terms bullet-point strength hints (verbs, numbers, length) two layouts (classic / modern) with live preview print to pdf via the browser — no watermark, no account">
+<div class="cat">Work · Career</div><h2>33. ResumeForge</h2><p>Build a clean, ATS-friendly CV: structured sections, keyword check against a job ad, and print-perfect layout.</p>
+<ul><li>Structured editor: summary, experience, education, skills</li><li>ATS keyword match: paste a job ad, see coverage + missing terms</li><li>Bullet-point strength hints (verbs, numbers, length)</li></ul>
+<p class="meta">15 KB · single HTML file · offline · localStorage</p>
+<a class="btn" href="apps/33-resumeforge.html">Open app →</a></article>
+<article class="card" data-search="invoicedesk work · finance professional invoices in minutes: line items, vat, discounts, numbering, due dates and a print-ready document. multiple invoices with status (draft / sent / paid / overdue) line items with quantities, unit prices, per-line vat rates discounts, totals ht/vat/ttc computed live automatic numbering and due-date tracking print / pdf export, revenue summary by status">
+<div class="cat">Work · Finance</div><h2>34. InvoiceDesk</h2><p>Professional invoices in minutes: line items, VAT, discounts, numbering, due dates and a print-ready document.</p>
+<ul><li>Multiple invoices with status (draft / sent / paid / overdue)</li><li>Line items with quantities, unit prices, per-line VAT rates</li><li>Discounts, totals HT/VAT/TTC computed live</li></ul>
+<p class="meta">15 KB · single HTML file · offline · localStorage</p>
+<a class="btn" href="apps/34-invoicedesk.html">Open app →</a></article>
+<article class="card" data-search="clientcrm local work · sales a private crm on your device: pipeline stages, follow-up reminders, deal values and conversion stats — no cloud. pipeline board: lead → contacted → proposal → won/lost follow-up dates with overdue highlighting deal values, weighted forecast by stage probability search, notes and last-contact tracking per client conversion rate and pipeline value dashboard">
+<div class="cat">Work · Sales</div><h2>35. ClientCRM Local</h2><p>A private CRM on your device: pipeline stages, follow-up reminders, deal values and conversion stats — no cloud.</p>
+<ul><li>Pipeline board: lead → contacted → proposal → won/lost</li><li>Follow-up dates with overdue highlighting</li><li>Deal values, weighted forecast by stage probability</li></ul>
+<p class="meta">13 KB · single HTML file · offline · localStorage</p>
+<a class="btn" href="apps/35-clientcrm-local.html">Open app →</a></article>
+<article class="card" data-search="stockroom pro work · inventory know what you have: skus, stock levels, low-stock alerts, valuation and a movement log — fully offline. products with sku, category, cost/price, reorder point stock movements: in / out / adjustment with history log low-stock alerts and total inventory valuation (cost & retail) search, category filter, margin per product csv export for spreadsheets">
+<div class="cat">Work · Inventory</div><h2>36. StockRoom Pro</h2><p>Know what you have: SKUs, stock levels, low-stock alerts, valuation and a movement log — fully offline.</p>
+<ul><li>Products with SKU, category, cost/price, reorder point</li><li>Stock movements: in / out / adjustment with history log</li><li>Low-stock alerts and total inventory valuation (cost & retail)</li></ul>
+<p class="meta">13 KB · single HTML file · offline · localStorage</p>
+<a class="btn" href="apps/36-stockroom-pro.html">Open app →</a></article>
+<article class="card" data-search="meetingroom work · meetings meetings that end with decisions: timed agenda, live notes, action items with owners, and clean minutes export. agenda items with minute budgets and a running timer decisions log separate from discussion notes action items with owner + due date, carried to a checklist meeting cost calculator (people × rate × time) — eye-opening export minutes as markdown">
+<div class="cat">Work · Meetings</div><h2>37. MeetingRoom</h2><p>Meetings that end with decisions: timed agenda, live notes, action items with owners, and clean minutes export.</p>
+<ul><li>Agenda items with minute budgets and a running timer</li><li>Decisions log separate from discussion notes</li><li>Action items with owner + due date, carried to a checklist</li></ul>
+<p class="meta">14 KB · single HTML file · offline · localStorage</p>
+<a class="btn" href="apps/37-meetingroom.html">Open app →</a></article>
+<article class="card" data-search="timeledger work · time track billable time by project: one-tap timer, manual entries, weekly totals and invoice-ready summaries. live timer per project with start/stop manual entries for forgotten sessions billable amounts from per-project hourly rates week view totals and csv export for invoicing rounding rules (exact / 6-min / 15-min)">
+<div class="cat">Work · Time</div><h2>38. TimeLedger</h2><p>Track billable time by project: one-tap timer, manual entries, weekly totals and invoice-ready summaries.</p>
+<ul><li>Live timer per project with start/stop</li><li>Manual entries for forgotten sessions</li><li>Billable amounts from per-project hourly rates</li></ul>
+<p class="meta">14 KB · single HTML file · offline · localStorage</p>
+<a class="btn" href="apps/38-timeledger.html">Open app →</a></article>
+<article class="card" data-search="accesscheck work · accessibility audit any html for accessibility basics: headings, alt text, labels, contrast pairs and keyboard traps — locally. paste html → instant checks (lang, title, headings order, alt, labels) colour-contrast tester with wcag aa/aaa verdicts link-text and button-name quality checks score with prioritised fix list sample broken page included to learn from">
+<div class="cat">Work · Accessibility</div><h2>39. AccessCheck</h2><p>Audit any HTML for accessibility basics: headings, alt text, labels, contrast pairs and keyboard traps — locally.</p>
+<ul><li>Paste HTML → instant checks (lang, title, headings order, alt, labels)</li><li>Colour-contrast tester with WCAG AA/AAA verdicts</li><li>Link-text and button-name quality checks</li></ul>
+<p class="meta">14 KB · single HTML file · offline · localStorage</p>
+<a class="btn" href="apps/39-accesscheck.html">Open app →</a></article>
+<article class="card" data-search="seolocal work · seo optimise a page before publishing: title/meta checks, keyword density, heading structure and a google-style preview. serp preview (desktop + mobile truncation) title / meta description length and keyword checks heading outline and keyword density analysis readability + internal-link suggestions from your text local-business checklist (nap, hours, reviews prompts)">
+<div class="cat">Work · SEO</div><h2>40. SeoLocal</h2><p>Optimise a page before publishing: title/meta checks, keyword density, heading structure and a Google-style preview.</p>
+<ul><li>SERP preview (desktop + mobile truncation)</li><li>Title / meta description length and keyword checks</li><li>Heading outline and keyword density analysis</li></ul>
+<p class="meta">13 KB · single HTML file · offline · localStorage</p>
+<a class="btn" href="apps/40-seolocal.html">Open app →</a></article>
+</main>
+<footer>MIT licensed, original code, anonymised. Data lives in each browser's
+localStorage — export regularly. See README.md for honest limits per app.</footer>
+</div>
+<script>
+const q=document.getElementById('q'),cat=document.getElementById('cat'),
+cards=[...document.querySelectorAll('.card')],count=document.getElementById('count');
+function filter(){const needle=q.value.toLowerCase(),c=cat.value.toLowerCase();let n=0;
+ for(const card of cards){const show=(!needle||card.dataset.search.includes(needle))
+  &&(!c||card.dataset.search.includes(c));
+  card.style.display=show?'':'none';if(show)n++}
+ count.textContent=n+' / 40 apps'}
+q.addEventListener('input',filter);cat.addEventListener('change',filter);filter();
+</script></body></html>

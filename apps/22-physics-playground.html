@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Launch projectiles, swing pendulums and drop objects — interactive simulations with the maths shown beside them.">
+<title>PhysicsPlayground — free, offline, local-first</title>
+<style>:root{--bg:#101418;--surface:#1a2129;--ink:#eef2f5;--muted:#a7b3bd;--accent:#ffb454;--on:#1a1206;--line:#2c3742;--font:ui-monospace,'SF Mono',Menlo,Consolas,monospace;--radius:10px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);line-height:1.5}
+a{color:var(--accent)}button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:4px}
+.skip{position:absolute;left:-999px}.skip:focus{left:12px;top:12px;background:var(--surface);padding:8px 14px;z-index:9}
+.shell{max-width:1180px;margin:0 auto;padding:20px 16px 48px}
+header.top{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;padding:18px 0 14px;border-bottom:2px solid var(--line)}
+.brand{display:flex;gap:14px;align-items:center;min-width:0}
+.mark{width:52px;height:52px;flex:0 0 52px;background:var(--accent);color:var(--on);display:grid;place-items:center;font-weight:800;font-size:22px;border-radius:var(--radius)}
+.mark.diamond{transform:rotate(45deg);border-radius:10px}.mark.diamond span{transform:rotate(-45deg)}
+.mark.circle{border-radius:50%}.mark.square{border-radius:4px}
+h1{font-size:clamp(26px,4.5vw,40px);line-height:1.05;margin:0;letter-spacing:-.02em}
+.tag{color:var(--muted);margin:4px 0 0;max-width:56ch}
+.cat{font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+.toolbar{display:flex;flex-wrap:wrap;gap:8px}
+.btn{background:var(--accent);color:var(--on);border:2px solid var(--accent);border-radius:var(--radius);padding:9px 15px;font-weight:700;cursor:pointer;min-height:44px}
+.btn:hover{filter:brightness(1.08)}.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn.small{padding:6px 11px;min-height:38px;font-size:14px}.btn.danger{background:transparent;color:#c62828;border-color:#e5b4b4}
+main{padding-top:20px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:16px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}.grid-side{display:grid;grid-template-columns:340px 1fr;gap:16px;align-items:start}
+@media(max-width:820px){.grid2,.grid-side{grid-template-columns:1fr}}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px;box-shadow:0 1px 3px rgba(0,0,0,.06)}
+.card h2{margin:0 0 10px;font-size:19px}.card h3{margin:16px 0 8px;font-size:16px}
+label{display:block;font-weight:650;font-size:14px;margin:12px 0 5px}
+input[type=text],input[type=number],input[type=date],input[type=email],input[type=search],input[type=time],select,textarea{width:100%;background:var(--bg);border:1px solid var(--line);border-radius:calc(var(--radius)*.7);padding:10px 12px;min-height:44px}
+textarea{min-height:110px;resize:vertical}.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.row>*{flex:1}.row>.btn{flex:0 0 auto}
+.stat{font-size:30px;font-weight:800;line-height:1.1}.muted{color:var(--muted)}.small{font-size:13px}
+.pill{display:inline-block;padding:2px 10px;border:1px solid var(--line);border-radius:999px;font-size:12px;font-weight:700}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+ul.clean{list-style:none;padding:0;margin:0}ul.clean li{padding:9px 0;border-bottom:1px solid var(--line)}
+.bar{height:12px;background:var(--bg);border:1px solid var(--line);border-radius:999px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--accent)}
+canvas.stage{width:100%;height:auto;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius)}
+pre.out{background:var(--bg);border:1px solid var(--line);border-radius:calc(var(--radius)*.7);padding:12px;overflow:auto;white-space:pre-wrap;word-break:break-word;font-size:13px}
+footer{margin-top:28px;color:var(--muted);font-size:13px;border-top:1px solid var(--line);padding-top:14px}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(80px);background:var(--ink);color:var(--bg);padding:11px 18px;border-radius:999px;font-weight:700;transition:transform .25s;z-index:20;max-width:92vw;text-align:center}
+.toast.show{transform:translateX(-50%)}
+body.layout-side .shell{max-width:1240px}body.layout-center .shell{max-width:880px}
+body.layout-center header.top{flex-direction:column;text-align:center;justify-content:center}
+body.layout-center .brand{flex-direction:column;text-align:center}
+@media print{.toolbar,.no-print{display:none!important}body{background:#fff}.card{box-shadow:none;break-inside:avoid}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body class="layout-side">
+<a class="skip" href="#main">Skip to main content</a>
+<div class="shell">
+<header class="top">
+  <div class="brand">
+    <div class="mark circle" aria-hidden="true"><span>P</span></div>
+    <div><div class="cat">Learn · Physics · Wave 2</div>
+    <h1>PhysicsPlayground</h1><p class="tag">Launch projectiles, swing pendulums and drop objects — interactive simulations with the maths shown beside them.</p></div>
+  </div>
+  <nav class="toolbar" aria-label="Data tools">
+    <button class="btn ghost" id="btn-export" type="button">Export JSON</button>
+    <button class="btn ghost" id="btn-import" type="button">Import</button>
+    <input type="file" id="file-import" accept="application/json" hidden aria-label="Import JSON file">
+    <button class="btn ghost" id="btn-reset" type="button">Reset</button>
+  </nav>
+</header>
+<main id="main">
+<section class="card"><h2>Projectile lab</h2><div class="row">
+ <label>Angle <span id="angv"></span>°<input id="angle" type="range" min="5" max="85" style="width:100%"></label>
+ <label>Speed <span id="spdv"></span> m/s<input id="speed" type="range" min="5" max="60" style="width:100%"></label>
+ <label>Gravity<select id="planet"><option value="9.81">Earth 9.81</option><option value="1.62">Moon 1.62</option><option value="3.71">Mars 3.71</option><option value="24.79">Jupiter 24.79</option></select></label>
+ <button class="btn" id="launch">Launch</button><button class="btn ghost" id="ghost">Keep as ghost</button></div>
+ <canvas id="cv" width="900" height="420" class="stage" aria-label="Projectile trajectory"></canvas>
+ <div id="readout" class="grid" style="margin-top:12px"></div></section>
+ <div class="grid2" style="margin-top:16px"><section class="card"><h2>Pendulum</h2>
+ <label>Length <span id="lenv"></span> m<input id="plen" type="range" min="0.2" max="3" step="0.1" style="width:100%"></label>
+ <canvas id="pcv" width="420" height="300" class="stage" aria-label="Pendulum"></canvas><p id="pout"></p></section>
+ <section class="card"><h2>Energy &amp; free fall</h2><div class="row">
+ <label>Mass (kg)<input id="mass" type="number" step="any" value="2"></label>
+ <label>Height (m)<input id="height" type="number" step="any" value="10"></label>
+ <button class="btn" id="energy">Compute</button></div><div id="eout"></div></section></div>
+<section class="card" style="margin-top:16px" aria-labelledby="about-h">
+  <h2 id="about-h">What this app really does</h2>
+  <div class="grid2"><ul class="clean"><li>Projectile motion: angle, speed, gravity (Earth/Moon/Mars)</li><li>Live trajectory + range, apex, flight-time readouts</li><li>Pendulum period explorer (length vs gravity)</li><li>Free-fall and energy (KE/PE) calculator</li><li>Compare two launches side by side (ghost trajectory)</li></ul>
+  <div><p class="muted">Idealised physics: no air resistance or friction unless stated — great for intuition, not engineering.</p>
+  <p class="small muted">Free &amp; open source (MIT). Works offline from a single file (<code>file://</code>).
+  Your data never leaves this browser: it is kept in <code>localStorage</code> under
+  <code>physics-playground-v1</code>. Export regularly — clearing browser data erases it. Press Ctrl/Cmd+S to save.</p></div></div>
+</section>
+</main>
+<footer>PhysicsPlayground · single-file local-first app · no account, no tracking, no paid tier.</footer>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+"use strict";
+const KEY="physics-playground-v1";
+const Core=(()=>{
+
+function projectile(angleDeg,speed,g=9.81){const t=angleDeg*Math.PI/180;
+ const vx=speed*Math.cos(t),vy=speed*Math.sin(t);
+ const flight=2*vy/g,range=vx*flight,apex=vy*vy/(2*g);
+ const points=[];for(let i=0;i<=60;i++){const time=flight*i/60;
+  points.push({x:vx*time,y:vy*time-0.5*g*time*time})}
+ return{vx:Math.round(vx*100)/100,vy:Math.round(vy*100)/100,flight:Math.round(flight*100)/100,
+  range:Math.round(range*10)/10,apex:Math.round(apex*10)/10,points}}
+function pendulumPeriod(length,g=9.81){return Math.round(2*Math.PI*Math.sqrt(length/g)*1000)/1000}
+function energy(mass,height,g=9.81){const pe=mass*g*height;
+ return{pe:Math.round(pe*10)/10,impactSpeed:Math.round(Math.sqrt(2*g*height)*100)/100,
+  fallTime:Math.round(Math.sqrt(2*height/g)*100)/100}}
+function sample(){return{angle:45,speed:30,g:9.81,plen:1,ghost:null}}
+function test(){const p=projectile(45,30);
+ return Math.abs(p.range-91.7)<0.5&&pendulumPeriod(1)===2.006&&energy(2,10).pe===196.2&&p.points.length===61}
+return{projectile,pendulumPeriod,energy,sample,test};
+
+})();
+if(typeof module!=="undefined")module.exports=Core;
+if(typeof document!=="undefined"){
+
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const fmt=(n,d=2)=>Number(n||0).toLocaleString(undefined,{maximumFractionDigits:d});
+let S; try{S=JSON.parse(localStorage.getItem(KEY))||Core.sample()}catch(e){S=Core.sample()}
+if(!S||typeof S!=="object")S=Core.sample();
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){toast("Storage full — export your data")}}
+function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("show");clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove("show"),2600)}
+function download(name,text,type="application/json"){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),800)}
+$("#btn-export").onclick=()=>download(KEY+".json",JSON.stringify(S,null,2));
+$("#btn-import").onclick=()=>$("#file-import").click();
+$("#file-import").onchange=e=>{const f=e.target.files[0];if(!f)return;f.text().then(t=>{try{const d=JSON.parse(t);if(!d||typeof d!=="object")throw 0;S=d;save();render();toast("Imported ✓")}catch(_){toast("Invalid JSON file")}})};
+$("#btn-reset").onclick=()=>{if(confirm("Reset this app to its sample data?")){S=Core.sample();save();render();toast("Reset done")}};
+document.addEventListener("keydown",e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="s"){e.preventDefault();save();toast("Saved locally ✓")}});
+
+
+let anim=null,pendAnim=null;
+function drawTraj(progress=1){const cv=$("#cv"),ctx=cv.getContext("2d");
+ ctx.clearRect(0,0,cv.width,cv.height);
+ const p=Core.projectile(S.angle,S.speed,S.g);
+ const maxX=Math.max(p.range,S.ghost?S.ghost.range:0,10)*1.08;
+ const maxY=Math.max(p.apex,S.ghost?S.ghost.apex:0,5)*1.25;
+ const X=x=>40+x/maxX*(cv.width-70),Y=y=>cv.height-36-y/maxY*(cv.height-70);
+ ctx.strokeStyle="#888";ctx.beginPath();ctx.moveTo(30,cv.height-36);ctx.lineTo(cv.width-10,cv.height-36);ctx.stroke();
+ const trace=(pts,color,upto)=>{ctx.strokeStyle=color;ctx.lineWidth=3;ctx.beginPath();
+  pts.slice(0,Math.max(2,Math.floor(pts.length*upto))).forEach((pt,i)=>{
+   i?ctx.lineTo(X(pt.x),Y(pt.y)):ctx.moveTo(X(pt.x),Y(pt.y))});ctx.stroke();
+  const last=pts[Math.min(pts.length-1,Math.floor(pts.length*upto))];
+  ctx.fillStyle=color;ctx.beginPath();ctx.arc(X(last.x),Y(last.y),7,0,7);ctx.fill()};
+ if(S.ghost)trace(S.ghost.points,"#999",1);
+ trace(p.points,getComputedStyle(document.body).getPropertyValue("--accent"),progress);
+ ctx.fillStyle="#666";ctx.font="13px system-ui";
+ ctx.fillText("0 m",34,cv.height-14);ctx.fillText(Math.round(maxX)+" m",cv.width-70,cv.height-14);
+ $("#readout").innerHTML=[["Range",p.range+" m"],["Apex",p.apex+" m"],["Flight time",p.flight+" s"],
+  ["vx / vy",p.vx+" / "+p.vy+" m/s"]]
+  .map(([k,v])=>`<div><div class="stat" style="font-size:24px">${v}</div><div class="muted small">${k}</div></div>`).join("")}
+function drawPendulum(){cancelAnimationFrame(pendAnim);const cv=$("#pcv"),ctx=cv.getContext("2d");
+ const T=Core.pendulumPeriod(S.plen,S.g);const t0=performance.now();
+ $("#pout").innerHTML=`Period T = 2π√(L/g) = <strong>${T} s</strong> · frequency ${Math.round(1/T*100)/100} Hz. Mass does not matter!`;
+ const frame=now=>{const t=(now-t0)/1000;const ang=0.55*Math.cos(2*Math.PI*t/T);
+  const L=S.plen*78,x=cv.width/2+L*Math.sin(ang),y=26+L*Math.cos(ang);
+  ctx.clearRect(0,0,cv.width,cv.height);
+  ctx.strokeStyle="#666";ctx.lineWidth=2;ctx.beginPath();
+  ctx.moveTo(cv.width/2,26);ctx.lineTo(x,y);ctx.stroke();
+  ctx.fillStyle=getComputedStyle(document.body).getPropertyValue("--accent");
+  ctx.beginPath();ctx.arc(x,y,17,0,7);ctx.fill();
+  pendAnim=requestAnimationFrame(frame)};
+ pendAnim=requestAnimationFrame(frame)}
+function render(){$("#angle").value=S.angle;$("#speed").value=S.speed;$("#planet").value=String(S.g);
+ $("#plen").value=S.plen;$("#angv").textContent=S.angle;$("#spdv").textContent=S.speed;
+ $("#lenv").textContent=S.plen;drawTraj(1);drawPendulum()}
+$("#angle").oninput=e=>{S.angle=+e.target.value;$("#angv").textContent=S.angle;save();drawTraj(1)};
+$("#speed").oninput=e=>{S.speed=+e.target.value;$("#spdv").textContent=S.speed;save();drawTraj(1)};
+$("#planet").onchange=e=>{S.g=+e.target.value;save();render()};
+$("#plen").oninput=e=>{S.plen=+e.target.value;$("#lenv").textContent=S.plen;save();drawPendulum()};
+$("#launch").onclick=()=>{cancelAnimationFrame(anim);const t0=performance.now();
+ const p=Core.projectile(S.angle,S.speed,S.g);const dur=Math.min(2600,p.flight*650);
+ const frame=now=>{const k=Math.min(1,(now-t0)/dur);drawTraj(k);
+  if(k<1)anim=requestAnimationFrame(frame)};anim=requestAnimationFrame(frame)};
+$("#ghost").onclick=()=>{S.ghost=Core.projectile(S.angle,S.speed,S.g);save();drawTraj(1);
+ toast("Ghost kept — change angle/speed to compare")};
+$("#energy").onclick=()=>{const r=Core.energy(+$("#mass").value,+$("#height").value,S.g);
+ $("#eout").innerHTML=`<p>Potential energy: <strong>${r.pe} J</strong> (becomes kinetic energy at impact)</p>
+ <p>Impact speed: <strong>${r.impactSpeed} m/s</strong> (${Math.round(r.impactSpeed*3.6)} km/h) · fall time <strong>${r.fallTime} s</strong></p>`};
+
+render();
+}
+</script>
+</body>
+</html>

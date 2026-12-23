@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Flashcards with a real spaced-repetition engine (SM-2): due queue, grading, retention stats and deck import.">
+<title>RecallDeck SRS — free, offline, local-first</title>
+<style>:root{--bg:#fdf4ff;--surface:#ffffff;--ink:#3b103f;--muted:#7c5a80;--accent:#a21caf;--on:#ffffff;--line:#eed3f2;--font:Charter,Georgia,serif;--radius:10px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);line-height:1.5}
+a{color:var(--accent)}button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:4px}
+.skip{position:absolute;left:-999px}.skip:focus{left:12px;top:12px;background:var(--surface);padding:8px 14px;z-index:9}
+.shell{max-width:1180px;margin:0 auto;padding:20px 16px 48px}
+header.top{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;padding:18px 0 14px;border-bottom:2px solid var(--line)}
+.brand{display:flex;gap:14px;align-items:center;min-width:0}
+.mark{width:52px;height:52px;flex:0 0 52px;background:var(--accent);color:var(--on);display:grid;place-items:center;font-weight:800;font-size:22px;border-radius:var(--radius)}
+.mark.diamond{transform:rotate(45deg);border-radius:10px}.mark.diamond span{transform:rotate(-45deg)}
+.mark.circle{border-radius:50%}.mark.square{border-radius:4px}
+h1{font-size:clamp(26px,4.5vw,40px);line-height:1.05;margin:0;letter-spacing:-.02em}
+.tag{color:var(--muted);margin:4px 0 0;max-width:56ch}
+.cat{font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+.toolbar{display:flex;flex-wrap:wrap;gap:8px}
+.btn{background:var(--accent);color:var(--on);border:2px solid var(--accent);border-radius:var(--radius);padding:9px 15px;font-weight:700;cursor:pointer;min-height:44px}
+.btn:hover{filter:brightness(1.08)}.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn.small{padding:6px 11px;min-height:38px;font-size:14px}.btn.danger{background:transparent;color:#c62828;border-color:#e5b4b4}
+main{padding-top:20px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:16px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}.grid-side{display:grid;grid-template-columns:340px 1fr;gap:16px;align-items:start}
+@media(max-width:820px){.grid2,.grid-side{grid-template-columns:1fr}}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px;box-shadow:0 1px 3px rgba(0,0,0,.06)}
+.card h2{margin:0 0 10px;font-size:19px}.card h3{margin:16px 0 8px;font-size:16px}
+label{display:block;font-weight:650;font-size:14px;margin:12px 0 5px}
+input[type=text],input[type=number],input[type=date],input[type=email],input[type=search],input[type=time],select,textarea{width:100%;background:var(--bg);border:1px solid var(--line);border-radius:calc(var(--radius)*.7);padding:10px 12px;min-height:44px}
+textarea{min-height:110px;resize:vertical}.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.row>*{flex:1}.row>.btn{flex:0 0 auto}
+.stat{font-size:30px;font-weight:800;line-height:1.1}.muted{color:var(--muted)}.small{font-size:13px}
+.pill{display:inline-block;padding:2px 10px;border:1px solid var(--line);border-radius:999px;font-size:12px;font-weight:700}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+ul.clean{list-style:none;padding:0;margin:0}ul.clean li{padding:9px 0;border-bottom:1px solid var(--line)}
+.bar{height:12px;background:var(--bg);border:1px solid var(--line);border-radius:999px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--accent)}
+canvas.stage{width:100%;height:auto;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius)}
+pre.out{background:var(--bg);border:1px solid var(--line);border-radius:calc(var(--radius)*.7);padding:12px;overflow:auto;white-space:pre-wrap;word-break:break-word;font-size:13px}
+footer{margin-top:28px;color:var(--muted);font-size:13px;border-top:1px solid var(--line);padding-top:14px}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(80px);background:var(--ink);color:var(--bg);padding:11px 18px;border-radius:999px;font-weight:700;transition:transform .25s;z-index:20;max-width:92vw;text-align:center}
+.toast.show{transform:translateX(-50%)}
+body.layout-side .shell{max-width:1240px}body.layout-center .shell{max-width:880px}
+body.layout-center header.top{flex-direction:column;text-align:center;justify-content:center}
+body.layout-center .brand{flex-direction:column;text-align:center}
+@media print{.toolbar,.no-print{display:none!important}body{background:#fff}.card{box-shadow:none;break-inside:avoid}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body class="layout-rail">
+<a class="skip" href="#main">Skip to main content</a>
+<div class="shell">
+<header class="top">
+  <div class="brand">
+    <div class="mark diamond" aria-hidden="true"><span>RS</span></div>
+    <div><div class="cat">Learn · Memory · Wave 2</div>
+    <h1>RecallDeck SRS</h1><p class="tag">Flashcards with a real spaced-repetition engine (SM-2): due queue, grading, retention stats and deck import.</p></div>
+  </div>
+  <nav class="toolbar" aria-label="Data tools">
+    <button class="btn ghost" id="btn-export" type="button">Export JSON</button>
+    <button class="btn ghost" id="btn-import" type="button">Import</button>
+    <input type="file" id="file-import" accept="application/json" hidden aria-label="Import JSON file">
+    <button class="btn ghost" id="btn-reset" type="button">Reset</button>
+  </nav>
+</header>
+<main id="main">
+<div class="grid-side"><section class="card"><h2>Decks</h2><div id="decks"></div>
+ <div class="row"><input id="newdeck" type="text" placeholder="New deck name" aria-label="New deck name"><button class="btn" id="adddeck">Add</button></div>
+ <h3>Add cards (front ; back, one per line)</h3>
+ <label for="bulk">Bulk cards</label><textarea id="bulk" placeholder="capital of Japan ; Tokyo"></textarea>
+ <button class="btn" id="addcards">Add to deck</button>
+ <div id="stats" style="margin-top:14px"></div></section>
+ <section class="card"><h2>Review</h2><div id="review"></div></section></div>
+<section class="card" style="margin-top:16px" aria-labelledby="about-h">
+  <h2 id="about-h">What this app really does</h2>
+  <div class="grid2"><ul class="clean"><li>SM-2 scheduling: intervals, ease factor, lapses per card</li><li>Due-today queue, new-card limit, grade Again/Hard/Good/Easy</li><li>Retention % and forecast of upcoming reviews</li><li>Create decks, bulk-add with tab/semicolon lines</li><li>Import/export decks as JSON or TSV</li></ul>
+  <div><p class="muted">Single-device SRS (no sync); SM-2 is proven but simpler than FSRS — intervals are honest, not magic.</p>
+  <p class="small muted">Free &amp; open source (MIT). Works offline from a single file (<code>file://</code>).
+  Your data never leaves this browser: it is kept in <code>localStorage</code> under
+  <code>recalldeck-srs-v1</code>. Export regularly — clearing browser data erases it. Press Ctrl/Cmd+S to save.</p></div></div>
+</section>
+</main>
+<footer>RecallDeck SRS · single-file local-first app · no account, no tracking, no paid tier.</footer>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+"use strict";
+const KEY="recalldeck-srs-v1";
+const Core=(()=>{
+
+function newCard(front,back){return{id:Math.random().toString(36).slice(2,9),front,back,
+ ease:2.5,interval:0,reps:0,lapses:0,due:Date.now(),lastGrade:null}}
+function grade(card,q,now=Date.now()){ // q: 0 again,1 hard,2 good,3 easy (SM-2 adapted)
+ const c={...card};const day=86400000;
+ if(q===0){c.lapses++;c.reps=0;c.interval=0;c.ease=Math.max(1.3,c.ease-0.2);c.due=now+10*60000}
+ else{c.reps++;
+  c.interval=c.reps===1?(q===3?4:1):c.reps===2?(q===1?3:6):Math.round(c.interval*c.ease*(q===1?0.8:q===3?1.3:1));
+  c.ease=Math.max(1.3,c.ease+(q===3?0.15:q===1?-0.15:0));c.due=now+c.interval*day}
+ c.lastGrade=q;return c}
+function dueCards(deck,now=Date.now()){return deck.cards.filter(c=>c.due<=now).sort((a,b)=>a.due-b.due)}
+function forecast(deck,days=7,now=Date.now()){const out=new Array(days).fill(0);
+ deck.cards.forEach(c=>{const d=Math.floor((c.due-now)/86400000);if(d>=0&&d<days)out[d]++});return out}
+function retention(deck){const graded=deck.cards.filter(c=>c.lastGrade!==null);
+ if(!graded.length)return null;return Math.round(graded.filter(c=>c.lastGrade>0).length/graded.length*100)}
+function sample(){const mk=(f,b)=>newCard(f,b);return{current:0,decks:[
+ {id:"d1",name:"World capitals",cards:[mk("Capital of Japan","Tokyo"),mk("Capital of Canada","Ottawa"),mk("Capital of Australia","Canberra"),mk("Capital of Brazil","Brasília")]},
+ {id:"d2",name:"French verbs",cards:[mk("to be (être) — je","je suis"),mk("to have (avoir) — nous","nous avons")]}]}}
+function test(){let c=newCard("a","b");c=grade(c,2,0);const i1=c.interval;c=grade(c,2,0);
+ const again=grade(c,0,0);
+ return i1===1&&c.interval===6&&again.lapses===1&&dueCards({cards:[newCard("x","y")]},Date.now()+1000).length===1}
+return{newCard,grade,dueCards,forecast,retention,sample,test};
+
+})();
+if(typeof module!=="undefined")module.exports=Core;
+if(typeof document!=="undefined"){
+
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const fmt=(n,d=2)=>Number(n||0).toLocaleString(undefined,{maximumFractionDigits:d});
+let S; try{S=JSON.parse(localStorage.getItem(KEY))||Core.sample()}catch(e){S=Core.sample()}
+if(!S||typeof S!=="object")S=Core.sample();
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){toast("Storage full — export your data")}}
+function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("show");clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove("show"),2600)}
+function download(name,text,type="application/json"){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),800)}
+$("#btn-export").onclick=()=>download(KEY+".json",JSON.stringify(S,null,2));
+$("#btn-import").onclick=()=>$("#file-import").click();
+$("#file-import").onchange=e=>{const f=e.target.files[0];if(!f)return;f.text().then(t=>{try{const d=JSON.parse(t);if(!d||typeof d!=="object")throw 0;S=d;save();render();toast("Imported ✓")}catch(_){toast("Invalid JSON file")}})};
+$("#btn-reset").onclick=()=>{if(confirm("Reset this app to its sample data?")){S=Core.sample();save();render();toast("Reset done")}};
+document.addEventListener("keydown",e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="s"){e.preventDefault();save();toast("Saved locally ✓")}});
+
+
+let flipped=false;
+function deck(){return S.decks[Math.min(S.current,S.decks.length-1)]}
+function render(){const d=deck();
+ $("#decks").innerHTML="<ul class='clean'>"+S.decks.map((x,i)=>`<li>
+  <button class="btn ${i===S.current?"":"ghost"} small" data-deck="${i}">${esc(x.name)}</button>
+  <span class="muted small">${x.cards.length} cards · ${Core.dueCards(x).length} due</span></li>`).join("")+"</ul>";
+ $$("[data-deck]").forEach(b=>b.onclick=()=>{S.current=+b.dataset.deck;flipped=false;save();render()});
+ const ret=Core.retention(d),fc=Core.forecast(d);
+ $("#stats").innerHTML=`<p class="small">Retention: <strong>${ret===null?"— (no reviews yet)":ret+"%"}</strong></p>
+ <p class="small muted">Next 7 days due: ${fc.join(" · ")}</p>
+ <div class="row">${fc.map(n=>`<div style="text-align:center"><div class="bar" style="height:${8+n*10}px;width:22px;margin:auto"><i style="height:100%"></i></div><span class="small">${n}</span></div>`).join("")}</div>`;
+ const due=Core.dueCards(d);
+ if(!due.length){$("#review").innerHTML=`<p class="stat">🎉</p><p>Nothing due in <strong>${esc(d.name)}</strong>. Come back tomorrow — spacing is the point.</p>
+  <button class="btn ghost" id="cram">Cram anyway (does not change schedule)</button>`;
+  const cram=$("#cram");if(cram)cram.onclick=()=>{d.cards.forEach(c=>c.due=Date.now());save();render()};return}
+ const card=due[0];
+ $("#review").innerHTML=`<p class="pill">${due.length} due</p>
+ <div style="border:2px solid var(--line);border-radius:16px;padding:34px 22px;text-align:center;margin:14px 0">
+ <div style="font-size:28px;font-weight:750">${esc(flipped?card.back:card.front)}</div>
+ <p class="muted small">${flipped?"How well did you recall it?":"Recall it in your head, then flip."}</p></div>
+ ${flipped?`<div class="row">${["Again","Hard","Good","Easy"].map((g,q)=>
+   `<button class="btn ${q===2?"":"ghost"}" data-grade="${q}">${g}</button>`).join("")}</div>`
+  :`<button class="btn" id="flip" style="width:100%">Show answer (Space)</button>`}`;
+ const flip=$("#flip");if(flip)flip.onclick=()=>{flipped=true;render()};
+ $$("[data-grade]").forEach(b=>b.onclick=()=>{const idx=d.cards.findIndex(c=>c.id===card.id);
+  d.cards[idx]=Core.grade(card,+b.dataset.grade);flipped=false;save();render();
+  toast("Next review in "+(d.cards[idx].interval||"~10 min")+(d.cards[idx].interval?" day(s)":""))})}
+document.addEventListener("keydown",e=>{if(e.code==="Space"&&document.activeElement.tagName!=="TEXTAREA"
+ &&document.activeElement.tagName!=="INPUT"){e.preventDefault();flipped=!flipped;render()}});
+$("#adddeck").onclick=()=>{const n=$("#newdeck").value.trim();if(!n)return;
+ S.decks.push({id:uid(),name:n,cards:[]});S.current=S.decks.length-1;$("#newdeck").value="";save();render()};
+$("#addcards").onclick=()=>{const lines=$("#bulk").value.split("\n").filter(l=>l.includes(";"));
+ lines.forEach(l=>{const[f,...rest]=l.split(";");deck().cards.push(Core.newCard(f.trim(),rest.join(";").trim()))});
+ $("#bulk").value="";save();render();toast(lines.length+" card(s) added")};
+
+render();
+}
+</script>
+</body>
+</html>

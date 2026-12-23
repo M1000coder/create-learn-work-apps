@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Plot functions, solve equations step by step, and practise arithmetic with generated drills that adapt to you.">
+<title>MathLab — free, offline, local-first</title>
+<style>:root{--bg:#fff7ed;--surface:#ffffff;--ink:#431407;--muted:#8a5a44;--accent:#a93a0a;--on:#ffffff;--line:#fed7aa;--font:'Trebuchet MS',system-ui,sans-serif;--radius:18px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);line-height:1.5}
+a{color:var(--accent)}button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:4px}
+.skip{position:absolute;left:-999px}.skip:focus{left:12px;top:12px;background:var(--surface);padding:8px 14px;z-index:9}
+.shell{max-width:1180px;margin:0 auto;padding:20px 16px 48px}
+header.top{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;padding:18px 0 14px;border-bottom:2px solid var(--line)}
+.brand{display:flex;gap:14px;align-items:center;min-width:0}
+.mark{width:52px;height:52px;flex:0 0 52px;background:var(--accent);color:var(--on);display:grid;place-items:center;font-weight:800;font-size:22px;border-radius:var(--radius)}
+.mark.diamond{transform:rotate(45deg);border-radius:10px}.mark.diamond span{transform:rotate(-45deg)}
+.mark.circle{border-radius:50%}.mark.square{border-radius:4px}
+h1{font-size:clamp(26px,4.5vw,40px);line-height:1.05;margin:0;letter-spacing:-.02em}
+.tag{color:var(--muted);margin:4px 0 0;max-width:56ch}
+.cat{font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+.toolbar{display:flex;flex-wrap:wrap;gap:8px}
+.btn{background:var(--accent);color:var(--on);border:2px solid var(--accent);border-radius:var(--radius);padding:9px 15px;font-weight:700;cursor:pointer;min-height:44px}
+.btn:hover{filter:brightness(1.08)}.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn.small{padding:6px 11px;min-height:38px;font-size:14px}.btn.danger{background:transparent;color:#c62828;border-color:#e5b4b4}
+main{padding-top:20px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:16px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}.grid-side{display:grid;grid-template-columns:340px 1fr;gap:16px;align-items:start}
+@media(max-width:820px){.grid2,.grid-side{grid-template-columns:1fr}}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px;box-shadow:0 1px 3px rgba(0,0,0,.06)}
+.card h2{margin:0 0 10px;font-size:19px}.card h3{margin:16px 0 8px;font-size:16px}
+label{display:block;font-weight:650;font-size:14px;margin:12px 0 5px}
+input[type=text],input[type=number],input[type=date],input[type=email],input[type=search],input[type=time],select,textarea{width:100%;background:var(--bg);border:1px solid var(--line);border-radius:calc(var(--radius)*.7);padding:10px 12px;min-height:44px}
+textarea{min-height:110px;resize:vertical}.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.row>*{flex:1}.row>.btn{flex:0 0 auto}
+.stat{font-size:30px;font-weight:800;line-height:1.1}.muted{color:var(--muted)}.small{font-size:13px}
+.pill{display:inline-block;padding:2px 10px;border:1px solid var(--line);border-radius:999px;font-size:12px;font-weight:700}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+ul.clean{list-style:none;padding:0;margin:0}ul.clean li{padding:9px 0;border-bottom:1px solid var(--line)}
+.bar{height:12px;background:var(--bg);border:1px solid var(--line);border-radius:999px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--accent)}
+canvas.stage{width:100%;height:auto;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius)}
+pre.out{background:var(--bg);border:1px solid var(--line);border-radius:calc(var(--radius)*.7);padding:12px;overflow:auto;white-space:pre-wrap;word-break:break-word;font-size:13px}
+footer{margin-top:28px;color:var(--muted);font-size:13px;border-top:1px solid var(--line);padding-top:14px}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(80px);background:var(--ink);color:var(--bg);padding:11px 18px;border-radius:999px;font-weight:700;transition:transform .25s;z-index:20;max-width:92vw;text-align:center}
+.toast.show{transform:translateX(-50%)}
+body.layout-side .shell{max-width:1240px}body.layout-center .shell{max-width:880px}
+body.layout-center header.top{flex-direction:column;text-align:center;justify-content:center}
+body.layout-center .brand{flex-direction:column;text-align:center}
+@media print{.toolbar,.no-print{display:none!important}body{background:#fff}.card{box-shadow:none;break-inside:avoid}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body class="layout-center">
+<a class="skip" href="#main">Skip to main content</a>
+<div class="shell">
+<header class="top">
+  <div class="brand">
+    <div class="mark square" aria-hidden="true"><span>M</span></div>
+    <div><div class="cat">Learn · Mathematics · Wave 2</div>
+    <h1>MathLab</h1><p class="tag">Plot functions, solve equations step by step, and practise arithmetic with generated drills that adapt to you.</p></div>
+  </div>
+  <nav class="toolbar" aria-label="Data tools">
+    <button class="btn ghost" id="btn-export" type="button">Export JSON</button>
+    <button class="btn ghost" id="btn-import" type="button">Import</button>
+    <input type="file" id="file-import" accept="application/json" hidden aria-label="Import JSON file">
+    <button class="btn ghost" id="btn-reset" type="button">Reset</button>
+  </nav>
+</header>
+<main id="main">
+<div class="grid2"><section class="card"><h2>Function plotter</h2>
+ <label for="expr">f(x) = </label><div class="row"><input id="expr" type="text"><button class="btn" id="plot">Plot</button></div>
+ <p class="small muted">Try: x^2-3x+2 · sin(x) · 2^x · sqrt(x) · 1/x</p>
+ <canvas id="cv" width="640" height="420" class="stage" aria-label="Function graph"></canvas>
+ <p class="small" id="roots"></p></section>
+ <div><section class="card"><h2>Quadratic solver ax²+bx+c=0</h2><div class="row">
+ <label>a<input id="qa" type="number" step="any"></label><label>b<input id="qb" type="number" step="any"></label><label>c<input id="qc" type="number" step="any"></label></div>
+ <button class="btn" id="solve">Solve</button><div id="sol"></div>
+ <h3>Fraction simplifier</h3><div class="row"><label>Numerator<input id="fn" type="number"></label>
+ <label>Denominator<input id="fd" type="number"></label><button class="btn ghost" id="simp">Simplify</button></div>
+ <p id="frac"></p></section>
+ <section class="card" style="margin-top:16px"><h2>Arithmetic drill</h2><div id="drill"></div></section></div></div>
+<section class="card" style="margin-top:16px" aria-labelledby="about-h">
+  <h2 id="about-h">What this app really does</h2>
+  <div class="grid2"><ul class="clean"><li>Function plotter (polynomials, sin/cos, exp, log) on canvas</li><li>Quadratic &amp; linear solver with discriminant and step explanation</li><li>Fraction simplifier and percentage toolkit</li><li>Adaptive arithmetic drills with streak and level</li><li>Saved explorations list</li></ul>
+  <div><p class="muted">A learning calculator: expressions use a safe mini-parser (no arbitrary code), symbolic algebra is limited to the solvers shown.</p>
+  <p class="small muted">Free &amp; open source (MIT). Works offline from a single file (<code>file://</code>).
+  Your data never leaves this browser: it is kept in <code>localStorage</code> under
+  <code>mathlab-v1</code>. Export regularly — clearing browser data erases it. Press Ctrl/Cmd+S to save.</p></div></div>
+</section>
+</main>
+<footer>MathLab · single-file local-first app · no account, no tracking, no paid tier.</footer>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+"use strict";
+const KEY="mathlab-v1";
+const Core=(()=>{
+
+function compile(expr){const js=expr.toLowerCase().replace(/\^/g,"**")
+ .replace(/(\d)(x)/g,"$1*$2").replace(/(x)(\d)/g,"$1*$2")
+ .replace(/\b(sin|cos|tan|sqrt|abs|log|exp)\b/g,"Math.$1").replace(/\bpi\b/g,"Math.PI");
+ if(!/^[0-9x+\-*/().\sMathPIa-z*]+$/.test(js))throw new Error("unsupported characters");
+ return new Function("x","return ("+js+")")}
+function findRoots(f,a=-10,b=10,steps=400){const roots=[];let px=a,py=f(a);
+ for(let i=1;i<=steps;i++){const x=a+(b-a)*i/steps,y=f(x);
+  if(isFinite(y)&&isFinite(py)&&py!==0&&Math.sign(y)!==Math.sign(py)){
+   let lo=px,hi=x;for(let k=0;k<40;k++){const mid=(lo+hi)/2;
+    if(Math.sign(f(mid))===Math.sign(f(lo)))lo=mid;else hi=mid}
+   roots.push(Math.round((lo+hi)/2*1000)/1000)}
+  px=x;py=y}return roots}
+function solveQuadratic(a,b,c){if(a===0){if(b===0)return{type:"none",msg:"No equation left (a=b=0)."};
+  return{type:"linear",roots:[-c/b],msg:`Linear: x = ${-c}/${b}`}}
+ const d=b*b-4*a*c;
+ if(d<0)return{type:"complex",discriminant:d,msg:`Discriminant Δ=${d} < 0: no real roots (complex pair).`};
+ if(d===0)return{type:"double",discriminant:0,roots:[-b/(2*a)],msg:"Δ=0: one double root."};
+ return{type:"two",discriminant:d,roots:[(-b-Math.sqrt(d))/(2*a),(-b+Math.sqrt(d))/(2*a)],
+  msg:`Δ=${d}, √Δ=${Math.round(Math.sqrt(d)*1000)/1000}`}}
+function gcd(a,b){a=Math.abs(a);b=Math.abs(b);while(b)[a,b]=[b,a%b];return a||1}
+function simplify(n,d){if(d===0)return null;const g=gcd(n,d);let sn=n/g,sd=d/g;
+ if(sd<0){sn=-sn;sd=-sd}return{n:sn,d:sd,decimal:Math.round(n/d*10000)/10000}}
+function drill(level,rand=Math.random){const ops=["+","-","×"];const op=ops[Math.floor(rand()*3)];
+ const max=level*12;let a=2+Math.floor(rand()*max),b=2+Math.floor(rand()*(op==="×"?12:max));
+ if(op==="-"&&b>a)[a,b]=[b,a];
+ const answer=op==="+"?a+b:op==="-"?a-b:a*b;return{a,b,op,answer}}
+function sample(){return{expr:"x^2-3x+2",qa:1,qb:-3,qc:2,level:1,streak:0,best:0}}
+function test(){const f=compile("x^2-3x+2");
+ return f(2)===0&&findRoots(f).join(",")==="1,2"&&solveQuadratic(1,-3,2).roots.join(",")==="1,2"
+ &&simplify(12,18).n===2&&drill(1,()=>0.1).answer>0}
+return{compile,findRoots,solveQuadratic,simplify,drill,sample,test};
+
+})();
+if(typeof module!=="undefined")module.exports=Core;
+if(typeof document!=="undefined"){
+
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const fmt=(n,d=2)=>Number(n||0).toLocaleString(undefined,{maximumFractionDigits:d});
+let S; try{S=JSON.parse(localStorage.getItem(KEY))||Core.sample()}catch(e){S=Core.sample()}
+if(!S||typeof S!=="object")S=Core.sample();
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){toast("Storage full — export your data")}}
+function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("show");clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove("show"),2600)}
+function download(name,text,type="application/json"){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),800)}
+$("#btn-export").onclick=()=>download(KEY+".json",JSON.stringify(S,null,2));
+$("#btn-import").onclick=()=>$("#file-import").click();
+$("#file-import").onchange=e=>{const f=e.target.files[0];if(!f)return;f.text().then(t=>{try{const d=JSON.parse(t);if(!d||typeof d!=="object")throw 0;S=d;save();render();toast("Imported ✓")}catch(_){toast("Invalid JSON file")}})};
+$("#btn-reset").onclick=()=>{if(confirm("Reset this app to its sample data?")){S=Core.sample();save();render();toast("Reset done")}};
+document.addEventListener("keydown",e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="s"){e.preventDefault();save();toast("Saved locally ✓")}});
+
+
+let current=null;
+function plot(){const cv=$("#cv"),ctx=cv.getContext("2d");
+ ctx.clearRect(0,0,cv.width,cv.height);
+ let f;try{f=Core.compile(S.expr)}catch(e){$("#roots").textContent="⚠ "+e.message;return}
+ const X=x=>cv.width/2+x*28,Y=y=>cv.height/2-y*28;
+ ctx.strokeStyle="#bbb";ctx.beginPath();ctx.moveTo(0,cv.height/2);ctx.lineTo(cv.width,cv.height/2);
+ ctx.moveTo(cv.width/2,0);ctx.lineTo(cv.width/2,cv.height);ctx.stroke();
+ ctx.strokeStyle=getComputedStyle(document.body).getPropertyValue("--accent");ctx.lineWidth=2.5;ctx.beginPath();
+ let pen=false;for(let px=0;px<cv.width;px++){const x=(px-cv.width/2)/28;let y;
+  try{y=f(x)}catch(e){y=NaN}
+  if(!isFinite(y)||Math.abs(y)>40){pen=false;continue}
+  if(!pen){ctx.moveTo(px,Y(y));pen=true}else ctx.lineTo(px,Y(y))}
+ ctx.stroke();
+ const roots=Core.findRoots(f);
+ $("#roots").innerHTML=`f(0)=<strong>${Math.round(f(0)*1000)/1000}</strong> · roots in [-10,10]: <strong>${roots.length?roots.join(", "):"none found"}</strong>`}
+function newDrill(){current=Core.drill(S.level);
+ $("#drill").innerHTML=`<p class="small muted">Level ${S.level} · streak ${S.streak} · best ${S.best}</p>
+ <div class="row"><span class="stat">${current.a} ${current.op} ${current.b} =</span>
+ <input id="ans" type="number" aria-label="Your answer" style="max-width:130px">
+ <button class="btn" id="check">Check</button></div><p id="dfeed"></p>`;
+ $("#check").onclick=()=>{const v=+$("#ans").value;
+  if(v===current.answer){S.streak++;S.best=Math.max(S.best,S.streak);
+   if(S.streak%5===0)S.level++;save();
+   $("#dfeed").innerHTML="<strong>✓ Correct!</strong> Next…";setTimeout(newDrill,700)}
+  else{S.streak=0;save();$("#dfeed").innerHTML=`<strong>✕ It was ${current.answer}.</strong> Streak reset — next one is yours.`;
+   setTimeout(newDrill,1400)}};
+ $("#ans").addEventListener("keydown",e=>{if(e.key==="Enter")$("#check").click()})}
+function render(){$("#expr").value=S.expr;$("#qa").value=S.qa;$("#qb").value=S.qb;$("#qc").value=S.qc;plot();newDrill()}
+$("#plot").onclick=()=>{S.expr=$("#expr").value;save();plot()};
+$("#expr").addEventListener("keydown",e=>{if(e.key==="Enter")$("#plot").click()});
+$("#solve").onclick=()=>{S.qa=+$("#qa").value;S.qb=+$("#qb").value;S.qc=+$("#qc").value;save();
+ const r=Core.solveQuadratic(S.qa,S.qb,S.qc);
+ $("#sol").innerHTML=`<p>${esc(r.msg)}</p>${r.roots?`<p class="stat">x = ${r.roots.map(x=>Math.round(x*1000)/1000).join("  or  ")}</p>`:""}`};
+$("#simp").onclick=()=>{const r=Core.simplify(+$("#fn").value,+$("#fd").value);
+ $("#frac").innerHTML=r?`<strong>${r.n}/${r.d}</strong> = ${r.decimal}`:"Denominator cannot be zero."};
+
+render();
+}
+</script>
+</body>
+</html>

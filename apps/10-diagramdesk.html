@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Flowcharts and process diagrams from a tiny text language, rendered as clean SVG with auto-layout.">
+<title>DiagramDesk — free, offline, local-first</title>
+<style>:root{--bg:#0f1f1a;--surface:#18302a;--ink:#e6f4ee;--muted:#9dbfb2;--accent:#34d399;--on:#06231a;--line:#27493f;--font:system-ui,-apple-system,'Segoe UI',sans-serif;--radius:10px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);line-height:1.5}
+a{color:var(--accent)}button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:4px}
+.skip{position:absolute;left:-999px}.skip:focus{left:12px;top:12px;background:var(--surface);padding:8px 14px;z-index:9}
+.shell{max-width:1180px;margin:0 auto;padding:20px 16px 48px}
+header.top{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;padding:18px 0 14px;border-bottom:2px solid var(--line)}
+.brand{display:flex;gap:14px;align-items:center;min-width:0}
+.mark{width:52px;height:52px;flex:0 0 52px;background:var(--accent);color:var(--on);display:grid;place-items:center;font-weight:800;font-size:22px;border-radius:var(--radius)}
+.mark.diamond{transform:rotate(45deg);border-radius:10px}.mark.diamond span{transform:rotate(-45deg)}
+.mark.circle{border-radius:50%}.mark.square{border-radius:4px}
+h1{font-size:clamp(26px,4.5vw,40px);line-height:1.05;margin:0;letter-spacing:-.02em}
+.tag{color:var(--muted);margin:4px 0 0;max-width:56ch}
+.cat{font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+.toolbar{display:flex;flex-wrap:wrap;gap:8px}
+.btn{background:var(--accent);color:var(--on);border:2px solid var(--accent);border-radius:var(--radius);padding:9px 15px;font-weight:700;cursor:pointer;min-height:44px}
+.btn:hover{filter:brightness(1.08)}.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn.small{padding:6px 11px;min-height:38px;font-size:14px}.btn.danger{background:transparent;color:#c62828;border-color:#e5b4b4}
+main{padding-top:20px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:16px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}.grid-side{display:grid;grid-template-columns:340px 1fr;gap:16px;align-items:start}
+@media(max-width:820px){.grid2,.grid-side{grid-template-columns:1fr}}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px;box-shadow:0 1px 3px rgba(0,0,0,.06)}
+.card h2{margin:0 0 10px;font-size:19px}.card h3{margin:16px 0 8px;font-size:16px}
+label{display:block;font-weight:650;font-size:14px;margin:12px 0 5px}
+input[type=text],input[type=number],input[type=date],input[type=email],input[type=search],input[type=time],select,textarea{width:100%;background:var(--bg);border:1px solid var(--line);border-radius:calc(var(--radius)*.7);padding:10px 12px;min-height:44px}
+textarea{min-height:110px;resize:vertical}.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.row>*{flex:1}.row>.btn{flex:0 0 auto}
+.stat{font-size:30px;font-weight:800;line-height:1.1}.muted{color:var(--muted)}.small{font-size:13px}
+.pill{display:inline-block;padding:2px 10px;border:1px solid var(--line);border-radius:999px;font-size:12px;font-weight:700}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+ul.clean{list-style:none;padding:0;margin:0}ul.clean li{padding:9px 0;border-bottom:1px solid var(--line)}
+.bar{height:12px;background:var(--bg);border:1px solid var(--line);border-radius:999px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--accent)}
+canvas.stage{width:100%;height:auto;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius)}
+pre.out{background:var(--bg);border:1px solid var(--line);border-radius:calc(var(--radius)*.7);padding:12px;overflow:auto;white-space:pre-wrap;word-break:break-word;font-size:13px}
+footer{margin-top:28px;color:var(--muted);font-size:13px;border-top:1px solid var(--line);padding-top:14px}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(80px);background:var(--ink);color:var(--bg);padding:11px 18px;border-radius:999px;font-weight:700;transition:transform .25s;z-index:20;max-width:92vw;text-align:center}
+.toast.show{transform:translateX(-50%)}
+body.layout-side .shell{max-width:1240px}body.layout-center .shell{max-width:880px}
+body.layout-center header.top{flex-direction:column;text-align:center;justify-content:center}
+body.layout-center .brand{flex-direction:column;text-align:center}
+@media print{.toolbar,.no-print{display:none!important}body{background:#fff}.card{box-shadow:none;break-inside:avoid}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body class="layout-side">
+<a class="skip" href="#main">Skip to main content</a>
+<div class="shell">
+<header class="top">
+  <div class="brand">
+    <div class="mark circle" aria-hidden="true"><span>D</span></div>
+    <div><div class="cat">Create · Diagrams · Wave 2</div>
+    <h1>DiagramDesk</h1><p class="tag">Flowcharts and process diagrams from a tiny text language, rendered as clean SVG with auto-layout.</p></div>
+  </div>
+  <nav class="toolbar" aria-label="Data tools">
+    <button class="btn ghost" id="btn-export" type="button">Export JSON</button>
+    <button class="btn ghost" id="btn-import" type="button">Import</button>
+    <input type="file" id="file-import" accept="application/json" hidden aria-label="Import JSON file">
+    <button class="btn ghost" id="btn-reset" type="button">Reset</button>
+  </nav>
+</header>
+<main id="main">
+<div class="grid2"><section class="card"><h2>Diagram source</h2>
+ <p class="small muted">One link per line: <code>Start -&gt; Check {Ready?}</code> then <code>Check -&gt; Ship : yes</code>. Braces = decision diamond.</p>
+ <label for="src">Links</label><textarea id="src" style="min-height:300px"></textarea>
+ <label for="tpl">Template</label><select id="tpl"><option value="">— keep mine —</option><option value="approval">Approval flow</option><option value="triage">Support triage</option><option value="study">Study loop</option></select>
+ <div id="warn"></div><button class="btn" id="svg">Download SVG</button></section>
+ <section class="card"><h2>Diagram</h2><div id="canvas" style="overflow:auto"></div><p class="small muted" id="meta"></p></section></div>
+<section class="card" style="margin-top:16px" aria-labelledby="about-h">
+  <h2 id="about-h">What this app really does</h2>
+  <div class="grid2"><ul class="clean"><li>Text syntax: A -&gt; B, decisions {…}, labels on arrows</li><li>Automatic layered layout (longest-path ranking)</li><li>Cycle detection with a clear warning</li><li>Export SVG for documents and slides</li><li>Templates: approval flow, support triage, study loop</li></ul>
+  <div><p class="muted">Layered auto-layout, not freehand drawing; very wide graphs may need shorter labels. No UML sequence diagrams.</p>
+  <p class="small muted">Free &amp; open source (MIT). Works offline from a single file (<code>file://</code>).
+  Your data never leaves this browser: it is kept in <code>localStorage</code> under
+  <code>diagramdesk-v1</code>. Export regularly — clearing browser data erases it. Press Ctrl/Cmd+S to save.</p></div></div>
+</section>
+</main>
+<footer>DiagramDesk · single-file local-first app · no account, no tracking, no paid tier.</footer>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+"use strict";
+const KEY="diagramdesk-v1";
+const Core=(()=>{
+
+function parse(src){const nodes=new Map(),edges=[];
+ const add=(raw)=>{let t=raw.trim();let decision=false;
+  const dm=t.match(/^(.*?)\s*\{(.*)\}$/);
+  if(dm){decision=true;t=(dm[1].trim()||dm[2].trim())}
+  if(t){if(!nodes.has(t))nodes.set(t,{id:t,decision});
+   else if(decision)nodes.get(t).decision=true}return t};
+ for(const line of src.split("\n")){const m=line.split("->");if(m.length<2)continue;
+  for(let i=0;i<m.length-1;i++){let a=m[i],b=m[i+1],label="";
+   const lm=b.split(":");if(lm.length>1){b=lm[0];label=lm.slice(1).join(":").trim()}
+   const from=add(a),to=add(b);if(from&&to)edges.push({from,to,label})}}
+ return{nodes:[...nodes.values()],edges}}
+function ranks(nodes,edges){const rank={};nodes.forEach(n=>rank[n.id]=0);
+ for(let iter=0;iter<nodes.length+2;iter++){let changed=false;
+  for(const e of edges)if(rank[e.to]<rank[e.from]+1){rank[e.to]=rank[e.from]+1;changed=true}
+  if(!changed)break}
+ const cycle=edges.some(e=>rank[e.to]<=rank[e.from]);
+ return{rank,cycle}}
+function layout(nodes,edges){const{rank,cycle}=ranks(nodes,edges);const cols={};
+ nodes.forEach(n=>{(cols[rank[n.id]]=cols[rank[n.id]]||[]).push(n)});
+ const pos={};Object.entries(cols).forEach(([r,list])=>list.forEach((n,i)=>pos[n.id]={x:110+r*230,y:70+i*110}));
+ return{pos,cycle,levels:Object.keys(cols).length}}
+function sample(){return{src:"Idea -> Draft\nDraft -> Review {Good enough?}\nReview -> Publish : yes\nReview -> Draft : not yet\nPublish -> Share"}}
+function test(){const{ nodes,edges}=parse(sample().src);const l=layout(nodes,edges);
+ return nodes.length===5&&edges.length===5&&nodes.find(n=>n.id==="Review").decision===true&&l.levels>=3}
+return{parse,layout,sample,test};
+
+})();
+if(typeof module!=="undefined")module.exports=Core;
+if(typeof document!=="undefined"){
+
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const fmt=(n,d=2)=>Number(n||0).toLocaleString(undefined,{maximumFractionDigits:d});
+let S; try{S=JSON.parse(localStorage.getItem(KEY))||Core.sample()}catch(e){S=Core.sample()}
+if(!S||typeof S!=="object")S=Core.sample();
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){toast("Storage full — export your data")}}
+function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("show");clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove("show"),2600)}
+function download(name,text,type="application/json"){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),800)}
+$("#btn-export").onclick=()=>download(KEY+".json",JSON.stringify(S,null,2));
+$("#btn-import").onclick=()=>$("#file-import").click();
+$("#file-import").onchange=e=>{const f=e.target.files[0];if(!f)return;f.text().then(t=>{try{const d=JSON.parse(t);if(!d||typeof d!=="object")throw 0;S=d;save();render();toast("Imported ✓")}catch(_){toast("Invalid JSON file")}})};
+$("#btn-reset").onclick=()=>{if(confirm("Reset this app to its sample data?")){S=Core.sample();save();render();toast("Reset done")}};
+document.addEventListener("keydown",e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="s"){e.preventDefault();save();toast("Saved locally ✓")}});
+
+
+const TEMPLATES={approval:"Request -> Manager {Approved?}\nManager -> Finance : yes\nManager -> Requester : no, revise\nFinance -> Paid",
+ triage:"Ticket -> Classify {Urgent?}\nClassify -> On-call : yes\nClassify -> Queue : no\nOn-call -> Resolved\nQueue -> Resolved",
+ study:"Learn -> Practise\nPractise -> Test {Mastered?}\nTest -> Next topic : yes\nTest -> Review : no\nReview -> Practise"};
+function svg(){const{nodes,edges}=Core.parse(S.src);const{pos,cycle,levels}=Core.layout(nodes,edges);
+ const W=Math.max(560,levels*230+80),H=Math.max(300,...nodes.map(n=>pos[n.id].y+80));
+ const arrows=edges.map(e=>{const a=pos[e.from],b=pos[e.to];if(!a||!b)return"";
+  const back=b.x<=a.x;const midx=(a.x+b.x)/2;
+  return `<path d="M${a.x+70},${a.y} C ${midx},${a.y} ${midx},${b.y} ${b.x-74},${b.y}" fill="none" stroke="${back?"#c62828":"#666"}" stroke-width="2" marker-end="url(#arr)"/>
+  ${e.label?`<text x="${midx}" y="${(a.y+b.y)/2-6}" text-anchor="middle" font-size="12" fill="#444">${esc(e.label)}</text>`:""}`}).join("");
+ const boxes=nodes.map(n=>{const p=pos[n.id];
+  if(n.decision)return `<g><polygon points="${p.x},${p.y-42} ${p.x+78},${p.y} ${p.x},${p.y+42} ${p.x-78},${p.y}" fill="#fff3cd" stroke="#b7791f" stroke-width="2"/>
+   <text x="${p.x}" y="${p.y+4}" text-anchor="middle" font-size="13" font-weight="700">${esc(n.id)}</text></g>`;
+  return `<g><rect x="${p.x-70}" y="${p.y-26}" width="140" height="52" rx="12" fill="#eef4f1" stroke="#0e7c61" stroke-width="2"/>
+   <text x="${p.x}" y="${p.y+4}" text-anchor="middle" font-size="13" font-weight="700">${esc(n.id)}</text></g>`}).join("");
+ return{svg:`<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="Flow diagram"><defs>
+ <marker id="arr" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6" fill="#666"/></marker></defs>${arrows}${boxes}</svg>`,
+  cycle,nodes:nodes.length,edges:edges.length}}
+function render(){if($("#src").value!==S.src)$("#src").value=S.src;
+ const r=svg();$("#canvas").innerHTML=r.svg;
+ $("#meta").textContent=`${r.nodes} nodes · ${r.edges} links`;
+ $("#warn").innerHTML=r.cycle?"<p class='small'>↺ A loop was detected (red arrow) — fine for processes, check it has an exit.</p>":""}
+$("#src").addEventListener("input",e=>{S.src=e.target.value;save();render()});
+$("#tpl").onchange=e=>{if(TEMPLATES[e.target.value]){S.src=TEMPLATES[e.target.value];save();render()}};
+$("#svg").onclick=()=>download("diagram.svg",svg().svg,"image/svg+xml");
+
+render();
+}
+</script>
+</body>
+</html>

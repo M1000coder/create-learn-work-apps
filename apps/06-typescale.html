@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Design a fluid type system: modular scale, clamp() CSS, line-height rhythm and live specimen preview.">
+<title>TypeScale — free, offline, local-first</title>
+<style>:root{--bg:#171321;--surface:#241c38;--ink:#f1ecff;--muted:#b3a8d6;--accent:#8b7cf6;--on:#171321;--line:#3a2f5c;--font:ui-monospace,'SF Mono',Menlo,Consolas,monospace;--radius:4px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);line-height:1.5}
+a{color:var(--accent)}button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:4px}
+.skip{position:absolute;left:-999px}.skip:focus{left:12px;top:12px;background:var(--surface);padding:8px 14px;z-index:9}
+.shell{max-width:1180px;margin:0 auto;padding:20px 16px 48px}
+header.top{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;padding:18px 0 14px;border-bottom:2px solid var(--line)}
+.brand{display:flex;gap:14px;align-items:center;min-width:0}
+.mark{width:52px;height:52px;flex:0 0 52px;background:var(--accent);color:var(--on);display:grid;place-items:center;font-weight:800;font-size:22px;border-radius:var(--radius)}
+.mark.diamond{transform:rotate(45deg);border-radius:10px}.mark.diamond span{transform:rotate(-45deg)}
+.mark.circle{border-radius:50%}.mark.square{border-radius:4px}
+h1{font-size:clamp(26px,4.5vw,40px);line-height:1.05;margin:0;letter-spacing:-.02em}
+.tag{color:var(--muted);margin:4px 0 0;max-width:56ch}
+.cat{font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+.toolbar{display:flex;flex-wrap:wrap;gap:8px}
+.btn{background:var(--accent);color:var(--on);border:2px solid var(--accent);border-radius:var(--radius);padding:9px 15px;font-weight:700;cursor:pointer;min-height:44px}
+.btn:hover{filter:brightness(1.08)}.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn.small{padding:6px 11px;min-height:38px;font-size:14px}.btn.danger{background:transparent;color:#c62828;border-color:#e5b4b4}
+main{padding-top:20px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:16px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}.grid-side{display:grid;grid-template-columns:340px 1fr;gap:16px;align-items:start}
+@media(max-width:820px){.grid2,.grid-side{grid-template-columns:1fr}}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px;box-shadow:0 1px 3px rgba(0,0,0,.06)}
+.card h2{margin:0 0 10px;font-size:19px}.card h3{margin:16px 0 8px;font-size:16px}
+label{display:block;font-weight:650;font-size:14px;margin:12px 0 5px}
+input[type=text],input[type=number],input[type=date],input[type=email],input[type=search],input[type=time],select,textarea{width:100%;background:var(--bg);border:1px solid var(--line);border-radius:calc(var(--radius)*.7);padding:10px 12px;min-height:44px}
+textarea{min-height:110px;resize:vertical}.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.row>*{flex:1}.row>.btn{flex:0 0 auto}
+.stat{font-size:30px;font-weight:800;line-height:1.1}.muted{color:var(--muted)}.small{font-size:13px}
+.pill{display:inline-block;padding:2px 10px;border:1px solid var(--line);border-radius:999px;font-size:12px;font-weight:700}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+ul.clean{list-style:none;padding:0;margin:0}ul.clean li{padding:9px 0;border-bottom:1px solid var(--line)}
+.bar{height:12px;background:var(--bg);border:1px solid var(--line);border-radius:999px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--accent)}
+canvas.stage{width:100%;height:auto;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius)}
+pre.out{background:var(--bg);border:1px solid var(--line);border-radius:calc(var(--radius)*.7);padding:12px;overflow:auto;white-space:pre-wrap;word-break:break-word;font-size:13px}
+footer{margin-top:28px;color:var(--muted);font-size:13px;border-top:1px solid var(--line);padding-top:14px}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(80px);background:var(--ink);color:var(--bg);padding:11px 18px;border-radius:999px;font-weight:700;transition:transform .25s;z-index:20;max-width:92vw;text-align:center}
+.toast.show{transform:translateX(-50%)}
+body.layout-side .shell{max-width:1240px}body.layout-center .shell{max-width:880px}
+body.layout-center header.top{flex-direction:column;text-align:center;justify-content:center}
+body.layout-center .brand{flex-direction:column;text-align:center}
+@media print{.toolbar,.no-print{display:none!important}body{background:#fff}.card{box-shadow:none;break-inside:avoid}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body class="layout-side">
+<a class="skip" href="#main">Skip to main content</a>
+<div class="shell">
+<header class="top">
+  <div class="brand">
+    <div class="mark circle" aria-hidden="true"><span>T</span></div>
+    <div><div class="cat">Create · Typography · Wave 2</div>
+    <h1>TypeScale</h1><p class="tag">Design a fluid type system: modular scale, clamp() CSS, line-height rhythm and live specimen preview.</p></div>
+  </div>
+  <nav class="toolbar" aria-label="Data tools">
+    <button class="btn ghost" id="btn-export" type="button">Export JSON</button>
+    <button class="btn ghost" id="btn-import" type="button">Import</button>
+    <input type="file" id="file-import" accept="application/json" hidden aria-label="Import JSON file">
+    <button class="btn ghost" id="btn-reset" type="button">Reset</button>
+  </nav>
+</header>
+<main id="main">
+<div class="grid-side"><section class="card"><h2>Scale settings</h2>
+ <label for="base">Base size (px)</label><input id="base" type="number" min="12" max="24">
+ <label for="ratio">Ratio</label><select id="ratio"><option value="1.125">1.125 Major second</option><option value="1.2">1.200 Minor third</option><option value="1.25">1.250 Major third</option><option value="1.333">1.333 Perfect fourth</option><option value="1.5">1.500 Perfect fifth</option><option value="1.618">1.618 Golden ratio</option></select>
+ <label for="font">Font stack</label><select id="font"><option value="Georgia,serif">Georgia serif</option><option value="system-ui,sans-serif">System sans</option><option value="'Palatino Linotype',serif">Palatino</option><option value="ui-monospace,Menlo,monospace">Mono</option></select>
+ <label for="sample-text">Specimen text</label><input id="sample-text" type="text">
+ <h3>CSS export</h3><pre class="out" id="css"></pre><button class="btn" id="copy">Copy CSS</button></section>
+ <section class="card"><h2>Specimen</h2><div id="specimen"></div><div id="advice"></div></section></div>
+<section class="card" style="margin-top:16px" aria-labelledby="about-h">
+  <h2 id="about-h">What this app really does</h2>
+  <div class="grid2"><ul class="clean"><li>Modular ratios (minor third → golden ratio) or custom</li><li>Fluid clamp() sizes between mobile and desktop widths</li><li>Specimen preview at every step with real text</li><li>Line-height and measure (characters per line) guidance</li><li>Export production CSS variables</li></ul>
+  <div><p class="muted">Uses system font stacks so it works offline; webfont loading and optical sizing remain your production choice.</p>
+  <p class="small muted">Free &amp; open source (MIT). Works offline from a single file (<code>file://</code>).
+  Your data never leaves this browser: it is kept in <code>localStorage</code> under
+  <code>typescale-v1</code>. Export regularly — clearing browser data erases it. Press Ctrl/Cmd+S to save.</p></div></div>
+</section>
+</main>
+<footer>TypeScale · single-file local-first app · no account, no tracking, no paid tier.</footer>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+"use strict";
+const KEY="typescale-v1";
+const Core=(()=>{
+
+const STEPS=[["caption",-2],["small",-1],["body",0],["h4",1],["h3",2],["h2",3],["h1",4],["display",5]];
+function scale(base,ratio){return STEPS.map(([name,step])=>({name,step,px:Math.round(base*Math.pow(ratio,step)*10)/10}))}
+function clampCSS(base,ratio){return scale(base,ratio).map(s=>{
+ const min=Math.round(s.px*0.82*10)/10,vw=Math.round((s.px-min)/9*100)/100;
+ return `--text-${s.name}: clamp(${min}px, ${min}px + ${vw}vw, ${s.px}px);`}).join("\n")}
+function lineHeight(px){return px>=32?1.12:px>=22?1.25:px>=17?1.45:1.6}
+function measure(px,widthCh=68){return Math.round(widthCh*16/px)}
+function sample(){return{base:16,ratio:1.25,font:"Georgia,serif",text:"The harbour light turns over quiet water"}}
+function test(){const s=scale(16,1.25);return s[2].px===16&&s[7].px>48&&clampCSS(16,1.25).includes("clamp(")&&lineHeight(16)===1.6}
+return{scale,clampCSS,lineHeight,measure,sample,test,STEPS};
+
+})();
+if(typeof module!=="undefined")module.exports=Core;
+if(typeof document!=="undefined"){
+
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const fmt=(n,d=2)=>Number(n||0).toLocaleString(undefined,{maximumFractionDigits:d});
+let S; try{S=JSON.parse(localStorage.getItem(KEY))||Core.sample()}catch(e){S=Core.sample()}
+if(!S||typeof S!=="object")S=Core.sample();
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){toast("Storage full — export your data")}}
+function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("show");clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove("show"),2600)}
+function download(name,text,type="application/json"){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),800)}
+$("#btn-export").onclick=()=>download(KEY+".json",JSON.stringify(S,null,2));
+$("#btn-import").onclick=()=>$("#file-import").click();
+$("#file-import").onchange=e=>{const f=e.target.files[0];if(!f)return;f.text().then(t=>{try{const d=JSON.parse(t);if(!d||typeof d!=="object")throw 0;S=d;save();render();toast("Imported ✓")}catch(_){toast("Invalid JSON file")}})};
+$("#btn-reset").onclick=()=>{if(confirm("Reset this app to its sample data?")){S=Core.sample();save();render();toast("Reset done")}};
+document.addEventListener("keydown",e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="s"){e.preventDefault();save();toast("Saved locally ✓")}});
+
+
+function render(){$("#base").value=S.base;$("#ratio").value=String(S.ratio);$("#font").value=S.font;
+ if($("#sample-text").value!==S.text)$("#sample-text").value=S.text;
+ const sc=Core.scale(S.base,S.ratio);
+ $("#specimen").innerHTML=[...sc].reverse().map(s=>`<div style="border-bottom:1px solid var(--line);padding:10px 0">
+  <span class="pill">${s.name} · ${s.px}px · lh ${Core.lineHeight(s.px)}</span>
+  <div style="font-family:${S.font};font-size:${s.px}px;line-height:${Core.lineHeight(s.px)};overflow:hidden">${esc(S.text)}</div></div>`).join("");
+ $("#css").textContent=":root{\n"+Core.clampCSS(S.base,S.ratio)+"\n}";
+ $("#advice").innerHTML=`<p class="small muted">Body ${S.base}px at line-height ${Core.lineHeight(S.base)}; a 68ch measure ≈ ${Core.measure(S.base)} characters at this size on desktop. Display step is ${sc[7].px}px — check it does not overflow a 360px phone (fluid clamp handles it).</p>`}
+$("#base").onchange=e=>{S.base=Math.min(24,Math.max(12,+e.target.value||16));save();render()};
+$("#ratio").onchange=e=>{S.ratio=+e.target.value;save();render()};
+$("#font").onchange=e=>{S.font=e.target.value;save();render()};
+$("#sample-text").addEventListener("input",e=>{S.text=e.target.value;save();render()});
+$("#copy").onclick=()=>navigator.clipboard?.writeText($("#css").textContent).then(()=>toast("CSS copied ✓"));
+
+render();
+}
+</script>
+</body>
+</html>

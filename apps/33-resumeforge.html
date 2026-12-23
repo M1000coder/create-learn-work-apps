@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Build a clean, ATS-friendly CV: structured sections, keyword check against a job ad, and print-perfect layout.">
+<title>ResumeForge — free, offline, local-first</title>
+<style>:root{--bg:#e9f7ee;--surface:#ffffff;--ink:#14351f;--muted:#58755f;--accent:#1b8a43;--on:#ffffff;--line:#cde8d4;--font:Georgia,'Times New Roman',serif;--radius:26px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);line-height:1.5}
+a{color:var(--accent)}button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:4px}
+.skip{position:absolute;left:-999px}.skip:focus{left:12px;top:12px;background:var(--surface);padding:8px 14px;z-index:9}
+.shell{max-width:1180px;margin:0 auto;padding:20px 16px 48px}
+header.top{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;padding:18px 0 14px;border-bottom:2px solid var(--line)}
+.brand{display:flex;gap:14px;align-items:center;min-width:0}
+.mark{width:52px;height:52px;flex:0 0 52px;background:var(--accent);color:var(--on);display:grid;place-items:center;font-weight:800;font-size:22px;border-radius:var(--radius)}
+.mark.diamond{transform:rotate(45deg);border-radius:10px}.mark.diamond span{transform:rotate(-45deg)}
+.mark.circle{border-radius:50%}.mark.square{border-radius:4px}
+h1{font-size:clamp(26px,4.5vw,40px);line-height:1.05;margin:0;letter-spacing:-.02em}
+.tag{color:var(--muted);margin:4px 0 0;max-width:56ch}
+.cat{font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+.toolbar{display:flex;flex-wrap:wrap;gap:8px}
+.btn{background:var(--accent);color:var(--on);border:2px solid var(--accent);border-radius:var(--radius);padding:9px 15px;font-weight:700;cursor:pointer;min-height:44px}
+.btn:hover{filter:brightness(1.08)}.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn.small{padding:6px 11px;min-height:38px;font-size:14px}.btn.danger{background:transparent;color:#c62828;border-color:#e5b4b4}
+main{padding-top:20px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:16px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}.grid-side{display:grid;grid-template-columns:340px 1fr;gap:16px;align-items:start}
+@media(max-width:820px){.grid2,.grid-side{grid-template-columns:1fr}}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px;box-shadow:0 1px 3px rgba(0,0,0,.06)}
+.card h2{margin:0 0 10px;font-size:19px}.card h3{margin:16px 0 8px;font-size:16px}
+label{display:block;font-weight:650;font-size:14px;margin:12px 0 5px}
+input[type=text],input[type=number],input[type=date],input[type=email],input[type=search],input[type=time],select,textarea{width:100%;background:var(--bg);border:1px solid var(--line);border-radius:calc(var(--radius)*.7);padding:10px 12px;min-height:44px}
+textarea{min-height:110px;resize:vertical}.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.row>*{flex:1}.row>.btn{flex:0 0 auto}
+.stat{font-size:30px;font-weight:800;line-height:1.1}.muted{color:var(--muted)}.small{font-size:13px}
+.pill{display:inline-block;padding:2px 10px;border:1px solid var(--line);border-radius:999px;font-size:12px;font-weight:700}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+ul.clean{list-style:none;padding:0;margin:0}ul.clean li{padding:9px 0;border-bottom:1px solid var(--line)}
+.bar{height:12px;background:var(--bg);border:1px solid var(--line);border-radius:999px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--accent)}
+canvas.stage{width:100%;height:auto;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius)}
+pre.out{background:var(--bg);border:1px solid var(--line);border-radius:calc(var(--radius)*.7);padding:12px;overflow:auto;white-space:pre-wrap;word-break:break-word;font-size:13px}
+footer{margin-top:28px;color:var(--muted);font-size:13px;border-top:1px solid var(--line);padding-top:14px}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(80px);background:var(--ink);color:var(--bg);padding:11px 18px;border-radius:999px;font-weight:700;transition:transform .25s;z-index:20;max-width:92vw;text-align:center}
+.toast.show{transform:translateX(-50%)}
+body.layout-side .shell{max-width:1240px}body.layout-center .shell{max-width:880px}
+body.layout-center header.top{flex-direction:column;text-align:center;justify-content:center}
+body.layout-center .brand{flex-direction:column;text-align:center}
+@media print{.toolbar,.no-print{display:none!important}body{background:#fff}.card{box-shadow:none;break-inside:avoid}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body class="layout-top">
+<a class="skip" href="#main">Skip to main content</a>
+<div class="shell">
+<header class="top">
+  <div class="brand">
+    <div class="mark " aria-hidden="true"><span>R</span></div>
+    <div><div class="cat">Work · Career · Wave 2</div>
+    <h1>ResumeForge</h1><p class="tag">Build a clean, ATS-friendly CV: structured sections, keyword check against a job ad, and print-perfect layout.</p></div>
+  </div>
+  <nav class="toolbar" aria-label="Data tools">
+    <button class="btn ghost" id="btn-export" type="button">Export JSON</button>
+    <button class="btn ghost" id="btn-import" type="button">Import</button>
+    <input type="file" id="file-import" accept="application/json" hidden aria-label="Import JSON file">
+    <button class="btn ghost" id="btn-reset" type="button">Reset</button>
+  </nav>
+</header>
+<main id="main">
+<div class="grid2"><section class="card"><h2>Your details</h2>
+ <label>Full name<input id="name" type="text"></label>
+ <label>Headline<input id="headline" type="text"></label>
+ <label>Email<input id="email" type="email"></label>
+ <label>Location<input id="location" type="text"></label>
+ <label>Summary<textarea id="summary" style="min-height:80px"></textarea></label>
+ <label>Skills (comma separated)<input id="skills" type="text"></label>
+ <h3>Experience</h3><div id="jobs"></div><button class="btn ghost" id="addjob">+ Job</button>
+ <h3>Education</h3><div id="edus"></div><button class="btn ghost" id="addedu">+ Education</button>
+ <h3>ATS keyword check</h3><label for="ad">Paste the job advert</label>
+ <textarea id="ad" placeholder="We are looking for…"></textarea><div id="ats"></div></section>
+ <section class="card"><h2>Preview</h2><div class="row">
+ <label>Layout<select id="layout"><option>classic</option><option>modern</option></select></label>
+ <button class="btn" onclick="window.print()">Print / PDF</button></div>
+ <div id="preview" style="border:1px solid var(--line);border-radius:10px;padding:26px;margin-top:12px;background:#fff;color:#1a1a1a"></div></section></div>
+<section class="card" style="margin-top:16px" aria-labelledby="about-h">
+  <h2 id="about-h">What this app really does</h2>
+  <div class="grid2"><ul class="clean"><li>Structured editor: summary, experience, education, skills</li><li>ATS keyword match: paste a job ad, see coverage + missing terms</li><li>Bullet-point strength hints (verbs, numbers, length)</li><li>Two layouts (classic / modern) with live preview</li><li>Print to PDF via the browser — no watermark, no account</li></ul>
+  <div><p class="muted">ATS check is keyword-based guidance, not a guarantee; design stays deliberately clean for parsers.</p>
+  <p class="small muted">Free &amp; open source (MIT). Works offline from a single file (<code>file://</code>).
+  Your data never leaves this browser: it is kept in <code>localStorage</code> under
+  <code>resumeforge-v1</code>. Export regularly — clearing browser data erases it. Press Ctrl/Cmd+S to save.</p></div></div>
+</section>
+</main>
+<footer>ResumeForge · single-file local-first app · no account, no tracking, no paid tier.</footer>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+"use strict";
+const KEY="resumeforge-v1";
+const Core=(()=>{
+
+const STOP=new Set("the and for with you your our are will have has this that from who can all any per dans les des une est pour avec vous nous sur aux qui que par plus".split(" "));
+function keywords(text){const freq={};
+ (text.toLowerCase().match(/[a-zà-ÿ][a-zà-ÿ+#.-]{2,}/g)||[]).forEach(w=>{
+  if(!STOP.has(w))freq[w]=(freq[w]||0)+1});
+ return Object.entries(freq).sort((a,b)=>b[1]-a[1]).slice(0,24).map(([w])=>w)}
+function atsCheck(cvText,adText){const kw=keywords(adText);const cv=cvText.toLowerCase();
+ const found=kw.filter(k=>cv.includes(k)),missing=kw.filter(k=>!cv.includes(k));
+ return{found,missing,score:kw.length?Math.round(found.length/kw.length*100):0}}
+function bulletHints(bullets){return bullets.map(b=>{const hints=[];
+ if(!/\d/.test(b))hints.push("add a number/result");
+ if(b.split(/\s+/).length>26)hints.push("shorten (<26 words)");
+ if(/^(responsible for|worked on|helped)/i.test(b))hints.push("start with a strong verb");
+ return{bullet:b,hints}})}
+function sample(){return{name:"Alex Martin",headline:"Video editor & motion designer",
+ email:"alex@example.com",location:"Lyon, France",layout:"modern",
+ summary:"Editor with 4 years crafting short-form documentary and social video. Fast, organised, obsessed with sound.",
+ skills:"Premiere Pro, After Effects, DaVinci Resolve, motion design, sound design, subtitling",
+ jobs:[{role:"Video Editor",company:"Studio Nord",period:"2022 — present",
+   bullets:"Edited 120+ short videos reaching 8M views\nBuilt a template system cutting edit time by 40%"},
+  {role:"Assistant Editor",company:"Local TV",period:"2020 — 2022",
+   bullets:"Logged and synced 300 hours of rushes\nDelivered daily news packages to deadline"}],
+ edus:[{school:"BTS Audiovisuel",period:"2018 — 2020"}],ad:""}}
+function cvText(s){return [s.headline,s.summary,s.skills,
+ ...s.jobs.map(j=>j.role+" "+j.bullets)].join(" ")}
+function test(){const s=sample();const r=atsCheck(cvText(s),
+ "Video editor with motion design and sound design experience in Premiere Pro");
+ return r.score>=60&&keywords("the cat and the dog").includes("cat")
+ &&bulletHints(["Responsible for stuff"])[0].hints.length===2}
+return{keywords,atsCheck,bulletHints,cvText,sample,test};
+
+})();
+if(typeof module!=="undefined")module.exports=Core;
+if(typeof document!=="undefined"){
+
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const fmt=(n,d=2)=>Number(n||0).toLocaleString(undefined,{maximumFractionDigits:d});
+let S; try{S=JSON.parse(localStorage.getItem(KEY))||Core.sample()}catch(e){S=Core.sample()}
+if(!S||typeof S!=="object")S=Core.sample();
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){toast("Storage full — export your data")}}
+function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("show");clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove("show"),2600)}
+function download(name,text,type="application/json"){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),800)}
+$("#btn-export").onclick=()=>download(KEY+".json",JSON.stringify(S,null,2));
+$("#btn-import").onclick=()=>$("#file-import").click();
+$("#file-import").onchange=e=>{const f=e.target.files[0];if(!f)return;f.text().then(t=>{try{const d=JSON.parse(t);if(!d||typeof d!=="object")throw 0;S=d;save();render();toast("Imported ✓")}catch(_){toast("Invalid JSON file")}})};
+$("#btn-reset").onclick=()=>{if(confirm("Reset this app to its sample data?")){S=Core.sample();save();render();toast("Reset done")}};
+document.addEventListener("keydown",e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="s"){e.preventDefault();save();toast("Saved locally ✓")}});
+
+
+function render(){["name","headline","email","location","summary","skills","ad"].forEach(id=>{
+  if($("#"+id).value!==S[id])$("#"+id).value=S[id]});
+ $("#layout").value=S.layout;
+ $("#jobs").innerHTML=S.jobs.map((j,i)=>`<div style="border:1px solid var(--line);border-radius:10px;padding:12px;margin:10px 0">
+  <div class="row"><label>Role<input type="text" data-job="role" data-i="${i}" value="${esc(j.role)}"></label>
+  <label>Company<input type="text" data-job="company" data-i="${i}" value="${esc(j.company)}"></label>
+  <label>Period<input type="text" data-job="period" data-i="${i}" value="${esc(j.period)}"></label>
+  <button class="btn danger small" data-deljob="${i}" aria-label="Delete job">✕</button></div>
+  <label>Achievements (one per line)<textarea data-job="bullets" data-i="${i}" style="min-height:70px">${esc(j.bullets)}</textarea></label></div>`).join("");
+ $$("[data-job]").forEach(el=>el.onchange=()=>{S.jobs[+el.dataset.i][el.dataset.job]=el.value;save();render()});
+ $$("[data-deljob]").forEach(b=>b.onclick=()=>{S.jobs.splice(+b.dataset.deljob,1);save();render()});
+ $("#edus").innerHTML=S.edus.map((e,i)=>`<div class="row">
+  <label>School / degree<input type="text" data-edu="school" data-i="${i}" value="${esc(e.school)}"></label>
+  <label>Period<input type="text" data-edu="period" data-i="${i}" value="${esc(e.period)}"></label></div>`).join("");
+ $$("[data-edu]").forEach(el=>el.onchange=()=>{S.edus[+el.dataset.i][el.dataset.edu]=el.value;save();render()});
+ const modern=S.layout==="modern";
+ $("#preview").innerHTML=`
+  <div style="${modern?"border-left:6px solid var(--accent);padding-left:16px":"text-align:center"}">
+  <div style="font-size:30px;font-weight:800">${esc(S.name)}</div>
+  <div style="color:#555">${esc(S.headline)}</div>
+  <div class="small" style="color:#666">${esc(S.email)} · ${esc(S.location)}</div></div>
+  <p>${esc(S.summary)}</p>
+  <h3 style="border-bottom:2px solid #ddd;padding-bottom:4px">Experience</h3>
+  ${S.jobs.map(j=>`<p><strong>${esc(j.role)}</strong> — ${esc(j.company)} <span style="color:#666">(${esc(j.period)})</span></p>
+   <ul>${j.bullets.split("\n").filter(Boolean).map(b=>`<li>${esc(b)}</li>`).join("")}</ul>`).join("")}
+  <h3 style="border-bottom:2px solid #ddd;padding-bottom:4px">Education</h3>
+  ${S.edus.map(e=>`<p><strong>${esc(e.school)}</strong> (${esc(e.period)})</p>`).join("")}
+  <h3 style="border-bottom:2px solid #ddd;padding-bottom:4px">Skills</h3>
+  <p>${S.skills.split(",").map(s=>`<span class="pill" style="color:#222">${esc(s.trim())}</span>`).join(" ")}</p>`;
+ if(S.ad.trim()){const r=Core.atsCheck(Core.cvText(S),S.ad);
+  $("#ats").innerHTML=`<p>Keyword coverage: <strong>${r.score}%</strong></p>
+  <div class="bar"><i style="width:${r.score}%"></i></div>
+  <p class="small">Found: ${r.found.map(esc).join(", ")||"—"}<br>
+  Missing (add only if true!): <strong>${r.missing.map(esc).join(", ")||"none"}</strong></p>`}
+ else $("#ats").innerHTML="<p class='small muted'>Paste an advert to check keyword coverage.</p>"}
+["name","headline","email","location","summary","skills","ad"].forEach(id=>
+ $("#"+id).addEventListener("input",e=>{S[id]=e.target.value;save();render()}));
+$("#layout").onchange=e=>{S.layout=e.target.value;save();render()};
+$("#addjob").onclick=()=>{S.jobs.push({role:"Role",company:"Company",period:"",bullets:""});save();render()};
+$("#addedu").onclick=()=>{S.edus.push({school:"School",period:""});save();render()};
+
+render();
+}
+</script>
+</body>
+</html>

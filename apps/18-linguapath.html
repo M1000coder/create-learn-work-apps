@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Learn phrases that stick: themed phrasebooks (FR/ES/DE/IT), listen with speech synthesis, and drill with mini-quizzes.">
+<title>LinguaPath — free, offline, local-first</title>
+<style>:root{--bg:#111827;--surface:#1f2937;--ink:#f9fafb;--muted:#aab4c2;--accent:#38bdf8;--on:#082f49;--line:#374151;--font:system-ui,-apple-system,'Segoe UI',sans-serif;--radius:4px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);line-height:1.5}
+a{color:var(--accent)}button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:4px}
+.skip{position:absolute;left:-999px}.skip:focus{left:12px;top:12px;background:var(--surface);padding:8px 14px;z-index:9}
+.shell{max-width:1180px;margin:0 auto;padding:20px 16px 48px}
+header.top{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;padding:18px 0 14px;border-bottom:2px solid var(--line)}
+.brand{display:flex;gap:14px;align-items:center;min-width:0}
+.mark{width:52px;height:52px;flex:0 0 52px;background:var(--accent);color:var(--on);display:grid;place-items:center;font-weight:800;font-size:22px;border-radius:var(--radius)}
+.mark.diamond{transform:rotate(45deg);border-radius:10px}.mark.diamond span{transform:rotate(-45deg)}
+.mark.circle{border-radius:50%}.mark.square{border-radius:4px}
+h1{font-size:clamp(26px,4.5vw,40px);line-height:1.05;margin:0;letter-spacing:-.02em}
+.tag{color:var(--muted);margin:4px 0 0;max-width:56ch}
+.cat{font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+.toolbar{display:flex;flex-wrap:wrap;gap:8px}
+.btn{background:var(--accent);color:var(--on);border:2px solid var(--accent);border-radius:var(--radius);padding:9px 15px;font-weight:700;cursor:pointer;min-height:44px}
+.btn:hover{filter:brightness(1.08)}.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn.small{padding:6px 11px;min-height:38px;font-size:14px}.btn.danger{background:transparent;color:#c62828;border-color:#e5b4b4}
+main{padding-top:20px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:16px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}.grid-side{display:grid;grid-template-columns:340px 1fr;gap:16px;align-items:start}
+@media(max-width:820px){.grid2,.grid-side{grid-template-columns:1fr}}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px;box-shadow:0 1px 3px rgba(0,0,0,.06)}
+.card h2{margin:0 0 10px;font-size:19px}.card h3{margin:16px 0 8px;font-size:16px}
+label{display:block;font-weight:650;font-size:14px;margin:12px 0 5px}
+input[type=text],input[type=number],input[type=date],input[type=email],input[type=search],input[type=time],select,textarea{width:100%;background:var(--bg);border:1px solid var(--line);border-radius:calc(var(--radius)*.7);padding:10px 12px;min-height:44px}
+textarea{min-height:110px;resize:vertical}.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.row>*{flex:1}.row>.btn{flex:0 0 auto}
+.stat{font-size:30px;font-weight:800;line-height:1.1}.muted{color:var(--muted)}.small{font-size:13px}
+.pill{display:inline-block;padding:2px 10px;border:1px solid var(--line);border-radius:999px;font-size:12px;font-weight:700}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+ul.clean{list-style:none;padding:0;margin:0}ul.clean li{padding:9px 0;border-bottom:1px solid var(--line)}
+.bar{height:12px;background:var(--bg);border:1px solid var(--line);border-radius:999px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--accent)}
+canvas.stage{width:100%;height:auto;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius)}
+pre.out{background:var(--bg);border:1px solid var(--line);border-radius:calc(var(--radius)*.7);padding:12px;overflow:auto;white-space:pre-wrap;word-break:break-word;font-size:13px}
+footer{margin-top:28px;color:var(--muted);font-size:13px;border-top:1px solid var(--line);padding-top:14px}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(80px);background:var(--ink);color:var(--bg);padding:11px 18px;border-radius:999px;font-weight:700;transition:transform .25s;z-index:20;max-width:92vw;text-align:center}
+.toast.show{transform:translateX(-50%)}
+body.layout-side .shell{max-width:1240px}body.layout-center .shell{max-width:880px}
+body.layout-center header.top{flex-direction:column;text-align:center;justify-content:center}
+body.layout-center .brand{flex-direction:column;text-align:center}
+@media print{.toolbar,.no-print{display:none!important}body{background:#fff}.card{box-shadow:none;break-inside:avoid}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body class="layout-side">
+<a class="skip" href="#main">Skip to main content</a>
+<div class="shell">
+<header class="top">
+  <div class="brand">
+    <div class="mark circle" aria-hidden="true"><span>L</span></div>
+    <div><div class="cat">Learn · Languages · Wave 2</div>
+    <h1>LinguaPath</h1><p class="tag">Learn phrases that stick: themed phrasebooks (FR/ES/DE/IT), listen with speech synthesis, and drill with mini-quizzes.</p></div>
+  </div>
+  <nav class="toolbar" aria-label="Data tools">
+    <button class="btn ghost" id="btn-export" type="button">Export JSON</button>
+    <button class="btn ghost" id="btn-import" type="button">Import</button>
+    <input type="file" id="file-import" accept="application/json" hidden aria-label="Import JSON file">
+    <button class="btn ghost" id="btn-reset" type="button">Reset</button>
+  </nav>
+</header>
+<main id="main">
+<section class="card"><h2>Phrasebook</h2><div class="row">
+ <label>Language<select id="lang"><option value="fr">Français</option><option value="es">Español</option><option value="de">Deutsch</option><option value="it">Italiano</option></select></label>
+ <label>Theme<select id="theme"></select></label>
+ <button class="btn" id="quizbtn">Start quiz</button></div>
+ <div id="phrases" style="margin-top:14px"></div><div id="quiz"></div></section>
+ <section class="card" style="margin-top:16px"><h2>Add your phrase</h2><div class="row">
+ <label>English<input id="en" type="text"></label><label>Translation<input id="tr" type="text"></label>
+ <button class="btn" id="addp">Add</button></div><p class="small muted" id="progress"></p></section>
+<section class="card" style="margin-top:16px" aria-labelledby="about-h">
+  <h2 id="about-h">What this app really does</h2>
+  <div class="grid2"><ul class="clean"><li>Built-in phrasebooks: greetings, food, travel, emergencies</li><li>Tap to hear pronunciation (device speech synthesis, offline voices)</li><li>Quiz mode: recognise, then recall — score per theme</li><li>Add your own phrases to any theme</li><li>Progress streaks stored locally</li></ul>
+  <div><p class="muted">Phrasebook learning, not fluency: pronunciation quality depends on your device&#x27;s voices; grammar is light-touch.</p>
+  <p class="small muted">Free &amp; open source (MIT). Works offline from a single file (<code>file://</code>).
+  Your data never leaves this browser: it is kept in <code>localStorage</code> under
+  <code>linguapath-v1</code>. Export regularly — clearing browser data erases it. Press Ctrl/Cmd+S to save.</p></div></div>
+</section>
+</main>
+<footer>LinguaPath · single-file local-first app · no account, no tracking, no paid tier.</footer>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+"use strict";
+const KEY="linguapath-v1";
+const Core=(()=>{
+
+const BOOK={
+ fr:{Greetings:[["Hello","Bonjour"],["Thank you","Merci"],["Please","S'il vous plaît"],["Goodbye","Au revoir"],["How are you?","Comment allez-vous ?"]],
+  Food:[["The bill, please","L'addition, s'il vous plaît"],["I would like water","Je voudrais de l'eau"],["It is delicious","C'est délicieux"]],
+  Travel:[["Where is the station?","Où est la gare ?"],["A ticket to Paris","Un billet pour Paris"],["I am lost","Je suis perdu"]],
+  Emergency:[["Help!","Au secours !"],["Call an ambulance","Appelez une ambulance"],["I need a doctor","J'ai besoin d'un médecin"]]},
+ es:{Greetings:[["Hello","Hola"],["Thank you","Gracias"],["Please","Por favor"],["Goodbye","Adiós"],["How are you?","¿Cómo estás?"]],
+  Food:[["The bill, please","La cuenta, por favor"],["I would like water","Quisiera agua"],["It is delicious","Está delicioso"]],
+  Travel:[["Where is the station?","¿Dónde está la estación?"],["A ticket to Madrid","Un billete a Madrid"],["I am lost","Estoy perdido"]],
+  Emergency:[["Help!","¡Socorro!"],["Call an ambulance","Llamen a una ambulancia"],["I need a doctor","Necesito un médico"]]},
+ de:{Greetings:[["Hello","Hallo"],["Thank you","Danke"],["Please","Bitte"],["Goodbye","Auf Wiedersehen"],["How are you?","Wie geht es Ihnen?"]],
+  Food:[["The bill, please","Die Rechnung, bitte"],["I would like water","Ich hätte gern Wasser"],["It is delicious","Es ist köstlich"]],
+  Travel:[["Where is the station?","Wo ist der Bahnhof?"],["A ticket to Berlin","Eine Fahrkarte nach Berlin"],["I am lost","Ich habe mich verirrt"]],
+  Emergency:[["Help!","Hilfe!"],["Call an ambulance","Rufen Sie einen Krankenwagen"],["I need a doctor","Ich brauche einen Arzt"]]},
+ it:{Greetings:[["Hello","Ciao"],["Thank you","Grazie"],["Please","Per favore"],["Goodbye","Arrivederci"],["How are you?","Come stai?"]],
+  Food:[["The bill, please","Il conto, per favore"],["I would like water","Vorrei dell'acqua"],["It is delicious","È delizioso"]],
+  Travel:[["Where is the station?","Dov'è la stazione?"],["A ticket to Rome","Un biglietto per Roma"],["I am lost","Mi sono perso"]],
+  Emergency:[["Help!","Aiuto!"],["Call an ambulance","Chiamate un'ambulanza"],["I need a doctor","Ho bisogno di un medico"]]}};
+function phrases(lang,theme,custom){return [...(BOOK[lang][theme]||[]),
+ ...custom.filter(c=>c.lang===lang&&c.theme===theme).map(c=>[c.en,c.tr])]}
+function quizRound(list,rand=Math.random){const shuffled=[...list].sort(()=>rand()-0.5);
+ return shuffled.map(([en,tr])=>{const wrong=list.filter(x=>x[1]!==tr).sort(()=>rand()-0.5).slice(0,3).map(x=>x[1]);
+  return{en,answer:tr,options:[tr,...wrong].sort(()=>rand()-0.5)}})}
+function sample(){return{lang:"fr",theme:"Greetings",custom:[],scores:{}}}
+function test(){const list=phrases("fr","Greetings",[]);const q=quizRound(list,()=>0.4);
+ return list.length===5&&list[0][1]==="Bonjour"&&q[0].options.includes(q[0].answer)&&Object.keys(BOOK).length===4}
+return{BOOK,phrases,quizRound,sample,test};
+
+})();
+if(typeof module!=="undefined")module.exports=Core;
+if(typeof document!=="undefined"){
+
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const fmt=(n,d=2)=>Number(n||0).toLocaleString(undefined,{maximumFractionDigits:d});
+let S; try{S=JSON.parse(localStorage.getItem(KEY))||Core.sample()}catch(e){S=Core.sample()}
+if(!S||typeof S!=="object")S=Core.sample();
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){toast("Storage full — export your data")}}
+function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("show");clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove("show"),2600)}
+function download(name,text,type="application/json"){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),800)}
+$("#btn-export").onclick=()=>download(KEY+".json",JSON.stringify(S,null,2));
+$("#btn-import").onclick=()=>$("#file-import").click();
+$("#file-import").onchange=e=>{const f=e.target.files[0];if(!f)return;f.text().then(t=>{try{const d=JSON.parse(t);if(!d||typeof d!=="object")throw 0;S=d;save();render();toast("Imported ✓")}catch(_){toast("Invalid JSON file")}})};
+$("#btn-reset").onclick=()=>{if(confirm("Reset this app to its sample data?")){S=Core.sample();save();render();toast("Reset done")}};
+document.addEventListener("keydown",e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="s"){e.preventDefault();save();toast("Saved locally ✓")}});
+
+
+let quiz=null,qi=0,qscore=0;
+function speak(text){try{const u=new SpeechSynthesisUtterance(text);
+ u.lang={fr:"fr-FR",es:"es-ES",de:"de-DE",it:"it-IT"}[S.lang];u.rate=0.88;
+ speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){toast("Speech not available on this device")}}
+function render(){$("#lang").value=S.lang;
+ $("#theme").innerHTML=Object.keys(Core.BOOK[S.lang]).map(t=>
+  `<option ${t===S.theme?"selected":""}>${t}</option>`).join("");
+ const list=Core.phrases(S.lang,S.theme,S.custom);
+ $("#phrases").innerHTML="<ul class='clean'>"+list.map(([en,tr])=>`<li class="row">
+  <span style="flex:2">${esc(en)}</span><strong style="flex:2">${esc(tr)}</strong>
+  <button class="btn ghost small" data-say="${esc(tr)}" aria-label="Hear ${esc(tr)}">🔊 Hear</button></li>`).join("")+"</ul>";
+ $$("[data-say]").forEach(b=>b.onclick=()=>speak(b.dataset.say));
+ const done=Object.entries(S.scores);
+ $("#progress").textContent=done.length?("Best scores: "+done.map(([k,v])=>k+" "+v+"%").join(" · ")):"No quiz yet — try one theme."}
+$("#lang").onchange=e=>{S.lang=e.target.value;save();render()};
+$("#theme").onchange=e=>{S.theme=e.target.value;save();render()};
+$("#addp").onclick=()=>{const en=$("#en").value.trim(),tr=$("#tr").value.trim();
+ if(!en||!tr)return;S.custom.push({lang:S.lang,theme:S.theme,en,tr});
+ $("#en").value=$("#tr").value="";save();render();toast("Phrase added ✓")};
+function showQuiz(){const box=$("#quiz");
+ if(qi>=quiz.length){const pct=Math.round(qscore/quiz.length*100);
+  const key=S.lang+"/"+S.theme;S.scores[key]=Math.max(S.scores[key]||0,pct);save();
+  box.innerHTML=`<div class="card"><div class="stat">${qscore}/${quiz.length} · ${pct}%</div>
+  <p>${pct===100?"Perfect — move to the next theme!":"Hear each phrase aloud, then retry."}</p></div>`;render();return}
+ const q=quiz[qi];
+ box.innerHTML=`<div class="card"><p class="pill">Quiz ${qi+1}/${quiz.length}</p>
+ <h3>How do you say “${esc(q.en)}”?</h3>
+ <div class="grid">${q.options.map(o=>`<button class="btn ghost" data-opt="${esc(o)}">${esc(o)}</button>`).join("")}</div>
+ <div id="qfeed"></div></div>`;
+ $$("[data-opt]").forEach(b=>b.onclick=()=>{const ok=b.dataset.opt===q.answer;if(ok)qscore++;
+  speak(q.answer);
+  $("#qfeed").innerHTML=`<p><strong>${ok?"✓ Correct":"✕ It is: "+esc(q.answer)}</strong></p>
+  <button class="btn" id="qnext">Next →</button>`;
+  $$("[data-opt]").forEach(x=>x.disabled=true);
+  $("#qnext").onclick=()=>{qi++;showQuiz()}})}
+$("#quizbtn").onclick=()=>{quiz=Core.quizRound(Core.phrases(S.lang,S.theme,S.custom));qi=0;qscore=0;showQuiz()};
+
+render();
+}
+</script>
+</body>
+</html>

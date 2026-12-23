@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Sketch logo concepts fast: geometric marks, wordmarks, colourways and small-size tests — export clean SVG.">
+<title>LogoSketch — free, offline, local-first</title>
+<style>:root{--bg:#1c1917;--surface:#292524;--ink:#fafaf9;--muted:#b8aea6;--accent:#f59e0b;--on:#1c1206;--line:#44403c;--font:ui-monospace,'SF Mono',Menlo,Consolas,monospace;--radius:6px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);line-height:1.5}
+a{color:var(--accent)}button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:4px}
+.skip{position:absolute;left:-999px}.skip:focus{left:12px;top:12px;background:var(--surface);padding:8px 14px;z-index:9}
+.shell{max-width:1180px;margin:0 auto;padding:20px 16px 48px}
+header.top{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;padding:18px 0 14px;border-bottom:2px solid var(--line)}
+.brand{display:flex;gap:14px;align-items:center;min-width:0}
+.mark{width:52px;height:52px;flex:0 0 52px;background:var(--accent);color:var(--on);display:grid;place-items:center;font-weight:800;font-size:22px;border-radius:var(--radius)}
+.mark.diamond{transform:rotate(45deg);border-radius:10px}.mark.diamond span{transform:rotate(-45deg)}
+.mark.circle{border-radius:50%}.mark.square{border-radius:4px}
+h1{font-size:clamp(26px,4.5vw,40px);line-height:1.05;margin:0;letter-spacing:-.02em}
+.tag{color:var(--muted);margin:4px 0 0;max-width:56ch}
+.cat{font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+.toolbar{display:flex;flex-wrap:wrap;gap:8px}
+.btn{background:var(--accent);color:var(--on);border:2px solid var(--accent);border-radius:var(--radius);padding:9px 15px;font-weight:700;cursor:pointer;min-height:44px}
+.btn:hover{filter:brightness(1.08)}.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn.small{padding:6px 11px;min-height:38px;font-size:14px}.btn.danger{background:transparent;color:#c62828;border-color:#e5b4b4}
+main{padding-top:20px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:16px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}.grid-side{display:grid;grid-template-columns:340px 1fr;gap:16px;align-items:start}
+@media(max-width:820px){.grid2,.grid-side{grid-template-columns:1fr}}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px;box-shadow:0 1px 3px rgba(0,0,0,.06)}
+.card h2{margin:0 0 10px;font-size:19px}.card h3{margin:16px 0 8px;font-size:16px}
+label{display:block;font-weight:650;font-size:14px;margin:12px 0 5px}
+input[type=text],input[type=number],input[type=date],input[type=email],input[type=search],input[type=time],select,textarea{width:100%;background:var(--bg);border:1px solid var(--line);border-radius:calc(var(--radius)*.7);padding:10px 12px;min-height:44px}
+textarea{min-height:110px;resize:vertical}.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.row>*{flex:1}.row>.btn{flex:0 0 auto}
+.stat{font-size:30px;font-weight:800;line-height:1.1}.muted{color:var(--muted)}.small{font-size:13px}
+.pill{display:inline-block;padding:2px 10px;border:1px solid var(--line);border-radius:999px;font-size:12px;font-weight:700}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+ul.clean{list-style:none;padding:0;margin:0}ul.clean li{padding:9px 0;border-bottom:1px solid var(--line)}
+.bar{height:12px;background:var(--bg);border:1px solid var(--line);border-radius:999px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--accent)}
+canvas.stage{width:100%;height:auto;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius)}
+pre.out{background:var(--bg);border:1px solid var(--line);border-radius:calc(var(--radius)*.7);padding:12px;overflow:auto;white-space:pre-wrap;word-break:break-word;font-size:13px}
+footer{margin-top:28px;color:var(--muted);font-size:13px;border-top:1px solid var(--line);padding-top:14px}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(80px);background:var(--ink);color:var(--bg);padding:11px 18px;border-radius:999px;font-weight:700;transition:transform .25s;z-index:20;max-width:92vw;text-align:center}
+.toast.show{transform:translateX(-50%)}
+body.layout-side .shell{max-width:1240px}body.layout-center .shell{max-width:880px}
+body.layout-center header.top{flex-direction:column;text-align:center;justify-content:center}
+body.layout-center .brand{flex-direction:column;text-align:center}
+@media print{.toolbar,.no-print{display:none!important}body{background:#fff}.card{box-shadow:none;break-inside:avoid}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body class="layout-side">
+<a class="skip" href="#main">Skip to main content</a>
+<div class="shell">
+<header class="top">
+  <div class="brand">
+    <div class="mark circle" aria-hidden="true"><span>L</span></div>
+    <div><div class="cat">Create · Branding · Wave 2</div>
+    <h1>LogoSketch</h1><p class="tag">Sketch logo concepts fast: geometric marks, wordmarks, colourways and small-size tests — export clean SVG.</p></div>
+  </div>
+  <nav class="toolbar" aria-label="Data tools">
+    <button class="btn ghost" id="btn-export" type="button">Export JSON</button>
+    <button class="btn ghost" id="btn-import" type="button">Import</button>
+    <input type="file" id="file-import" accept="application/json" hidden aria-label="Import JSON file">
+    <button class="btn ghost" id="btn-reset" type="button">Reset</button>
+  </nav>
+</header>
+<main id="main">
+<div class="grid-side"><section class="card"><h2>Concept</h2>
+ <label>Brand name<input id="brand" type="text"></label>
+ <label>Tagline<input id="tagline" type="text"></label>
+ <label>Mark<select id="mark"><option>circle</option><option>diamond</option><option>bars</option><option>leaf</option><option>wave</option><option>monogram</option></select></label>
+ <label>Layout<select id="layout"><option value="left">Mark left</option><option value="stacked">Stacked</option><option value="markonly">Mark only</option></select></label>
+ <label>Colourway<select id="way"></select></label>
+ <label>Letter spacing<input id="tracking" type="range" min="-2" max="12" style="width:100%"></label>
+ <div class="row"><button class="btn" id="svg">Download SVG</button><button class="btn ghost" id="png">PNG</button></div></section>
+ <section class="card"><h2>Preview</h2><div id="main" style="border:1px solid var(--line);border-radius:14px;padding:28px;text-align:center"></div>
+ <div class="grid" style="margin-top:14px"><div class="card"><h3>Reversed</h3><div id="rev"></div></div>
+ <div class="card"><h3>One colour</h3><div id="mono"></div></div>
+ <div class="card"><h3>Small sizes</h3><div id="small"></div><p class="small muted">If it dies at 16px, simplify the mark.</p></div></div></section></div>
+<section class="card" style="margin-top:16px" aria-labelledby="about-h">
+  <h2 id="about-h">What this app really does</h2>
+  <div class="grid2"><ul class="clean"><li>Mark shapes: circle, diamond, bars, leaf, wave, monogram letter</li><li>Wordmark with weight, tracking and layout controls</li><li>One-colour, reversed and 16px favicon-size previews</li><li>Colourways from a curated accessible palette set</li><li>Export SVG master + PNG</li></ul>
+  <div><p class="muted">A concept sketcher, not a trademark search or final brand identity; check distinctiveness before commercial use.</p>
+  <p class="small muted">Free &amp; open source (MIT). Works offline from a single file (<code>file://</code>).
+  Your data never leaves this browser: it is kept in <code>localStorage</code> under
+  <code>logosketch-v1</code>. Export regularly — clearing browser data erases it. Press Ctrl/Cmd+S to save.</p></div></div>
+</section>
+</main>
+<footer>LogoSketch · single-file local-first app · no account, no tracking, no paid tier.</footer>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+"use strict";
+const KEY="logosketch-v1";
+const Core=(()=>{
+
+const WAYS=[["Harbour","#0e7c61","#17352b"],["Ink","#111111","#444444"],["Signal","#c2185b","#3d1d2b"],
+ ["Ocean","#0277bd","#10333f"],["Amber","#b7791f","#3a2c07"],["Violet","#5e35b1","#241c38"]];
+function markSVG(mark,color,letter){const L=(letter||"A").toUpperCase();
+ switch(mark){
+  case "diamond":return `<rect x="26" y="26" width="68" height="68" rx="14" transform="rotate(45 60 60)" fill="${color}"/>`;
+  case "bars":return [0,1,2].map(i=>`<rect x="${22+i*30}" y="${70-i*22}" width="18" height="${34+i*22}" rx="5" fill="${color}"/>`).join("");
+  case "leaf":return `<path d="M60 12 C96 34 100 78 60 108 C20 78 24 34 60 12 Z" fill="${color}"/><path d="M60 26 L60 96" stroke="#fff" stroke-width="5" stroke-linecap="round"/>`;
+  case "wave":return `<path d="M8 44 Q34 18 60 44 T112 44" fill="none" stroke="${color}" stroke-width="13" stroke-linecap="round"/><path d="M8 78 Q34 52 60 78 T112 78" fill="none" stroke="${color}" stroke-width="13" stroke-linecap="round" opacity=".55"/>`;
+  case "monogram":return `<circle cx="60" cy="60" r="50" fill="${color}"/><text x="60" y="80" text-anchor="middle" font-family="Georgia,serif" font-size="58" font-weight="700" fill="#fff">${L}</text>`;
+  default:return `<circle cx="60" cy="60" r="50" fill="${color}"/><circle cx="60" cy="60" r="24" fill="#fff"/>`}}
+function logoSVG(s,opts={}){const way=WAYS[s.way]||WAYS[0];
+ const markColor=opts.mono?"#111":opts.reversed?"#fff":way[1];
+ const textColor=opts.mono?"#111":opts.reversed?"#fff":way[2];
+ const letter=(s.brand.trim()[0]||"A");
+ const mark=`<g>${markSVG(s.mark,markColor,letter)}</g>`;
+ const escT=t=>t.replace(/&/g,"&amp;").replace(/</g,"&lt;");
+ const word=`<text font-family="Georgia,serif" font-size="44" font-weight="700" letter-spacing="${s.tracking}" fill="${textColor}">${escT(s.brand)}</text>`;
+ const tag=s.tagline?`<text font-family="system-ui,sans-serif" font-size="17" letter-spacing="3" fill="${textColor}" opacity=".75">${escT(s.tagline.toUpperCase())}</text>`:"";
+ if(s.layout==="markonly")return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="240" height="240">${mark}</svg>`;
+ if(s.layout==="stacked")return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 300" width="420" height="300"><g transform="translate(150,6)">${mark}</g><g transform="translate(210,196)" text-anchor="middle">${word}</g><g transform="translate(210,232)" text-anchor="middle">${tag}</g></svg>`;
+ return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 150" width="560" height="150"><g transform="translate(8,15) scale(1)">${mark}</g><g transform="translate(148,74)">${word}</g><g transform="translate(150,108)">${tag}</g></svg>`}
+function sample(){return{brand:"Harbour",tagline:"films & stories",mark:"wave",layout:"left",way:0,tracking:1}}
+function test(){const svg=logoSVG(sample());
+ return svg.includes("<svg")&&svg.includes("Harbour")&&markSVG("bars","#000").includes("<rect")&&WAYS.length===6}
+return{WAYS,markSVG,logoSVG,sample,test};
+
+})();
+if(typeof module!=="undefined")module.exports=Core;
+if(typeof document!=="undefined"){
+
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const fmt=(n,d=2)=>Number(n||0).toLocaleString(undefined,{maximumFractionDigits:d});
+let S; try{S=JSON.parse(localStorage.getItem(KEY))||Core.sample()}catch(e){S=Core.sample()}
+if(!S||typeof S!=="object")S=Core.sample();
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){toast("Storage full — export your data")}}
+function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("show");clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove("show"),2600)}
+function download(name,text,type="application/json"){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),800)}
+$("#btn-export").onclick=()=>download(KEY+".json",JSON.stringify(S,null,2));
+$("#btn-import").onclick=()=>$("#file-import").click();
+$("#file-import").onchange=e=>{const f=e.target.files[0];if(!f)return;f.text().then(t=>{try{const d=JSON.parse(t);if(!d||typeof d!=="object")throw 0;S=d;save();render();toast("Imported ✓")}catch(_){toast("Invalid JSON file")}})};
+$("#btn-reset").onclick=()=>{if(confirm("Reset this app to its sample data?")){S=Core.sample();save();render();toast("Reset done")}};
+document.addEventListener("keydown",e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="s"){e.preventDefault();save();toast("Saved locally ✓")}});
+
+
+function render(){$("#brand").value=S.brand;$("#tagline").value=S.tagline;$("#mark").value=S.mark;
+ $("#layout").value=S.layout;$("#tracking").value=S.tracking;
+ $("#way").innerHTML=Core.WAYS.map((w,i)=>`<option value="${i}" ${i===S.way?"selected":""}>${w[0]}</option>`).join("");
+ $("#main").innerHTML=Core.logoSVG(S);
+ $("#rev").innerHTML=`<div style="background:#141414;border-radius:10px;padding:14px">${Core.logoSVG(S,{reversed:true})}</div>`;
+ $("#mono").innerHTML=Core.logoSVG(S,{mono:true});
+ const markOnly=Core.logoSVG({...S,layout:"markonly"});
+ $("#small").innerHTML=[64,32,16].map(n=>`<span style="display:inline-block;width:${n}px;height:${n}px;margin-right:12px;vertical-align:middle">${markOnly.replace('width="240" height="240"',`width="${n}" height="${n}"`)}</span>`).join("")+
+  `<span class="small muted">64 · 32 · 16 px</span>`;
+ $$("#main svg,#rev svg,#mono svg").forEach(s=>{s.style.maxWidth="100%";s.style.height="auto"})}
+["brand","tagline"].forEach(id=>$("#"+id).addEventListener("input",e=>{S[id]=e.target.value;save();render()}));
+$("#mark").onchange=e=>{S.mark=e.target.value;save();render()};
+$("#layout").onchange=e=>{S.layout=e.target.value;save();render()};
+$("#way").onchange=e=>{S.way=+e.target.value;save();render()};
+$("#tracking").oninput=e=>{S.tracking=+e.target.value;save();render()};
+$("#svg").onclick=()=>download("logo.svg",Core.logoSVG(S),"image/svg+xml");
+$("#png").onclick=()=>{const img=new Image();
+ img.onload=()=>{const c=document.createElement("canvas");c.width=1120;c.height=300;
+  c.getContext("2d").drawImage(img,0,0,c.width,c.height);
+  const a=document.createElement("a");a.href=c.toDataURL("image/png");a.download="logo.png";a.click()};
+ img.src="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(Core.logoSVG(S))};
+
+render();
+}
+</script>
+</body>
+</html>

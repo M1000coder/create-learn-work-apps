@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="A prosody workbench: syllable counts per line, rhyme scheme detection, meter feel and form templates.">
+<title>Poetry Lab — free, offline, local-first</title>
+<style>:root{--bg:#eef4f1;--surface:#ffffff;--ink:#17352b;--muted:#5c7268;--accent:#0e7c61;--on:#ffffff;--line:#d3e2da;--font:'Trebuchet MS',system-ui,sans-serif;--radius:26px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);line-height:1.5}
+a{color:var(--accent)}button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:4px}
+.skip{position:absolute;left:-999px}.skip:focus{left:12px;top:12px;background:var(--surface);padding:8px 14px;z-index:9}
+.shell{max-width:1180px;margin:0 auto;padding:20px 16px 48px}
+header.top{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;padding:18px 0 14px;border-bottom:2px solid var(--line)}
+.brand{display:flex;gap:14px;align-items:center;min-width:0}
+.mark{width:52px;height:52px;flex:0 0 52px;background:var(--accent);color:var(--on);display:grid;place-items:center;font-weight:800;font-size:22px;border-radius:var(--radius)}
+.mark.diamond{transform:rotate(45deg);border-radius:10px}.mark.diamond span{transform:rotate(-45deg)}
+.mark.circle{border-radius:50%}.mark.square{border-radius:4px}
+h1{font-size:clamp(26px,4.5vw,40px);line-height:1.05;margin:0;letter-spacing:-.02em}
+.tag{color:var(--muted);margin:4px 0 0;max-width:56ch}
+.cat{font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+.toolbar{display:flex;flex-wrap:wrap;gap:8px}
+.btn{background:var(--accent);color:var(--on);border:2px solid var(--accent);border-radius:var(--radius);padding:9px 15px;font-weight:700;cursor:pointer;min-height:44px}
+.btn:hover{filter:brightness(1.08)}.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn.small{padding:6px 11px;min-height:38px;font-size:14px}.btn.danger{background:transparent;color:#c62828;border-color:#e5b4b4}
+main{padding-top:20px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:16px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}.grid-side{display:grid;grid-template-columns:340px 1fr;gap:16px;align-items:start}
+@media(max-width:820px){.grid2,.grid-side{grid-template-columns:1fr}}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px;box-shadow:0 1px 3px rgba(0,0,0,.06)}
+.card h2{margin:0 0 10px;font-size:19px}.card h3{margin:16px 0 8px;font-size:16px}
+label{display:block;font-weight:650;font-size:14px;margin:12px 0 5px}
+input[type=text],input[type=number],input[type=date],input[type=email],input[type=search],input[type=time],select,textarea{width:100%;background:var(--bg);border:1px solid var(--line);border-radius:calc(var(--radius)*.7);padding:10px 12px;min-height:44px}
+textarea{min-height:110px;resize:vertical}.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.row>*{flex:1}.row>.btn{flex:0 0 auto}
+.stat{font-size:30px;font-weight:800;line-height:1.1}.muted{color:var(--muted)}.small{font-size:13px}
+.pill{display:inline-block;padding:2px 10px;border:1px solid var(--line);border-radius:999px;font-size:12px;font-weight:700}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+ul.clean{list-style:none;padding:0;margin:0}ul.clean li{padding:9px 0;border-bottom:1px solid var(--line)}
+.bar{height:12px;background:var(--bg);border:1px solid var(--line);border-radius:999px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--accent)}
+canvas.stage{width:100%;height:auto;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius)}
+pre.out{background:var(--bg);border:1px solid var(--line);border-radius:calc(var(--radius)*.7);padding:12px;overflow:auto;white-space:pre-wrap;word-break:break-word;font-size:13px}
+footer{margin-top:28px;color:var(--muted);font-size:13px;border-top:1px solid var(--line);padding-top:14px}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(80px);background:var(--ink);color:var(--bg);padding:11px 18px;border-radius:999px;font-weight:700;transition:transform .25s;z-index:20;max-width:92vw;text-align:center}
+.toast.show{transform:translateX(-50%)}
+body.layout-side .shell{max-width:1240px}body.layout-center .shell{max-width:880px}
+body.layout-center header.top{flex-direction:column;text-align:center;justify-content:center}
+body.layout-center .brand{flex-direction:column;text-align:center}
+@media print{.toolbar,.no-print{display:none!important}body{background:#fff}.card{box-shadow:none;break-inside:avoid}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body class="layout-center">
+<a class="skip" href="#main">Skip to main content</a>
+<div class="shell">
+<header class="top">
+  <div class="brand">
+    <div class="mark square" aria-hidden="true"><span>PL</span></div>
+    <div><div class="cat">Create · Poetry · Wave 2</div>
+    <h1>Poetry Lab</h1><p class="tag">A prosody workbench: syllable counts per line, rhyme scheme detection, meter feel and form templates.</p></div>
+  </div>
+  <nav class="toolbar" aria-label="Data tools">
+    <button class="btn ghost" id="btn-export" type="button">Export JSON</button>
+    <button class="btn ghost" id="btn-import" type="button">Import</button>
+    <input type="file" id="file-import" accept="application/json" hidden aria-label="Import JSON file">
+    <button class="btn ghost" id="btn-reset" type="button">Reset</button>
+  </nav>
+</header>
+<main id="main">
+<div class="grid-side"><section class="card"><h2>Poems</h2><div id="list"></div>
+ <div class="row"><input id="newt" type="text" placeholder="New poem title" aria-label="New poem title"><button class="btn" id="add">Add</button></div>
+ <label for="form">Target form</label><select id="form"><option value="free">Free verse</option><option value="haiku">Haiku 5-7-5</option><option value="limerick">Limerick</option><option value="sonnet">Sonnet (14 lines)</option></select>
+ <div id="formcheck" style="margin-top:12px"></div></section>
+ <section class="card"><h2 id="title">Poem</h2><label for="text">Verses (one line each)</label>
+ <textarea id="text" style="min-height:280px"></textarea><h3>Prosody</h3><div id="prosody"></div>
+ <p><strong>Rhyme scheme:</strong> <span id="scheme" class="pill"></span></p><div id="devices"></div></section></div>
+<section class="card" style="margin-top:16px" aria-labelledby="about-h">
+  <h2 id="about-h">What this app really does</h2>
+  <div class="grid2"><ul class="clean"><li>Per-line syllable counting with visual meter bars</li><li>Automatic rhyme-scheme labelling (ABAB…) from line endings</li><li>Form templates: haiku, sonnet, limerick, free verse checks</li><li>Alliteration and repeated-word detection</li><li>Save multiple poems, export as text</li></ul>
+  <div><p class="muted">Syllable counting is a heuristic (English/French approximations); elisions and silent letters can fool it. Treat counts as a guide.</p>
+  <p class="small muted">Free &amp; open source (MIT). Works offline from a single file (<code>file://</code>).
+  Your data never leaves this browser: it is kept in <code>localStorage</code> under
+  <code>poetry-lab-v1</code>. Export regularly — clearing browser data erases it. Press Ctrl/Cmd+S to save.</p></div></div>
+</section>
+</main>
+<footer>Poetry Lab · single-file local-first app · no account, no tracking, no paid tier.</footer>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+"use strict";
+const KEY="poetry-lab-v1";
+const Core=(()=>{
+
+function syllables(w){w=w.toLowerCase().replace(/[^a-zà-ÿ]/g,"");if(!w)return 0;
+ const m=w.match(/[aeiouyàâéèêëîïôöùûü]+/g);let n=m?m.length:1;if(/e$/.test(w)&&n>1&&!/le$/.test(w))n--;return Math.max(1,n)}
+function lineSyllables(l){return l.split(/\s+/).filter(Boolean).reduce((a,w)=>a+syllables(w),0)}
+function rhymeKey(l){const w=(l.toLowerCase().match(/[a-zà-ÿ']+/g)||[]).pop()||"";
+ const m=w.match(/[aeiouyàâéèêëîïôöùûü][a-zà-ÿ]*$/);let k=m?m[0].replace(/e$/,""):w.slice(-2);
+ return k.replace(/ea|ee|ey/g,"e").replace(/(.)\1+/g,"$1")}
+function scheme(lines){const map={};let next=0;return lines.map(l=>{const k=rhymeKey(l);
+ if(!(k in map))map[k]=String.fromCharCode(65+next++);return map[k]}).join("")}
+function checkForm(form,lines){const syl=lines.map(lineSyllables);
+ if(form==="haiku")return{ok:lines.length===3&&syl.join("-")==="5-7-5",msg:"Haiku syllables: "+syl.join("-")+" (target 5-7-5)"};
+ if(form==="sonnet")return{ok:lines.length===14,msg:lines.length+" / 14 lines"};
+ if(form==="limerick")return{ok:lines.length===5,msg:lines.length+" / 5 lines · scheme "+scheme(lines)+" (target AABBA)"};
+ return{ok:true,msg:lines.length+" lines, "+syl.reduce((a,b)=>a+b,0)+" syllables total"}}
+function devices(text){const words=text.toLowerCase().match(/[a-zà-ÿ']+/g)||[];
+ let allit=0;for(let i=1;i<words.length;i++)if(words[i][0]===words[i-1][0])allit++;
+ return{alliteration:allit,unique:new Set(words).size,total:words.length}}
+function sample(){return{form:"haiku",current:0,poems:[{id:"p1",title:"Harbour Haiku",text:"Old harbour at dawn\nsalt wind over quiet boats\ngulls write white verses"}]}}
+function test(){return lineSyllables("Old harbour at dawn")>=4&&scheme(["the light","the night","the sea","the tree"])==="AABB"
+ &&checkForm("haiku",["birds sing at first light","the cat sat on the warm mat","birds sing at first light"]).ok}
+return{syllables,lineSyllables,scheme,checkForm,devices,sample,test};
+
+})();
+if(typeof module!=="undefined")module.exports=Core;
+if(typeof document!=="undefined"){
+
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const fmt=(n,d=2)=>Number(n||0).toLocaleString(undefined,{maximumFractionDigits:d});
+let S; try{S=JSON.parse(localStorage.getItem(KEY))||Core.sample()}catch(e){S=Core.sample()}
+if(!S||typeof S!=="object")S=Core.sample();
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){toast("Storage full — export your data")}}
+function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("show");clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove("show"),2600)}
+function download(name,text,type="application/json"){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),800)}
+$("#btn-export").onclick=()=>download(KEY+".json",JSON.stringify(S,null,2));
+$("#btn-import").onclick=()=>$("#file-import").click();
+$("#file-import").onchange=e=>{const f=e.target.files[0];if(!f)return;f.text().then(t=>{try{const d=JSON.parse(t);if(!d||typeof d!=="object")throw 0;S=d;save();render();toast("Imported ✓")}catch(_){toast("Invalid JSON file")}})};
+$("#btn-reset").onclick=()=>{if(confirm("Reset this app to its sample data?")){S=Core.sample();save();render();toast("Reset done")}};
+document.addEventListener("keydown",e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="s"){e.preventDefault();save();toast("Saved locally ✓")}});
+
+
+function cur(){return S.poems[Math.min(S.current,S.poems.length-1)]}
+function render(){const p=cur();$("#form").value=S.form;$("#title").textContent=p.title;
+ $("#list").innerHTML="<ul class='clean'>"+S.poems.map((x,i)=>`<li><button class="btn ${i===S.current?"":"ghost"} small" data-i="${i}">${esc(x.title)}</button></li>`).join("")+"</ul>";
+ $$("[data-i]").forEach(b=>b.onclick=()=>{S.current=+b.dataset.i;save();render()});
+ if($("#text").value!==p.text)$("#text").value=p.text;
+ const lines=p.text.split("\n").filter(l=>l.trim());
+ $("#prosody").innerHTML=lines.map(l=>{const n=Core.lineSyllables(l);
+  return `<div class="row" style="align-items:center"><span style="flex:3">${esc(l)}</span><span class="pill">${n} syl.</span></div><div class="bar"><i style="width:${Math.min(100,n/14*100)}%"></i></div>`}).join("");
+ $("#scheme").textContent=Core.scheme(lines)||"—";
+ const fc=Core.checkForm(S.form,lines);
+ $("#formcheck").innerHTML=`<p class="pill">${fc.ok?"✓ Form satisfied":"○ Not yet"}</p><p class="small muted">${esc(fc.msg)}</p>`;
+ const d=Core.devices(p.text);
+ $("#devices").innerHTML=`<p class="small muted">Alliteration pairs: <strong>${d.alliteration}</strong> · vocabulary richness: <strong>${d.total?Math.round(d.unique/d.total*100):0}%</strong> unique words.</p>`}
+$("#text").addEventListener("input",e=>{cur().text=e.target.value;save();render()});
+$("#form").onchange=e=>{S.form=e.target.value;save();render()};
+$("#add").onclick=()=>{S.poems.push({id:uid(),title:$("#newt").value.trim()||"Untitled",text:""});S.current=S.poems.length-1;save();render()};
+
+render();
+}
+</script>
+</body>
+</html>

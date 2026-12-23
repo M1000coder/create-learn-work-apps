@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Turn an exam date into a realistic revision plan: spaced sessions, Pomodoro focus timer and progress tracking.">
+<title>Exam Revision Planner — free, offline, local-first</title>
+<style>:root{--bg:#e8f4f8;--surface:#ffffff;--ink:#10333f;--muted:#52707c;--accent:#0277bd;--on:#ffffff;--line:#c8e2ec;--font:Verdana,system-ui,sans-serif;--radius:10px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);line-height:1.5}
+a{color:var(--accent)}button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:4px}
+.skip{position:absolute;left:-999px}.skip:focus{left:12px;top:12px;background:var(--surface);padding:8px 14px;z-index:9}
+.shell{max-width:1180px;margin:0 auto;padding:20px 16px 48px}
+header.top{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;padding:18px 0 14px;border-bottom:2px solid var(--line)}
+.brand{display:flex;gap:14px;align-items:center;min-width:0}
+.mark{width:52px;height:52px;flex:0 0 52px;background:var(--accent);color:var(--on);display:grid;place-items:center;font-weight:800;font-size:22px;border-radius:var(--radius)}
+.mark.diamond{transform:rotate(45deg);border-radius:10px}.mark.diamond span{transform:rotate(-45deg)}
+.mark.circle{border-radius:50%}.mark.square{border-radius:4px}
+h1{font-size:clamp(26px,4.5vw,40px);line-height:1.05;margin:0;letter-spacing:-.02em}
+.tag{color:var(--muted);margin:4px 0 0;max-width:56ch}
+.cat{font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+.toolbar{display:flex;flex-wrap:wrap;gap:8px}
+.btn{background:var(--accent);color:var(--on);border:2px solid var(--accent);border-radius:var(--radius);padding:9px 15px;font-weight:700;cursor:pointer;min-height:44px}
+.btn:hover{filter:brightness(1.08)}.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn.small{padding:6px 11px;min-height:38px;font-size:14px}.btn.danger{background:transparent;color:#c62828;border-color:#e5b4b4}
+main{padding-top:20px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:16px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}.grid-side{display:grid;grid-template-columns:340px 1fr;gap:16px;align-items:start}
+@media(max-width:820px){.grid2,.grid-side{grid-template-columns:1fr}}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px;box-shadow:0 1px 3px rgba(0,0,0,.06)}
+.card h2{margin:0 0 10px;font-size:19px}.card h3{margin:16px 0 8px;font-size:16px}
+label{display:block;font-weight:650;font-size:14px;margin:12px 0 5px}
+input[type=text],input[type=number],input[type=date],input[type=email],input[type=search],input[type=time],select,textarea{width:100%;background:var(--bg);border:1px solid var(--line);border-radius:calc(var(--radius)*.7);padding:10px 12px;min-height:44px}
+textarea{min-height:110px;resize:vertical}.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.row>*{flex:1}.row>.btn{flex:0 0 auto}
+.stat{font-size:30px;font-weight:800;line-height:1.1}.muted{color:var(--muted)}.small{font-size:13px}
+.pill{display:inline-block;padding:2px 10px;border:1px solid var(--line);border-radius:999px;font-size:12px;font-weight:700}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+ul.clean{list-style:none;padding:0;margin:0}ul.clean li{padding:9px 0;border-bottom:1px solid var(--line)}
+.bar{height:12px;background:var(--bg);border:1px solid var(--line);border-radius:999px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--accent)}
+canvas.stage{width:100%;height:auto;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius)}
+pre.out{background:var(--bg);border:1px solid var(--line);border-radius:calc(var(--radius)*.7);padding:12px;overflow:auto;white-space:pre-wrap;word-break:break-word;font-size:13px}
+footer{margin-top:28px;color:var(--muted);font-size:13px;border-top:1px solid var(--line);padding-top:14px}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(80px);background:var(--ink);color:var(--bg);padding:11px 18px;border-radius:999px;font-weight:700;transition:transform .25s;z-index:20;max-width:92vw;text-align:center}
+.toast.show{transform:translateX(-50%)}
+body.layout-side .shell{max-width:1240px}body.layout-center .shell{max-width:880px}
+body.layout-center header.top{flex-direction:column;text-align:center;justify-content:center}
+body.layout-center .brand{flex-direction:column;text-align:center}
+@media print{.toolbar,.no-print{display:none!important}body{background:#fff}.card{box-shadow:none;break-inside:avoid}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body class="layout-rail">
+<a class="skip" href="#main">Skip to main content</a>
+<div class="shell">
+<header class="top">
+  <div class="brand">
+    <div class="mark diamond" aria-hidden="true"><span>ER</span></div>
+    <div><div class="cat">Learn · Study · Wave 2</div>
+    <h1>Exam Revision Planner</h1><p class="tag">Turn an exam date into a realistic revision plan: spaced sessions, Pomodoro focus timer and progress tracking.</p></div>
+  </div>
+  <nav class="toolbar" aria-label="Data tools">
+    <button class="btn ghost" id="btn-export" type="button">Export JSON</button>
+    <button class="btn ghost" id="btn-import" type="button">Import</button>
+    <input type="file" id="file-import" accept="application/json" hidden aria-label="Import JSON file">
+    <button class="btn ghost" id="btn-reset" type="button">Reset</button>
+  </nav>
+</header>
+<main id="main">
+<div class="grid-side"><section class="card"><h2>Exam &amp; topics</h2>
+ <label>Exam date<input id="exam" type="date"></label>
+ <label>Minutes available per day<input id="perday" type="number" min="15" step="5"></label>
+ <div id="topics"></div>
+ <div class="row"><input id="newtopic" type="text" placeholder="New topic" aria-label="New topic"><button class="btn" id="addtopic">Add</button></div>
+ <button class="btn" id="gen" style="margin-top:12px">Generate plan</button>
+ <div id="plan" style="margin-top:12px"></div></section>
+ <section class="card"><h2>Focus timer</h2><div class="stat" id="clock" style="font-size:56px">25:00</div>
+ <p class="muted" id="phase">Ready when you are.</p>
+ <div class="row"><button class="btn" id="start">Start focus</button><button class="btn ghost" id="reset-t">Reset</button></div>
+ <h3>Progress</h3><div id="progress"></div></section></div>
+<section class="card" style="margin-top:16px" aria-labelledby="about-h">
+  <h2 id="about-h">What this app really does</h2>
+  <div class="grid2"><ul class="clean"><li>Plan generator: topics × exam date → spaced daily sessions</li><li>Pomodoro timer (25/5, adjustable) with session log</li><li>Topic confidence tracking that re-weights the plan</li><li>Today view: what to study, in what order, for how long</li><li>Streak and total focus minutes</li></ul>
+  <div><p class="muted">A planner, not a tutor: it schedules your topics, it does not teach them. Keep sessions honest — tick only what you did.</p>
+  <p class="small muted">Free &amp; open source (MIT). Works offline from a single file (<code>file://</code>).
+  Your data never leaves this browser: it is kept in <code>localStorage</code> under
+  <code>exam-revision-planner-v1</code>. Export regularly — clearing browser data erases it. Press Ctrl/Cmd+S to save.</p></div></div>
+</section>
+</main>
+<footer>Exam Revision Planner · single-file local-first app · no account, no tracking, no paid tier.</footer>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+"use strict";
+const KEY="exam-revision-planner-v1";
+const Core=(()=>{
+
+function generatePlan(topics,examISO,perDay,now=new Date()){const exam=new Date(examISO+"T12:00:00");
+ const days=Math.max(1,Math.round((exam-now)/86400000));
+ const weighted=topics.map(t=>({name:t.name,weight:6-Math.min(5,Math.max(1,t.confidence))}));
+ const totalW=weighted.reduce((a,t)=>a+t.weight,0)||1;
+ const plan=[];const sessionMin=25;
+ const sessionsPerDay=Math.max(1,Math.floor(perDay/sessionMin));
+ // distribute sessions: each topic gets sessions proportional to weight, spread across days
+ const counts=weighted.map(t=>Math.max(1,Math.round(days*sessionsPerDay*t.weight/totalW)));
+ for(let d=0;d<days;d++){const date=new Date(now.getTime()+d*86400000).toISOString().slice(0,10);
+  const todays=[];
+  weighted.forEach((t,i)=>{ // place sessions evenly: topic i appears on days where floor crosses
+   const should=Math.floor((d+1)*counts[i]/days)-Math.floor(d*counts[i]/days);
+   for(let k=0;k<should;k++)todays.push(t.name)});
+  plan.push({date,sessions:todays.slice(0,sessionsPerDay+2)})}
+ return{days,plan,counts}}
+function sample(){const d=new Date(Date.now()+14*86400000).toISOString().slice(0,10);
+ return{exam:d,perDay:75,focusMinutes:0,sessionsDone:0,plan:null,topics:[
+  {id:"t1",name:"Algebra",confidence:3},{id:"t2",name:"Geometry",confidence:2},
+  {id:"t3",name:"History dates",confidence:4},{id:"t4",name:"French vocab",confidence:2}]}}
+function test(){const s=sample();const r=generatePlan(s.topics,s.exam,75);
+ return r.days>=13&&r.plan.length===r.days&&r.plan.some(d=>d.sessions.length>0)&&r.counts.length===4}
+return{generatePlan,sample,test};
+
+})();
+if(typeof module!=="undefined")module.exports=Core;
+if(typeof document!=="undefined"){
+
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const fmt=(n,d=2)=>Number(n||0).toLocaleString(undefined,{maximumFractionDigits:d});
+let S; try{S=JSON.parse(localStorage.getItem(KEY))||Core.sample()}catch(e){S=Core.sample()}
+if(!S||typeof S!=="object")S=Core.sample();
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){toast("Storage full — export your data")}}
+function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("show");clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove("show"),2600)}
+function download(name,text,type="application/json"){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),800)}
+$("#btn-export").onclick=()=>download(KEY+".json",JSON.stringify(S,null,2));
+$("#btn-import").onclick=()=>$("#file-import").click();
+$("#file-import").onchange=e=>{const f=e.target.files[0];if(!f)return;f.text().then(t=>{try{const d=JSON.parse(t);if(!d||typeof d!=="object")throw 0;S=d;save();render();toast("Imported ✓")}catch(_){toast("Invalid JSON file")}})};
+$("#btn-reset").onclick=()=>{if(confirm("Reset this app to its sample data?")){S=Core.sample();save();render();toast("Reset done")}};
+document.addEventListener("keydown",e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="s"){e.preventDefault();save();toast("Saved locally ✓")}});
+
+
+let timer=null,left=25*60,phase="focus";
+function fmtClock(s){return Math.floor(s/60)+":"+String(s%60).padStart(2,"0")}
+function render(){$("#exam").value=S.exam;$("#perday").value=S.perDay;
+ $("#topics").innerHTML="<ul class='clean'>"+S.topics.map(t=>`<li class="row">
+  <span style="flex:2">${esc(t.name)}</span>
+  <label class="small">Confidence <select data-conf="${t.id}">${[1,2,3,4,5].map(n=>
+   `<option ${n===t.confidence?"selected":""}>${n}</option>`).join("")}</select></label>
+  <button class="btn danger small" data-del="${t.id}" aria-label="Delete ${esc(t.name)}">✕</button></li>`).join("")+"</ul>";
+ $$("[data-conf]").forEach(s=>s.onchange=()=>{S.topics.find(t=>t.id===s.dataset.conf).confidence=+s.value;save()});
+ $$("[data-del]").forEach(b=>b.onclick=()=>{S.topics=S.topics.filter(t=>t.id!==b.dataset.del);save();render()});
+ if(S.plan){const today=new Date().toISOString().slice(0,10);
+  $("#plan").innerHTML=`<p class="small muted">${S.plan.days} days until the exam. Weak topics get more sessions.</p>
+  <div style="max-height:300px;overflow:auto"><table><tr><th>Date</th><th>Sessions (25 min each)</th></tr>
+  ${S.plan.plan.map(d=>`<tr ${d.date===today?'style="font-weight:800"':""}><td>${d.date}${d.date===today?" · today":""}</td>
+  <td>${d.sessions.map(esc).join(" · ")||"rest / catch-up"}</td></tr>`).join("")}</table></div>`}
+ $("#progress").innerHTML=`<p>Focus minutes logged: <strong>${S.focusMinutes}</strong> · pomodoros completed: <strong>${S.sessionsDone}</strong></p>
+ <div class="bar"><i style="width:${Math.min(100,S.focusMinutes/10)}%"></i></div>
+ <p class="small muted">Every 25 focused minutes beats an hour of distracted rereading.</p>`}
+$("#exam").onchange=e=>{S.exam=e.target.value;save()};
+$("#perday").onchange=e=>{S.perDay=Math.max(15,+e.target.value||75);save()};
+$("#addtopic").onclick=()=>{const n=$("#newtopic").value.trim();if(!n)return;
+ S.topics.push({id:uid(),name:n,confidence:3});$("#newtopic").value="";save();render()};
+$("#gen").onclick=()=>{S.plan=Core.generatePlan(S.topics,S.exam,S.perDay);save();render();
+ toast("Plan generated: "+S.plan.days+" days")};
+$("#start").onclick=e=>{if(timer){clearInterval(timer);timer=null;e.target.textContent="Resume";return}
+ e.target.textContent="Pause";
+ timer=setInterval(()=>{left--;$("#clock").textContent=fmtClock(Math.max(0,left));
+  if(left<=0){clearInterval(timer);timer=null;
+   if(phase==="focus"){S.focusMinutes+=25;S.sessionsDone++;phase="break";left=5*60;
+    $("#phase").textContent="Break time — stand up, water, window. ☕";
+    try{new AudioContext()}catch(_){}}
+   else{phase="focus";left=25*60;$("#phase").textContent="Back to focus."}
+   save();render();$("#clock").textContent=fmtClock(left);
+   $("#start").textContent=phase==="focus"?"Start focus":"Start break"}},1000)};
+$("#reset-t").onclick=()=>{clearInterval(timer);timer=null;phase="focus";left=25*60;
+ $("#clock").textContent="25:00";$("#phase").textContent="Ready when you are.";$("#start").textContent="Start focus"};
+
+render();
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,768 @@
+{
+  "wave": 2,
+  "theme": "Create · Learn · Work",
+  "license": "MIT",
+  "count": 40,
+  "apps": [
+    {
+      "n": 1,
+      "slug": "inkwell-studio",
+      "name": "Inkwell Studio",
+      "category": "Create · Writing",
+      "tagline": "A novel-writing studio: chapters, daily word goals, readability and dialogue balance, chapter by chapter.",
+      "features": [
+        "Multiple chapters with live word / sentence / reading-time counts",
+        "Flesch reading-ease + average sentence length per chapter",
+        "Dialogue share and most-repeated words (style radar)",
+        "Daily goal with progress ring data and writing streak",
+        "Export the whole manuscript as Markdown"
+      ],
+      "limits": "Readability scores are English-oriented heuristics, not literary judgement. No cloud sync or co-editing: export JSON/Markdown to back up.",
+      "file": "apps/01-inkwell-studio.html",
+      "bytes": 13842,
+      "storage_key": "inkwell-studio-v1",
+      "optional_api": null
+    },
+    {
+      "n": 2,
+      "slug": "scriptforge",
+      "name": "ScriptForge",
+      "category": "Create · Screenwriting",
+      "tagline": "Write in plain text, get a formatted screenplay: scene headings, dialogue blocks, page and runtime estimates.",
+      "features": [
+        "Auto-detects INT./EXT. scene headings, characters and dialogue",
+        "Runtime estimate (1 page ≈ 1 minute) and scene list with locations",
+        "Dialogue share per character — spot who dominates the film",
+        "Shot-list extraction from scene headings",
+        "Print-ready screenplay layout"
+      ],
+      "limits": "A pragmatic formatter, not industry Final Draft: no revision colours, production scheduling or .fdx interchange.",
+      "file": "apps/02-scriptforge.html",
+      "bytes": 12689,
+      "storage_key": "scriptforge-v1",
+      "optional_api": null
+    },
+    {
+      "n": 3,
+      "slug": "poetry-lab",
+      "name": "Poetry Lab",
+      "category": "Create · Poetry",
+      "tagline": "A prosody workbench: syllable counts per line, rhyme scheme detection, meter feel and form templates.",
+      "features": [
+        "Per-line syllable counting with visual meter bars",
+        "Automatic rhyme-scheme labelling (ABAB…) from line endings",
+        "Form templates: haiku, sonnet, limerick, free verse checks",
+        "Alliteration and repeated-word detection",
+        "Save multiple poems, export as text"
+      ],
+      "limits": "Syllable counting is a heuristic (English/French approximations); elisions and silent letters can fool it. Treat counts as a guide.",
+      "file": "apps/03-poetry-lab.html",
+      "bytes": 13298,
+      "storage_key": "poetry-lab-v1",
+      "optional_api": null
+    },
+    {
+      "n": 4,
+      "slug": "photoforge-local",
+      "name": "PhotoForge Local",
+      "category": "Create · Photo",
+      "tagline": "Edit photos entirely on your device: filters, crop ratios, rotate, resize and PNG export — nothing is uploaded.",
+      "features": [
+        "Load any local image (drag, drop or picker) — zero upload",
+        "Brightness / contrast / saturation / grayscale / sepia / blur filters",
+        "Crop ratios 1:1, 4:5, 16:9, 3:2 with centre crop",
+        "Rotate, flip, resize to exact pixels, histogram readout",
+        "Download the edited PNG"
+      ],
+      "limits": "Canvas editing, not RAW development: no layers, masks or non-destructive history beyond reset. Very large images are downscaled for speed.",
+      "file": "apps/04-photoforge-local.html",
+      "bytes": 14694,
+      "storage_key": "photoforge-local-v1",
+      "optional_api": null
+    },
+    {
+      "n": 5,
+      "slug": "paletteworks",
+      "name": "PaletteWorks",
+      "category": "Create · Colour",
+      "tagline": "Build colour palettes with harmony rules, WCAG contrast checks and one-click CSS / Tailwind-style exports.",
+      "features": [
+        "Harmonies: complementary, analogous, triadic, split, tetradic, monochrome",
+        "WCAG contrast ratios for every pair, AA/AAA badges",
+        "Lock colours, shuffle the rest, name your palette",
+        "Export CSS variables, JSON and SVG swatch sheet",
+        "Saved palette library in your browser"
+      ],
+      "limits": "Contrast maths follows WCAG 2.x relative luminance; it does not judge taste or colour-vision simulation beyond ratios.",
+      "file": "apps/05-paletteworks.html",
+      "bytes": 14111,
+      "storage_key": "paletteworks-v1",
+      "optional_api": null
+    },
+    {
+      "n": 6,
+      "slug": "typescale",
+      "name": "TypeScale",
+      "category": "Create · Typography",
+      "tagline": "Design a fluid type system: modular scale, clamp() CSS, line-height rhythm and live specimen preview.",
+      "features": [
+        "Modular ratios (minor third → golden ratio) or custom",
+        "Fluid clamp() sizes between mobile and desktop widths",
+        "Specimen preview at every step with real text",
+        "Line-height and measure (characters per line) guidance",
+        "Export production CSS variables"
+      ],
+      "limits": "Uses system font stacks so it works offline; webfont loading and optical sizing remain your production choice.",
+      "file": "apps/06-typescale.html",
+      "bytes": 12242,
+      "storage_key": "typescale-v1",
+      "optional_api": null
+    },
+    {
+      "n": 7,
+      "slug": "storyboard-pro",
+      "name": "Storyboard Pro",
+      "category": "Create · Video",
+      "tagline": "Plan a video shot by shot: framing, camera moves, dialogue, durations and a printable board with total runtime.",
+      "features": [
+        "Shot cards with size (ECU→ELS), angle, movement and lens feel",
+        "Automatic runtime from durations + dialogue word count",
+        "Reorder shots, duplicate, mark must-have vs optional",
+        "Coverage check: missing establishing / close-up warnings",
+        "Print the board or export a shot list (CSV)"
+      ],
+      "limits": "Planning tool only: it does not shoot, edit or render video, and frame sketches are described, not drawn.",
+      "file": "apps/07-storyboard-pro.html",
+      "bytes": 14343,
+      "storage_key": "storyboard-pro-v1",
+      "optional_api": null
+    },
+    {
+      "n": 8,
+      "slug": "slidesmith",
+      "name": "SlideSmith",
+      "category": "Create · Presentation",
+      "tagline": "Build a clean slide deck in the browser: layouts, speaker notes, rehearsal timer and a standalone HTML export.",
+      "features": [
+        "Slide layouts: title, bullets, big quote, two-column, image caption",
+        "Speaker notes + estimated talk time from notes word count",
+        "Present mode with keyboard arrows and progress",
+        "Rehearsal timer with per-slide pacing target",
+        "Export one self-contained HTML deck you can open anywhere"
+      ],
+      "limits": "Deliberately minimal design system (no animations/transitions library); export is HTML, not .pptx.",
+      "file": "apps/08-slidesmith.html",
+      "bytes": 15156,
+      "storage_key": "slidesmith-v1",
+      "optional_api": null
+    },
+    {
+      "n": 9,
+      "slug": "mindmap-atlas",
+      "name": "MindMap Atlas",
+      "category": "Create · Thinking",
+      "tagline": "Grow ideas as a real tree: add branches, auto-layout SVG map, outline view and Markdown export.",
+      "features": [
+        "Unlimited branches with automatic tidy-tree layout (SVG)",
+        "Colour by depth, collapse-free overview + outline mirror",
+        "Keyboard-friendly: select node, add child/sibling, rename, delete",
+        "Node count / depth / leaf statistics",
+        "Export outline as Markdown or the map as SVG"
+      ],
+      "limits": "Tree structure only (one parent per idea) — for free-form graphs use DiagramDesk. Layout is automatic, not hand-dragged.",
+      "file": "apps/09-mindmap-atlas.html",
+      "bytes": 13823,
+      "storage_key": "mindmap-atlas-v1",
+      "optional_api": null
+    },
+    {
+      "n": 10,
+      "slug": "diagramdesk",
+      "name": "DiagramDesk",
+      "category": "Create · Diagrams",
+      "tagline": "Flowcharts and process diagrams from a tiny text language, rendered as clean SVG with auto-layout.",
+      "features": [
+        "Text syntax: A -> B, decisions {…}, labels on arrows",
+        "Automatic layered layout (longest-path ranking)",
+        "Cycle detection with a clear warning",
+        "Export SVG for documents and slides",
+        "Templates: approval flow, support triage, study loop"
+      ],
+      "limits": "Layered auto-layout, not freehand drawing; very wide graphs may need shorter labels. No UML sequence diagrams.",
+      "file": "apps/10-diagramdesk.html",
+      "bytes": 13826,
+      "storage_key": "diagramdesk-v1",
+      "optional_api": null
+    },
+    {
+      "n": 11,
+      "slug": "musictheory-lab",
+      "name": "MusicTheory Lab",
+      "category": "Create · Music",
+      "tagline": "Hear and see scales, chords and progressions: a playable piano, transposition and Roman-numeral analysis.",
+      "features": [
+        "Playable 2-octave piano (WebAudio synth, no samples)",
+        "Scales: major, minor, modes, pentatonic, blues — highlighted on keys",
+        "Chord builder with inversions and note names",
+        "Progression player (I–V–vi–IV etc.) in any key",
+        "Frequency + interval reference for every note"
+      ],
+      "limits": "Synthesised piano tone, not a sampled instrument; notation is note names, not engraved sheet music.",
+      "file": "apps/11-musictheory-lab.html",
+      "bytes": 14105,
+      "storage_key": "musictheory-lab-v1",
+      "optional_api": null
+    },
+    {
+      "n": 12,
+      "slug": "beatgrid",
+      "name": "BeatGrid",
+      "category": "Create · Music",
+      "tagline": "A 16-step drum machine in the browser: synthesised kick, snare, hats and bass, swing, presets and pattern export.",
+      "features": [
+        "4 tracks × 16 steps, all sounds synthesised (no samples)",
+        "BPM + swing control, playhead that follows the beat",
+        "Presets: house, boom-bap, techno, bossa — then make them yours",
+        "Randomise with musical density rules, clear per track",
+        "Pattern export/import as JSON"
+      ],
+      "limits": "A groove sketchpad, not a DAW: no audio recording, mixing or song arrangement. Timing uses WebAudio scheduling.",
+      "file": "apps/12-beatgrid.html",
+      "bytes": 14607,
+      "storage_key": "beatgrid-v1",
+      "optional_api": null
+    },
+    {
+      "n": 13,
+      "slug": "pixelsprite",
+      "name": "PixelSprite",
+      "category": "Create · Pixel Art",
+      "tagline": "Draw sprites and icons pixel by pixel: palette, fill, mirror mode, animation frames and PNG/SVG export at any scale.",
+      "features": [
+        "Grids 8×8 to 32×32 with paint, erase, fill and picker tools",
+        "Mirror symmetry mode for faces and icons",
+        "Up to 8 animation frames with onion-skin preview + play",
+        "Export crisp PNG (×1–×32) or vector SVG rectangles",
+        "Starter sprites to remix"
+      ],
+      "limits": "Pixel editor, not a full animation suite: no layers or tweening; frames are hand-drawn.",
+      "file": "apps/13-pixelsprite.html",
+      "bytes": 15708,
+      "storage_key": "pixelsprite-v1",
+      "optional_api": null
+    },
+    {
+      "n": 14,
+      "slug": "logosketch",
+      "name": "LogoSketch",
+      "category": "Create · Branding",
+      "tagline": "Sketch logo concepts fast: geometric marks, wordmarks, colourways and small-size tests — export clean SVG.",
+      "features": [
+        "Mark shapes: circle, diamond, bars, leaf, wave, monogram letter",
+        "Wordmark with weight, tracking and layout controls",
+        "One-colour, reversed and 16px favicon-size previews",
+        "Colourways from a curated accessible palette set",
+        "Export SVG master + PNG"
+      ],
+      "limits": "A concept sketcher, not a trademark search or final brand identity; check distinctiveness before commercial use.",
+      "file": "apps/14-logosketch.html",
+      "bytes": 14959,
+      "storage_key": "logosketch-v1",
+      "optional_api": null
+    },
+    {
+      "n": 15,
+      "slug": "comicstrip",
+      "name": "ComicStrip",
+      "category": "Create · Comics",
+      "tagline": "Make a 3–6 panel comic: scenes, characters, speech bubbles and captions, ready to print or share as an image.",
+      "features": [
+        "Panel editor: background scene, character pose emoji-free SVG figures",
+        "Speech / thought / shout bubbles with tail direction",
+        "Caption boxes and sound-effect words (POW!, splash…)",
+        "Reading-order check and dialogue word budget per panel",
+        "Print sheet + PNG export of the strip"
+      ],
+      "limits": "Simple flat figures and scenes by design; it is a storytelling strip maker, not an illustration suite.",
+      "file": "apps/15-comicstrip.html",
+      "bytes": 15719,
+      "storage_key": "comicstrip-v1",
+      "optional_api": null
+    },
+    {
+      "n": 16,
+      "slug": "recalldeck-srs",
+      "name": "RecallDeck SRS",
+      "category": "Learn · Memory",
+      "tagline": "Flashcards with a real spaced-repetition engine (SM-2): due queue, grading, retention stats and deck import.",
+      "features": [
+        "SM-2 scheduling: intervals, ease factor, lapses per card",
+        "Due-today queue, new-card limit, grade Again/Hard/Good/Easy",
+        "Retention % and forecast of upcoming reviews",
+        "Create decks, bulk-add with tab/semicolon lines",
+        "Import/export decks as JSON or TSV"
+      ],
+      "limits": "Single-device SRS (no sync); SM-2 is proven but simpler than FSRS — intervals are honest, not magic.",
+      "file": "apps/16-recalldeck-srs.html",
+      "bytes": 14283,
+      "storage_key": "recalldeck-srs-v1",
+      "optional_api": null
+    },
+    {
+      "n": 17,
+      "slug": "quizarena",
+      "name": "QuizArena",
+      "category": "Learn · Quiz",
+      "tagline": "Build and run quizzes: question bank, timed mode, instant explanations, score history and shareable quiz files.",
+      "features": [
+        "Question bank with categories, difficulty and explanations",
+        "Timed or relaxed mode, shuffled questions and answers",
+        "Per-category score breakdown after each run",
+        "Best score / attempts history kept locally",
+        "Export a quiz as JSON to share; import others'"
+      ],
+      "limits": "Self-marked learning tool — answers live in the file, so it is not a secure exam system.",
+      "file": "apps/17-quizarena.html",
+      "bytes": 14876,
+      "storage_key": "quizarena-v1",
+      "optional_api": null
+    },
+    {
+      "n": 18,
+      "slug": "linguapath",
+      "name": "LinguaPath",
+      "category": "Learn · Languages",
+      "tagline": "Learn phrases that stick: themed phrasebooks (FR/ES/DE/IT), listen with speech synthesis, and drill with mini-quizzes.",
+      "features": [
+        "Built-in phrasebooks: greetings, food, travel, emergencies",
+        "Tap to hear pronunciation (device speech synthesis, offline voices)",
+        "Quiz mode: recognise, then recall — score per theme",
+        "Add your own phrases to any theme",
+        "Progress streaks stored locally"
+      ],
+      "limits": "Phrasebook learning, not fluency: pronunciation quality depends on your device's voices; grammar is light-touch.",
+      "file": "apps/18-linguapath.html",
+      "bytes": 15226,
+      "storage_key": "linguapath-v1",
+      "optional_api": null
+    },
+    {
+      "n": 19,
+      "slug": "mathlab",
+      "name": "MathLab",
+      "category": "Learn · Mathematics",
+      "tagline": "Plot functions, solve equations step by step, and practise arithmetic with generated drills that adapt to you.",
+      "features": [
+        "Function plotter (polynomials, sin/cos, exp, log) on canvas",
+        "Quadratic & linear solver with discriminant and step explanation",
+        "Fraction simplifier and percentage toolkit",
+        "Adaptive arithmetic drills with streak and level",
+        "Saved explorations list"
+      ],
+      "limits": "A learning calculator: expressions use a safe mini-parser (no arbitrary code), symbolic algebra is limited to the solvers shown.",
+      "file": "apps/19-mathlab.html",
+      "bytes": 14814,
+      "storage_key": "mathlab-v1",
+      "optional_api": null
+    },
+    {
+      "n": 20,
+      "slug": "geometrystudio",
+      "name": "GeometryStudio",
+      "category": "Learn · Geometry",
+      "tagline": "See geometry move: shape explorer with live area/perimeter, triangle solver and Pythagoras visual proof.",
+      "features": [
+        "Shapes: rectangle, triangle, circle, trapezoid, regular polygon",
+        "Live drawing with dimension labels as you drag sliders",
+        "Triangle solver from three sides (angles via cosine law)",
+        "Pythagoras squares visual proof",
+        "Unit conversion cm ↔ m ↔ inches in results"
+      ],
+      "limits": "Euclidean plane geometry only; drawings are schematic, not CAD-precision.",
+      "file": "apps/20-geometrystudio.html",
+      "bytes": 15593,
+      "storage_key": "geometrystudio-v1",
+      "optional_api": null
+    },
+    {
+      "n": 21,
+      "slug": "chembalance",
+      "name": "ChemBalance",
+      "category": "Learn · Chemistry",
+      "tagline": "Molar masses, a mini periodic table and an equation balancer that shows its working — all offline.",
+      "features": [
+        "Formula parser with parentheses: Ca(OH)2, Fe2(SO4)3…",
+        "Molar mass + element composition percentages",
+        "Equation balancer (integer coefficients via linear algebra)",
+        "Periodic table explorer (36 common elements, categories)",
+        "Moles ↔ grams converter"
+      ],
+      "limits": "36-element subset and school-level balancing; no redox half-equations, isotopes or safety data — not a lab reference.",
+      "file": "apps/21-chembalance.html",
+      "bytes": 16148,
+      "storage_key": "chembalance-v1",
+      "optional_api": null
+    },
+    {
+      "n": 22,
+      "slug": "physics-playground",
+      "name": "PhysicsPlayground",
+      "category": "Learn · Physics",
+      "tagline": "Launch projectiles, swing pendulums and drop objects — interactive simulations with the maths shown beside them.",
+      "features": [
+        "Projectile motion: angle, speed, gravity (Earth/Moon/Mars)",
+        "Live trajectory + range, apex, flight-time readouts",
+        "Pendulum period explorer (length vs gravity)",
+        "Free-fall and energy (KE/PE) calculator",
+        "Compare two launches side by side (ghost trajectory)"
+      ],
+      "limits": "Idealised physics: no air resistance or friction unless stated — great for intuition, not engineering.",
+      "file": "apps/22-physics-playground.html",
+      "bytes": 15138,
+      "storage_key": "physics-playground-v1",
+      "optional_api": null
+    },
+    {
+      "n": 23,
+      "slug": "biocell-explorer",
+      "name": "BioCell Explorer",
+      "category": "Learn · Biology",
+      "tagline": "Explore the cell interactively: labelled diagram, organelle cards, plant vs animal comparison and a self-test.",
+      "features": [
+        "Clickable SVG cell diagram (animal & plant modes)",
+        "Organelle function cards with 'what if it vanished?' prompts",
+        "Plant vs animal comparison table",
+        "Self-test quiz generated from the organelles",
+        "Classification mini-tool: kingdom sorting game"
+      ],
+      "limits": "School-level cell biology; diagrams are schematic and organelle list is the classic teaching set.",
+      "file": "apps/23-biocell-explorer.html",
+      "bytes": 14583,
+      "storage_key": "biocell-explorer-v1",
+      "optional_api": null
+    },
+    {
+      "n": 24,
+      "slug": "geoatlas",
+      "name": "GeoAtlas",
+      "category": "Learn · Geography",
+      "tagline": "Master world geography offline: country explorer, capital quiz, flag-colour clues and region challenges.",
+      "features": [
+        "Built-in dataset of 40 countries (capital, region, population band)",
+        "Capital quiz with streaks and region filter",
+        "Explorer: search, sort, compare two countries",
+        "Optional Wikipedia summary lookup (online, with offline fallback)",
+        "Progress per region stored locally"
+      ],
+      "limits": "Curated 40-country teaching set with rounded population bands — not a live statistical database. Wikipedia lookup needs internet and is optional.",
+      "file": "apps/24-geoatlas.html",
+      "bytes": 14810,
+      "storage_key": "geoatlas-v1",
+      "optional_api": "Wikipedia (optional, origin=* CORS, free, no key)"
+    },
+    {
+      "n": 25,
+      "slug": "historytimeline",
+      "name": "HistoryTimeline",
+      "category": "Learn · History",
+      "tagline": "Build and study timelines: place events, see eras at a glance, and test yourself with ordering challenges.",
+      "features": [
+        "Visual timeline with era bands and zoom by century",
+        "Add your own events with year, era and significance",
+        "Ordering game: drag-free tap-to-order challenge with scoring",
+        "'Years between' calculator for any two events",
+        "Starter timeline from antiquity to the space age"
+      ],
+      "limits": "Starter dates are standard textbook milestones; always cross-check contested dates with sources.",
+      "file": "apps/25-historytimeline.html",
+      "bytes": 14000,
+      "storage_key": "historytimeline-v1",
+      "optional_api": null
+    },
+    {
+      "n": 26,
+      "slug": "readingshelf",
+      "name": "ReadingShelf",
+      "category": "Learn · Reading",
+      "tagline": "Your reading life in one shelf: track books, pages and pace, rate and review, and find your next read.",
+      "features": [
+        "Shelf with status (want / reading / finished), rating, notes",
+        "Pages-per-day pace and finish-date estimate per book",
+        "Reading statistics: finished this year, average rating, genres",
+        "Optional Open Library search to add real books (online, fallback manual)",
+        "Export your shelf as CSV"
+      ],
+      "limits": "Open Library is optional and online-only (free, no key; please keep searches occasional). Everything else works offline; covers are typographic, not fetched images.",
+      "file": "apps/26-readingshelf.html",
+      "bytes": 15308,
+      "storage_key": "readingshelf-v1",
+      "optional_api": "Open Library search (optional, free, no key, ~1 req/s polite use)"
+    },
+    {
+      "n": 27,
+      "slug": "researchnotes",
+      "name": "ResearchNotes",
+      "category": "Learn · Research",
+      "tagline": "Collect sources, take structured notes and generate clean citations (APA, MLA, Chicago) without an account.",
+      "features": [
+        "Source library: book, article, website, video with metadata",
+        "One-click citations in APA 7, MLA 9 and Chicago styles",
+        "Notes linked to sources with tags and quote capture",
+        "Bibliography export sorted alphabetically (Markdown/text)",
+        "Fully offline source entry — nothing is fetched or sent anywhere"
+      ],
+      "limits": "Citation formatting follows the common patterns of each style; always verify against your institution's guide for edge cases.",
+      "file": "apps/27-researchnotes.html",
+      "bytes": 13066,
+      "storage_key": "researchnotes-v1",
+      "optional_api": null
+    },
+    {
+      "n": 28,
+      "slug": "exam-revision-planner",
+      "name": "Exam Revision Planner",
+      "category": "Learn · Study",
+      "tagline": "Turn an exam date into a realistic revision plan: spaced sessions, Pomodoro focus timer and progress tracking.",
+      "features": [
+        "Plan generator: topics × exam date → spaced daily sessions",
+        "Pomodoro timer (25/5, adjustable) with session log",
+        "Topic confidence tracking that re-weights the plan",
+        "Today view: what to study, in what order, for how long",
+        "Streak and total focus minutes"
+      ],
+      "limits": "A planner, not a tutor: it schedules your topics, it does not teach them. Keep sessions honest — tick only what you did.",
+      "file": "apps/28-exam-revision-planner.html",
+      "bytes": 14420,
+      "storage_key": "exam-revision-planner-v1",
+      "optional_api": null
+    },
+    {
+      "n": 29,
+      "slug": "examsim",
+      "name": "ExamSim",
+      "category": "Learn · Exams",
+      "tagline": "Rehearse under real conditions: timed sections, negative marking options, answer review and grade boundaries.",
+      "features": [
+        "Configurable exam: sections, duration, marks per question",
+        "Negative marking toggle (like competitive exams)",
+        "Question palette: answered / flagged / unseen at a glance",
+        "Instant marking with explanations and grade estimate",
+        "Attempt history to watch your trajectory"
+      ],
+      "limits": "Practice conditions only — questions ship with the file, so scores measure rehearsal, not secure assessment.",
+      "file": "apps/29-examsim.html",
+      "bytes": 14965,
+      "storage_key": "examsim-v1",
+      "optional_api": null
+    },
+    {
+      "n": 30,
+      "slug": "codeplayground",
+      "name": "CodePlayground",
+      "category": "Learn · Code",
+      "tagline": "Write HTML/CSS/JS and see it run instantly in a sandboxed preview — with console capture and starter projects.",
+      "features": [
+        "Three editors (HTML, CSS, JS) with live sandboxed preview (iframe sandbox)",
+        "Console output captured from your code, errors included",
+        "Starter projects: counter, canvas art, fetch-free to-do",
+        "Your code autosaves locally; download as one HTML file",
+        "Sandbox: preview cannot touch this page or your storage"
+      ],
+      "limits": "Browser JavaScript only (no Node/packages); the sandbox blocks storage/network from preview code by design.",
+      "file": "apps/30-codeplayground.html",
+      "bytes": 13469,
+      "storage_key": "codeplayground-v1",
+      "optional_api": null
+    },
+    {
+      "n": 31,
+      "slug": "regexlab",
+      "name": "RegexLab",
+      "category": "Work · Developer",
+      "tagline": "Test regular expressions with live match highlighting, capture groups, replacement preview and a cheat sheet.",
+      "features": [
+        "Live highlighting of every match in your test text",
+        "Capture-group table per match (named groups supported)",
+        "Replace mode with $1 / $<name> substitution preview",
+        "Flag toggles (g i m s u) + common-pattern library",
+        "Plain-English explanation of your pattern's tokens"
+      ],
+      "limits": "JavaScript regex flavour; catastrophic-backtracking patterns can hang the tab — test on small text first.",
+      "file": "apps/31-regexlab.html",
+      "bytes": 13436,
+      "storage_key": "regexlab-v1",
+      "optional_api": null
+    },
+    {
+      "n": 32,
+      "slug": "jsonstudio",
+      "name": "JsonStudio",
+      "category": "Work · Developer",
+      "tagline": "Format, validate, explore and query JSON: tree view, path queries, statistics and diff between two documents.",
+      "features": [
+        "Format / minify with clear syntax-error location",
+        "Collapsible tree explorer for nested data",
+        "Path query (users[0].name, items.*.price) with results",
+        "Document stats: depth, keys, types, size",
+        "Diff two JSON documents key by key"
+      ],
+      "limits": "JSON only (no YAML/XML); very large files (>5 MB) may feel slow in the tree view.",
+      "file": "apps/32-jsonstudio.html",
+      "bytes": 14940,
+      "storage_key": "jsonstudio-v1",
+      "optional_api": null
+    },
+    {
+      "n": 33,
+      "slug": "resumeforge",
+      "name": "ResumeForge",
+      "category": "Work · Career",
+      "tagline": "Build a clean, ATS-friendly CV: structured sections, keyword check against a job ad, and print-perfect layout.",
+      "features": [
+        "Structured editor: summary, experience, education, skills",
+        "ATS keyword match: paste a job ad, see coverage + missing terms",
+        "Bullet-point strength hints (verbs, numbers, length)",
+        "Two layouts (classic / modern) with live preview",
+        "Print to PDF via the browser — no watermark, no account"
+      ],
+      "limits": "ATS check is keyword-based guidance, not a guarantee; design stays deliberately clean for parsers.",
+      "file": "apps/33-resumeforge.html",
+      "bytes": 15756,
+      "storage_key": "resumeforge-v1",
+      "optional_api": null
+    },
+    {
+      "n": 34,
+      "slug": "invoicedesk",
+      "name": "InvoiceDesk",
+      "category": "Work · Finance",
+      "tagline": "Professional invoices in minutes: line items, VAT, discounts, numbering, due dates and a print-ready document.",
+      "features": [
+        "Multiple invoices with status (draft / sent / paid / overdue)",
+        "Line items with quantities, unit prices, per-line VAT rates",
+        "Discounts, totals HT/VAT/TTC computed live",
+        "Automatic numbering and due-date tracking",
+        "Print / PDF export, revenue summary by status"
+      ],
+      "limits": "Local bookkeeping aid, not accounting software: check your country's invoice legal mentions and keep official records.",
+      "file": "apps/34-invoicedesk.html",
+      "bytes": 15845,
+      "storage_key": "invoicedesk-v1",
+      "optional_api": null
+    },
+    {
+      "n": 35,
+      "slug": "clientcrm-local",
+      "name": "ClientCRM Local",
+      "category": "Work · Sales",
+      "tagline": "A private CRM on your device: pipeline stages, follow-up reminders, deal values and conversion stats — no cloud.",
+      "features": [
+        "Pipeline board: lead → contacted → proposal → won/lost",
+        "Follow-up dates with overdue highlighting",
+        "Deal values, weighted forecast by stage probability",
+        "Search, notes and last-contact tracking per client",
+        "Conversion rate and pipeline value dashboard"
+      ],
+      "limits": "Single-user local CRM: no email integration, automation or team sharing — export JSON to back up.",
+      "file": "apps/35-clientcrm-local.html",
+      "bytes": 14230,
+      "storage_key": "clientcrm-local-v1",
+      "optional_api": null
+    },
+    {
+      "n": 36,
+      "slug": "stockroom-pro",
+      "name": "StockRoom Pro",
+      "category": "Work · Inventory",
+      "tagline": "Know what you have: SKUs, stock levels, low-stock alerts, valuation and a movement log — fully offline.",
+      "features": [
+        "Products with SKU, category, cost/price, reorder point",
+        "Stock movements: in / out / adjustment with history log",
+        "Low-stock alerts and total inventory valuation (cost & retail)",
+        "Search, category filter, margin per product",
+        "CSV export for spreadsheets"
+      ],
+      "limits": "Single-location stockroom; no barcode scanning or multi-warehouse sync.",
+      "file": "apps/36-stockroom-pro.html",
+      "bytes": 14236,
+      "storage_key": "stockroom-pro-v1",
+      "optional_api": null
+    },
+    {
+      "n": 37,
+      "slug": "meetingroom",
+      "name": "MeetingRoom",
+      "category": "Work · Meetings",
+      "tagline": "Meetings that end with decisions: timed agenda, live notes, action items with owners, and clean minutes export.",
+      "features": [
+        "Agenda items with minute budgets and a running timer",
+        "Decisions log separate from discussion notes",
+        "Action items with owner + due date, carried to a checklist",
+        "Meeting cost calculator (people × rate × time) — eye-opening",
+        "Export minutes as Markdown"
+      ],
+      "limits": "Facilitation aid for one device; no video, recording or shared live editing.",
+      "file": "apps/37-meetingroom.html",
+      "bytes": 15312,
+      "storage_key": "meetingroom-v1",
+      "optional_api": null
+    },
+    {
+      "n": 38,
+      "slug": "timeledger",
+      "name": "TimeLedger",
+      "category": "Work · Time",
+      "tagline": "Track billable time by project: one-tap timer, manual entries, weekly totals and invoice-ready summaries.",
+      "features": [
+        "Live timer per project with start/stop",
+        "Manual entries for forgotten sessions",
+        "Billable amounts from per-project hourly rates",
+        "Week view totals and CSV export for invoicing",
+        "Rounding rules (exact / 6-min / 15-min)"
+      ],
+      "limits": "Personal time tracking; no team timesheets, approvals or payroll.",
+      "file": "apps/38-timeledger.html",
+      "bytes": 15083,
+      "storage_key": "timeledger-v1",
+      "optional_api": null
+    },
+    {
+      "n": 39,
+      "slug": "accesscheck",
+      "name": "AccessCheck",
+      "category": "Work · Accessibility",
+      "tagline": "Audit any HTML for accessibility basics: headings, alt text, labels, contrast pairs and keyboard traps — locally.",
+      "features": [
+        "Paste HTML → instant checks (lang, title, headings order, alt, labels)",
+        "Colour-contrast tester with WCAG AA/AAA verdicts",
+        "Link-text and button-name quality checks",
+        "Score with prioritised fix list",
+        "Sample broken page included to learn from"
+      ],
+      "limits": "Static checks catch common issues only — they cannot replace keyboard/screen-reader testing with real users.",
+      "file": "apps/39-accesscheck.html",
+      "bytes": 14597,
+      "storage_key": "accesscheck-v1",
+      "optional_api": null
+    },
+    {
+      "n": 40,
+      "slug": "seolocal",
+      "name": "SeoLocal",
+      "category": "Work · SEO",
+      "tagline": "Optimise a page before publishing: title/meta checks, keyword density, heading structure and a Google-style preview.",
+      "features": [
+        "SERP preview (desktop + mobile truncation)",
+        "Title / meta description length and keyword checks",
+        "Heading outline and keyword density analysis",
+        "Readability + internal-link suggestions from your text",
+        "Local-business checklist (NAP, hours, reviews prompts)"
+      ],
+      "limits": "On-page guidance only — rankings depend on far more (links, intent, competition). No tracking or crawling.",
+      "file": "apps/40-seolocal.html",
+      "bytes": 13944,
+      "storage_key": "seolocal-v1",
+      "optional_api": null
+    }
+  ]
+}

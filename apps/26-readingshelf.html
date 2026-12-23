@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Your reading life in one shelf: track books, pages and pace, rate and review, and find your next read.">
+<title>ReadingShelf — free, offline, local-first</title>
+<style>:root{--bg:#171321;--surface:#241c38;--ink:#f1ecff;--muted:#b3a8d6;--accent:#8b7cf6;--on:#171321;--line:#3a2f5c;--font:system-ui,-apple-system,'Segoe UI',sans-serif;--radius:6px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);line-height:1.5}
+a{color:var(--accent)}button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:4px}
+.skip{position:absolute;left:-999px}.skip:focus{left:12px;top:12px;background:var(--surface);padding:8px 14px;z-index:9}
+.shell{max-width:1180px;margin:0 auto;padding:20px 16px 48px}
+header.top{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;padding:18px 0 14px;border-bottom:2px solid var(--line)}
+.brand{display:flex;gap:14px;align-items:center;min-width:0}
+.mark{width:52px;height:52px;flex:0 0 52px;background:var(--accent);color:var(--on);display:grid;place-items:center;font-weight:800;font-size:22px;border-radius:var(--radius)}
+.mark.diamond{transform:rotate(45deg);border-radius:10px}.mark.diamond span{transform:rotate(-45deg)}
+.mark.circle{border-radius:50%}.mark.square{border-radius:4px}
+h1{font-size:clamp(26px,4.5vw,40px);line-height:1.05;margin:0;letter-spacing:-.02em}
+.tag{color:var(--muted);margin:4px 0 0;max-width:56ch}
+.cat{font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+.toolbar{display:flex;flex-wrap:wrap;gap:8px}
+.btn{background:var(--accent);color:var(--on);border:2px solid var(--accent);border-radius:var(--radius);padding:9px 15px;font-weight:700;cursor:pointer;min-height:44px}
+.btn:hover{filter:brightness(1.08)}.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn.small{padding:6px 11px;min-height:38px;font-size:14px}.btn.danger{background:transparent;color:#c62828;border-color:#e5b4b4}
+main{padding-top:20px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:16px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}.grid-side{display:grid;grid-template-columns:340px 1fr;gap:16px;align-items:start}
+@media(max-width:820px){.grid2,.grid-side{grid-template-columns:1fr}}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px;box-shadow:0 1px 3px rgba(0,0,0,.06)}
+.card h2{margin:0 0 10px;font-size:19px}.card h3{margin:16px 0 8px;font-size:16px}
+label{display:block;font-weight:650;font-size:14px;margin:12px 0 5px}
+input[type=text],input[type=number],input[type=date],input[type=email],input[type=search],input[type=time],select,textarea{width:100%;background:var(--bg);border:1px solid var(--line);border-radius:calc(var(--radius)*.7);padding:10px 12px;min-height:44px}
+textarea{min-height:110px;resize:vertical}.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.row>*{flex:1}.row>.btn{flex:0 0 auto}
+.stat{font-size:30px;font-weight:800;line-height:1.1}.muted{color:var(--muted)}.small{font-size:13px}
+.pill{display:inline-block;padding:2px 10px;border:1px solid var(--line);border-radius:999px;font-size:12px;font-weight:700}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+ul.clean{list-style:none;padding:0;margin:0}ul.clean li{padding:9px 0;border-bottom:1px solid var(--line)}
+.bar{height:12px;background:var(--bg);border:1px solid var(--line);border-radius:999px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--accent)}
+canvas.stage{width:100%;height:auto;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius)}
+pre.out{background:var(--bg);border:1px solid var(--line);border-radius:calc(var(--radius)*.7);padding:12px;overflow:auto;white-space:pre-wrap;word-break:break-word;font-size:13px}
+footer{margin-top:28px;color:var(--muted);font-size:13px;border-top:1px solid var(--line);padding-top:14px}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(80px);background:var(--ink);color:var(--bg);padding:11px 18px;border-radius:999px;font-weight:700;transition:transform .25s;z-index:20;max-width:92vw;text-align:center}
+.toast.show{transform:translateX(-50%)}
+body.layout-side .shell{max-width:1240px}body.layout-center .shell{max-width:880px}
+body.layout-center header.top{flex-direction:column;text-align:center;justify-content:center}
+body.layout-center .brand{flex-direction:column;text-align:center}
+@media print{.toolbar,.no-print{display:none!important}body{background:#fff}.card{box-shadow:none;break-inside:avoid}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body class="layout-side">
+<a class="skip" href="#main">Skip to main content</a>
+<div class="shell">
+<header class="top">
+  <div class="brand">
+    <div class="mark circle" aria-hidden="true"><span>R</span></div>
+    <div><div class="cat">Learn · Reading · Wave 2</div>
+    <h1>ReadingShelf</h1><p class="tag">Your reading life in one shelf: track books, pages and pace, rate and review, and find your next read.</p></div>
+  </div>
+  <nav class="toolbar" aria-label="Data tools">
+    <button class="btn ghost" id="btn-export" type="button">Export JSON</button>
+    <button class="btn ghost" id="btn-import" type="button">Import</button>
+    <input type="file" id="file-import" accept="application/json" hidden aria-label="Import JSON file">
+    <button class="btn ghost" id="btn-reset" type="button">Reset</button>
+  </nav>
+</header>
+<main id="main">
+<section class="card"><h2>Find a book (optional, online)</h2><div class="row">
+ <label>Search Open Library<input id="q" type="search" placeholder="Title or author…"></label>
+ <button class="btn ghost" id="search">Search</button></div><div id="results"></div>
+ <p class="small muted">No internet? Add books manually below — the shelf is fully offline.</p></section>
+ <div class="grid-side" style="margin-top:16px"><section class="card"><h2>Add manually</h2>
+ <label>Title<input id="title" type="text"></label><label>Author<input id="author" type="text"></label>
+ <label>Pages<input id="pages" type="number" min="1"></label>
+ <label>Genre<input id="genre" type="text" value="Fiction"></label>
+ <button class="btn" id="add">Add to shelf</button>
+ <h3>Statistics</h3><div id="stats"></div>
+ <button class="btn ghost" id="csv">Export CSV</button></section>
+ <section class="card"><h2>Shelf</h2><div id="shelf"></div></section></div>
+<section class="card" style="margin-top:16px" aria-labelledby="about-h">
+  <h2 id="about-h">What this app really does</h2>
+  <div class="grid2"><ul class="clean"><li>Shelf with status (want / reading / finished), rating, notes</li><li>Pages-per-day pace and finish-date estimate per book</li><li>Reading statistics: finished this year, average rating, genres</li><li>Optional Open Library search to add real books (online, fallback manual)</li><li>Export your shelf as CSV</li></ul>
+  <div><p class="muted">Open Library is optional and online-only (free, no key; please keep searches occasional). Everything else works offline; covers are typographic, not fetched images.</p>
+  <p class="small muted">Free &amp; open source (MIT). Works offline from a single file (<code>file://</code>).
+  Your data never leaves this browser: it is kept in <code>localStorage</code> under
+  <code>readingshelf-v1</code>. Export regularly — clearing browser data erases it. Press Ctrl/Cmd+S to save.</p></div></div>
+</section>
+</main>
+<footer>ReadingShelf · single-file local-first app · no account, no tracking, no paid tier.</footer>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+"use strict";
+const KEY="readingshelf-v1";
+const Core=(()=>{
+
+function pace(book,pagesPerDay=20){const left=Math.max(0,book.pages-book.page);
+ const days=Math.ceil(left/Math.max(1,pagesPerDay));
+ return{left,days,finish:new Date(Date.now()+days*86400000).toISOString().slice(0,10),
+  pct:book.pages?Math.round(book.page/book.pages*100):0}}
+function stats(books){const finished=books.filter(b=>b.status==="finished");
+ const rated=finished.filter(b=>b.rating>0);
+ return{total:books.length,finished:finished.length,reading:books.filter(b=>b.status==="reading").length,
+  pagesRead:books.reduce((a,b)=>a+b.page,0),
+  avgRating:rated.length?Math.round(rated.reduce((a,b)=>a+b.rating,0)/rated.length*10)/10:null,
+  genres:[...new Set(books.map(b=>b.genre))]}}
+function sample(){const B=(title,author,pages,page,status,rating,genre)=>({id:Math.random().toString(36).slice(2,8),title,author,pages,page,status,rating,genre,notes:""});
+ return{perDay:25,books:[
+  B("The Left Hand of Darkness","Ursula K. Le Guin",304,304,"finished",5,"Sci-Fi"),
+  B("Meditations","Marcus Aurelius",254,96,"reading",0,"Philosophy"),
+  B("The Making of Prince of Persia","Jordan Mechner",320,0,"want",0,"Memoir")]}}
+function test(){const s=sample(),st=stats(s.books);
+ return st.finished===1&&st.avgRating===5&&pace(s.books[1],25).left===158&&pace(s.books[0]).pct===100}
+return{pace,stats,sample,test};
+
+})();
+if(typeof module!=="undefined")module.exports=Core;
+if(typeof document!=="undefined"){
+
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const fmt=(n,d=2)=>Number(n||0).toLocaleString(undefined,{maximumFractionDigits:d});
+let S; try{S=JSON.parse(localStorage.getItem(KEY))||Core.sample()}catch(e){S=Core.sample()}
+if(!S||typeof S!=="object")S=Core.sample();
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){toast("Storage full — export your data")}}
+function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("show");clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove("show"),2600)}
+function download(name,text,type="application/json"){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),800)}
+$("#btn-export").onclick=()=>download(KEY+".json",JSON.stringify(S,null,2));
+$("#btn-import").onclick=()=>$("#file-import").click();
+$("#file-import").onchange=e=>{const f=e.target.files[0];if(!f)return;f.text().then(t=>{try{const d=JSON.parse(t);if(!d||typeof d!=="object")throw 0;S=d;save();render();toast("Imported ✓")}catch(_){toast("Invalid JSON file")}})};
+$("#btn-reset").onclick=()=>{if(confirm("Reset this app to its sample data?")){S=Core.sample();save();render();toast("Reset done")}};
+document.addEventListener("keydown",e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="s"){e.preventDefault();save();toast("Saved locally ✓")}});
+
+
+function render(){const st=Core.stats(S.books);
+ $("#stats").innerHTML=`<p class="small">${st.total} books · ${st.finished} finished · ${st.reading} in progress<br>
+ Pages read: <strong>${st.pagesRead}</strong> · average rating: <strong>${st.avgRating??"—"}</strong><br>
+ Genres: ${st.genres.map(esc).join(", ")}</p>
+ <label>Reading pace (pages/day)<input id="perday" type="number" min="1" value="${S.perDay}"></label>`;
+ $("#perday").onchange=e=>{S.perDay=Math.max(1,+e.target.value||25);save();render()};
+ $("#shelf").innerHTML=S.books.map(b=>{const p=Core.pace(b,S.perDay);
+  return `<article style="border:1px solid var(--line);border-radius:12px;padding:14px;margin:10px 0">
+  <div class="row"><strong style="flex:2">${esc(b.title)}</strong><span class="pill">${esc(b.status)}</span>
+  <button class="btn danger small" data-del="${b.id}" aria-label="Remove ${esc(b.title)}">✕</button></div>
+  <p class="small muted">${esc(b.author)} · ${esc(b.genre)} · ${b.page}/${b.pages} pages (${p.pct}%)</p>
+  <div class="bar"><i style="width:${p.pct}%"></i></div>
+  ${b.status==="reading"?`<p class="small">At ${S.perDay} pp/day: finish in ~${p.days} days (${p.finish})</p>`:""}
+  <div class="row"><label>Page<input type="number" min="0" max="${b.pages}" value="${b.page}" data-page="${b.id}"></label>
+  <label>Status<select data-status="${b.id}">${["want","reading","finished"].map(s=>
+   `<option ${s===b.status?"selected":""}>${s}</option>`).join("")}</select></label>
+  <label>Rating<select data-rating="${b.id}">${[0,1,2,3,4,5].map(r=>
+   `<option value="${r}" ${r===b.rating?"selected":""}>${r?"★".repeat(r):"—"}</option>`).join("")}</select></label></div>
+  </article>`}).join("")||"<p class='muted'>Empty shelf — add your first book.</p>";
+ $$("[data-del]").forEach(x=>x.onclick=()=>{S.books=S.books.filter(b=>b.id!==x.dataset.del);save();render()});
+ $$("[data-page]").forEach(x=>x.onchange=()=>{const b=S.books.find(b=>b.id===x.dataset.page);
+  b.page=Math.min(b.pages,Math.max(0,+x.value||0));
+  if(b.page>=b.pages)b.status="finished";save();render()});
+ $$("[data-status]").forEach(x=>x.onchange=()=>{S.books.find(b=>b.id===x.dataset.status).status=x.value;save();render()});
+ $$("[data-rating]").forEach(x=>x.onchange=()=>{S.books.find(b=>b.id===x.dataset.rating).rating=+x.value;save();render()})}
+$("#add").onclick=()=>{const title=$("#title").value.trim();if(!title)return;
+ S.books.push({id:uid(),title,author:$("#author").value.trim()||"Unknown",
+  pages:Math.max(1,+$("#pages").value||200),page:0,status:"want",rating:0,
+  genre:$("#genre").value.trim()||"Fiction",notes:""});
+ $("#title").value=$("#author").value="";save();render();toast("Added to shelf ✓")};
+$("#csv").onclick=()=>download("shelf.csv","title,author,pages,page,status,rating,genre\n"+
+ S.books.map(b=>[b.title,b.author,b.pages,b.page,b.status,b.rating,b.genre]
+ .map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(",")).join("\n"),"text/csv");
+$("#search").onclick=async()=>{const q=$("#q").value.trim();if(!q)return;
+ $("#results").innerHTML="<p class='muted'>Searching Open Library…</p>";
+ try{const r=await fetch("https://openlibrary.org/search.json?limit=6&q="+encodeURIComponent(q));
+  const j=await r.json();
+  $("#results").innerHTML=(j.docs||[]).map(d=>`<div class="row" style="margin:8px 0">
+   <span style="flex:3"><strong>${esc(d.title||"")}</strong> — ${esc((d.author_name||[])[0]||"Unknown")}
+   <span class="muted small">${d.first_publish_year||""} · ${d.number_of_pages_median||"?"} pp</span></span>
+   <button class="btn small" data-add="${esc(d.title||"")}|${esc((d.author_name||[])[0]||"Unknown")}|${d.number_of_pages_median||200}">Add</button></div>`).join("")
+   ||"<p>No results.</p>";
+  $$("[data-add]").forEach(b=>b.onclick=()=>{const[title,author,pages]=b.dataset.add.split("|");
+   S.books.push({id:uid(),title,author,pages:+pages||200,page:0,status:"want",rating:0,genre:"Fiction",notes:""});
+   save();render();toast("Added ✓")})}
+ catch(e){$("#results").innerHTML="<p>⚠ Search unavailable (offline?). Add the book manually below.</p>"}};
+
+render();
+}
+</script>
+</body>
+</html>

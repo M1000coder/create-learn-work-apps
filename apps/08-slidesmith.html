@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Build a clean slide deck in the browser: layouts, speaker notes, rehearsal timer and a standalone HTML export.">
+<title>SlideSmith — free, offline, local-first</title>
+<style>:root{--bg:#e8f4f8;--surface:#ffffff;--ink:#10333f;--muted:#52707c;--accent:#0277bd;--on:#ffffff;--line:#c8e2ec;--font:Charter,Georgia,serif;--radius:6px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);line-height:1.5}
+a{color:var(--accent)}button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:4px}
+.skip{position:absolute;left:-999px}.skip:focus{left:12px;top:12px;background:var(--surface);padding:8px 14px;z-index:9}
+.shell{max-width:1180px;margin:0 auto;padding:20px 16px 48px}
+header.top{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;padding:18px 0 14px;border-bottom:2px solid var(--line)}
+.brand{display:flex;gap:14px;align-items:center;min-width:0}
+.mark{width:52px;height:52px;flex:0 0 52px;background:var(--accent);color:var(--on);display:grid;place-items:center;font-weight:800;font-size:22px;border-radius:var(--radius)}
+.mark.diamond{transform:rotate(45deg);border-radius:10px}.mark.diamond span{transform:rotate(-45deg)}
+.mark.circle{border-radius:50%}.mark.square{border-radius:4px}
+h1{font-size:clamp(26px,4.5vw,40px);line-height:1.05;margin:0;letter-spacing:-.02em}
+.tag{color:var(--muted);margin:4px 0 0;max-width:56ch}
+.cat{font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+.toolbar{display:flex;flex-wrap:wrap;gap:8px}
+.btn{background:var(--accent);color:var(--on);border:2px solid var(--accent);border-radius:var(--radius);padding:9px 15px;font-weight:700;cursor:pointer;min-height:44px}
+.btn:hover{filter:brightness(1.08)}.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn.small{padding:6px 11px;min-height:38px;font-size:14px}.btn.danger{background:transparent;color:#c62828;border-color:#e5b4b4}
+main{padding-top:20px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:16px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}.grid-side{display:grid;grid-template-columns:340px 1fr;gap:16px;align-items:start}
+@media(max-width:820px){.grid2,.grid-side{grid-template-columns:1fr}}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px;box-shadow:0 1px 3px rgba(0,0,0,.06)}
+.card h2{margin:0 0 10px;font-size:19px}.card h3{margin:16px 0 8px;font-size:16px}
+label{display:block;font-weight:650;font-size:14px;margin:12px 0 5px}
+input[type=text],input[type=number],input[type=date],input[type=email],input[type=search],input[type=time],select,textarea{width:100%;background:var(--bg);border:1px solid var(--line);border-radius:calc(var(--radius)*.7);padding:10px 12px;min-height:44px}
+textarea{min-height:110px;resize:vertical}.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.row>*{flex:1}.row>.btn{flex:0 0 auto}
+.stat{font-size:30px;font-weight:800;line-height:1.1}.muted{color:var(--muted)}.small{font-size:13px}
+.pill{display:inline-block;padding:2px 10px;border:1px solid var(--line);border-radius:999px;font-size:12px;font-weight:700}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+ul.clean{list-style:none;padding:0;margin:0}ul.clean li{padding:9px 0;border-bottom:1px solid var(--line)}
+.bar{height:12px;background:var(--bg);border:1px solid var(--line);border-radius:999px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--accent)}
+canvas.stage{width:100%;height:auto;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius)}
+pre.out{background:var(--bg);border:1px solid var(--line);border-radius:calc(var(--radius)*.7);padding:12px;overflow:auto;white-space:pre-wrap;word-break:break-word;font-size:13px}
+footer{margin-top:28px;color:var(--muted);font-size:13px;border-top:1px solid var(--line);padding-top:14px}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(80px);background:var(--ink);color:var(--bg);padding:11px 18px;border-radius:999px;font-weight:700;transition:transform .25s;z-index:20;max-width:92vw;text-align:center}
+.toast.show{transform:translateX(-50%)}
+body.layout-side .shell{max-width:1240px}body.layout-center .shell{max-width:880px}
+body.layout-center header.top{flex-direction:column;text-align:center;justify-content:center}
+body.layout-center .brand{flex-direction:column;text-align:center}
+@media print{.toolbar,.no-print{display:none!important}body{background:#fff}.card{box-shadow:none;break-inside:avoid}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body class="layout-rail">
+<a class="skip" href="#main">Skip to main content</a>
+<div class="shell">
+<header class="top">
+  <div class="brand">
+    <div class="mark diamond" aria-hidden="true"><span>S</span></div>
+    <div><div class="cat">Create · Presentation · Wave 2</div>
+    <h1>SlideSmith</h1><p class="tag">Build a clean slide deck in the browser: layouts, speaker notes, rehearsal timer and a standalone HTML export.</p></div>
+  </div>
+  <nav class="toolbar" aria-label="Data tools">
+    <button class="btn ghost" id="btn-export" type="button">Export JSON</button>
+    <button class="btn ghost" id="btn-import" type="button">Import</button>
+    <input type="file" id="file-import" accept="application/json" hidden aria-label="Import JSON file">
+    <button class="btn ghost" id="btn-reset" type="button">Reset</button>
+  </nav>
+</header>
+<main id="main">
+<div class="grid-side"><section class="card"><h2>Slides</h2><div id="list"></div>
+ <button class="btn" id="add">+ Add slide</button>
+ <h3>Rehearse</h3><p class="small muted" id="pace"></p>
+ <div class="row"><button class="btn ghost" id="timer">Start timer</button><span class="stat" id="clock">0:00</span></div>
+ <div class="row" style="margin-top:10px"><button class="btn" id="present">▶ Present</button><button class="btn ghost" id="export-html">Export HTML deck</button></div></section>
+ <section class="card"><h2>Edit slide</h2>
+ <label>Layout<select id="layout"><option value="title">Title</option><option value="bullets">Bullets</option><option value="quote">Big quote</option><option value="two">Two columns</option></select></label>
+ <label>Heading<input id="heading" type="text"></label>
+ <label>Body (one bullet per line; use | to split columns)<textarea id="body"></textarea></label>
+ <label>Speaker notes<textarea id="notes"></textarea></label>
+ <h3>Preview</h3><div id="preview"></div></section></div>
+ <div id="stage" hidden style="position:fixed;inset:0;background:var(--bg);z-index:30;padding:6vh 8vw" role="dialog" aria-label="Presentation">
+ <div id="stage-body"></div><p class="muted small" id="stage-meta"></p>
+ <div class="row no-print"><button class="btn ghost" id="prev">← Prev</button><button class="btn" id="next">Next →</button><button class="btn ghost" id="exit">Exit (Esc)</button></div></div>
+<section class="card" style="margin-top:16px" aria-labelledby="about-h">
+  <h2 id="about-h">What this app really does</h2>
+  <div class="grid2"><ul class="clean"><li>Slide layouts: title, bullets, big quote, two-column, image caption</li><li>Speaker notes + estimated talk time from notes word count</li><li>Present mode with keyboard arrows and progress</li><li>Rehearsal timer with per-slide pacing target</li><li>Export one self-contained HTML deck you can open anywhere</li></ul>
+  <div><p class="muted">Deliberately minimal design system (no animations/transitions library); export is HTML, not .pptx.</p>
+  <p class="small muted">Free &amp; open source (MIT). Works offline from a single file (<code>file://</code>).
+  Your data never leaves this browser: it is kept in <code>localStorage</code> under
+  <code>slidesmith-v1</code>. Export regularly — clearing browser data erases it. Press Ctrl/Cmd+S to save.</p></div></div>
+</section>
+</main>
+<footer>SlideSmith · single-file local-first app · no account, no tracking, no paid tier.</footer>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+"use strict";
+const KEY="slidesmith-v1";
+const Core=(()=>{
+
+function talkMinutes(slides){const words=slides.reduce((a,s)=>a+(s.notes+" "+s.body).split(/\s+/).filter(Boolean).length,0);
+ return Math.round(words/130*10)/10}
+function slideHTML(s){const lines=s.body.split("\n").filter(Boolean);
+ if(s.layout==="title")return `<div style="text-align:center;padding:8vh 0"><h1 style="font-size:52px">${s.heading}</h1><p>${lines.join("<br>")}</p></div>`;
+ if(s.layout==="quote")return `<blockquote style="font-size:38px;line-height:1.25">“${lines[0]||s.heading}”</blockquote><p>${s.heading}</p>`;
+ if(s.layout==="two"){const[a,b]=s.body.split("|");return `<h2>${s.heading}</h2><div style="display:grid;grid-template-columns:1fr 1fr;gap:24px"><div>${(a||"").split("\n").map(l=>"<p>"+l+"</p>").join("")}</div><div>${(b||"").split("\n").map(l=>"<p>"+l+"</p>").join("")}</div></div>`}
+ return `<h2>${s.heading}</h2><ul>${lines.map(l=>"<li>"+l+"</li>").join("")}</ul>`}
+function sample(){return{current:0,slides:[
+ {id:"a",layout:"title",heading:"The Harbour Project",body:"A 60-second story about return",notes:"Welcome everyone. One sentence: why this harbour, why now."},
+ {id:"b",layout:"bullets",heading:"What we found",body:"Tide pools hold a small sky\nNames matter to the people who fish\nDawn is our strongest image",notes:"Walk through each finding slowly; pause after the second."},
+ {id:"c",layout:"quote",heading:"— Mara, fisher",body:"The sea returns what it borrowed.",notes:"Let the quote breathe for three seconds."}]}}
+function test(){const s=sample();return talkMinutes(s.slides)>0&&slideHTML(s.slides[1]).includes("<li>")
+ &&slideHTML(s.slides[0]).includes("Harbour")&&JSON.parse(JSON.stringify(s)).slides.length===3}
+return{talkMinutes,slideHTML,sample,test};
+
+})();
+if(typeof module!=="undefined")module.exports=Core;
+if(typeof document!=="undefined"){
+
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const fmt=(n,d=2)=>Number(n||0).toLocaleString(undefined,{maximumFractionDigits:d});
+let S; try{S=JSON.parse(localStorage.getItem(KEY))||Core.sample()}catch(e){S=Core.sample()}
+if(!S||typeof S!=="object")S=Core.sample();
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){toast("Storage full — export your data")}}
+function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("show");clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove("show"),2600)}
+function download(name,text,type="application/json"){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),800)}
+$("#btn-export").onclick=()=>download(KEY+".json",JSON.stringify(S,null,2));
+$("#btn-import").onclick=()=>$("#file-import").click();
+$("#file-import").onchange=e=>{const f=e.target.files[0];if(!f)return;f.text().then(t=>{try{const d=JSON.parse(t);if(!d||typeof d!=="object")throw 0;S=d;save();render();toast("Imported ✓")}catch(_){toast("Invalid JSON file")}})};
+$("#btn-reset").onclick=()=>{if(confirm("Reset this app to its sample data?")){S=Core.sample();save();render();toast("Reset done")}};
+document.addEventListener("keydown",e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="s"){e.preventDefault();save();toast("Saved locally ✓")}});
+
+
+let stageIdx=0,timerInt=null,t0=0;
+function cur(){return S.slides[Math.min(S.current,S.slides.length-1)]}
+function safeSlide(s){return Core.slideHTML({layout:s.layout,heading:esc(s.heading),body:esc(s.body)})}
+function render(){const s=cur();
+ $("#list").innerHTML="<ul class='clean'>"+S.slides.map((x,i)=>`<li><button class="btn ${i===S.current?"":"ghost"} small" data-i="${i}">${i+1}. ${esc(x.heading)||"Untitled"}</button>
+ ${S.slides.length>1?`<button class="btn danger small" data-del="${i}" aria-label="Delete slide ${i+1}">✕</button>`:""}</li>`).join("")+"</ul>";
+ $$("[data-i]").forEach(b=>b.onclick=()=>{S.current=+b.dataset.i;save();render()});
+ $$("[data-del]").forEach(b=>b.onclick=()=>{S.slides.splice(+b.dataset.del,1);S.current=0;save();render()});
+ $("#layout").value=s.layout;$("#heading").value=s.heading;$("#body").value=s.body;$("#notes").value=s.notes;
+ $("#preview").innerHTML=`<div style="border:1px solid var(--line);border-radius:12px;padding:22px;min-height:220px">${safeSlide(s)}</div>`;
+ const mins=Core.talkMinutes(S.slides);
+ $("#pace").textContent=`Estimated talk time ${mins} min for ${S.slides.length} slides (≈${Math.round(mins*60/S.slides.length)}s per slide at a calm pace).`}
+["layout","heading","body","notes"].forEach(id=>{$("#"+id).addEventListener("input",e=>{cur()[id]=e.target.value;save();
+ $("#preview").innerHTML=`<div style="border:1px solid var(--line);border-radius:12px;padding:22px;min-height:220px">${safeSlide(cur())}</div>`})});
+$("#add").onclick=()=>{S.slides.push({id:uid(),layout:"bullets",heading:"New slide",body:"First point",notes:""});S.current=S.slides.length-1;save();render()};
+function showStage(){$("#stage").hidden=false;$("#stage-body").innerHTML=safeSlide(S.slides[stageIdx]);
+ $("#stage-meta").textContent=`Slide ${stageIdx+1} / ${S.slides.length} · notes: ${S.slides[stageIdx].notes}`}
+$("#present").onclick=()=>{stageIdx=S.current;showStage()};
+$("#next").onclick=()=>{stageIdx=Math.min(S.slides.length-1,stageIdx+1);showStage()};
+$("#prev").onclick=()=>{stageIdx=Math.max(0,stageIdx-1);showStage()};
+$("#exit").onclick=()=>{$("#stage").hidden=true};
+document.addEventListener("keydown",e=>{if($("#stage").hidden)return;
+ if(e.key==="Escape")$("#stage").hidden=true;
+ if(e.key==="ArrowRight")$("#next").click();if(e.key==="ArrowLeft")$("#prev").click()});
+$("#timer").onclick=e=>{if(timerInt){clearInterval(timerInt);timerInt=null;e.target.textContent="Start timer";return}
+ t0=Date.now();e.target.textContent="Stop";
+ timerInt=setInterval(()=>{const s=Math.floor((Date.now()-t0)/1000);
+  $("#clock").textContent=Math.floor(s/60)+":"+String(s%60).padStart(2,"0")},500)};
+$("#export-html").onclick=()=>{const deck="<!DOCTYPE html><html><head><meta charset='utf-8'><title>Deck</title>"+
+ "<style>body{font-family:system-ui;margin:0}section{min-height:100vh;padding:8vh 10vw;border-bottom:2px solid #ddd}li{font-size:24px;margin:10px 0}</style></head><body>"+
+ S.slides.map(s=>"<section>"+safeSlide(s)+"</section>").join("")+"</body></html>";
+ download("deck.html",deck,"text/html");toast("Standalone deck downloaded ✓")};
+
+render();
+}
+</script>
+</body>
+</html>

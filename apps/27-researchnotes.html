@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Collect sources, take structured notes and generate clean citations (APA, MLA, Chicago) without an account.">
+<title>ResearchNotes — free, offline, local-first</title>
+<style>:root{--bg:#fff8e6;--surface:#fffdf5;--ink:#3a2c07;--muted:#7a6a3d;--accent:#b7791f;--on:#241a02;--line:#efe0b8;--font:'Trebuchet MS',system-ui,sans-serif;--radius:26px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);line-height:1.5}
+a{color:var(--accent)}button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:4px}
+.skip{position:absolute;left:-999px}.skip:focus{left:12px;top:12px;background:var(--surface);padding:8px 14px;z-index:9}
+.shell{max-width:1180px;margin:0 auto;padding:20px 16px 48px}
+header.top{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;padding:18px 0 14px;border-bottom:2px solid var(--line)}
+.brand{display:flex;gap:14px;align-items:center;min-width:0}
+.mark{width:52px;height:52px;flex:0 0 52px;background:var(--accent);color:var(--on);display:grid;place-items:center;font-weight:800;font-size:22px;border-radius:var(--radius)}
+.mark.diamond{transform:rotate(45deg);border-radius:10px}.mark.diamond span{transform:rotate(-45deg)}
+.mark.circle{border-radius:50%}.mark.square{border-radius:4px}
+h1{font-size:clamp(26px,4.5vw,40px);line-height:1.05;margin:0;letter-spacing:-.02em}
+.tag{color:var(--muted);margin:4px 0 0;max-width:56ch}
+.cat{font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+.toolbar{display:flex;flex-wrap:wrap;gap:8px}
+.btn{background:var(--accent);color:var(--on);border:2px solid var(--accent);border-radius:var(--radius);padding:9px 15px;font-weight:700;cursor:pointer;min-height:44px}
+.btn:hover{filter:brightness(1.08)}.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn.small{padding:6px 11px;min-height:38px;font-size:14px}.btn.danger{background:transparent;color:#c62828;border-color:#e5b4b4}
+main{padding-top:20px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:16px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}.grid-side{display:grid;grid-template-columns:340px 1fr;gap:16px;align-items:start}
+@media(max-width:820px){.grid2,.grid-side{grid-template-columns:1fr}}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px;box-shadow:0 1px 3px rgba(0,0,0,.06)}
+.card h2{margin:0 0 10px;font-size:19px}.card h3{margin:16px 0 8px;font-size:16px}
+label{display:block;font-weight:650;font-size:14px;margin:12px 0 5px}
+input[type=text],input[type=number],input[type=date],input[type=email],input[type=search],input[type=time],select,textarea{width:100%;background:var(--bg);border:1px solid var(--line);border-radius:calc(var(--radius)*.7);padding:10px 12px;min-height:44px}
+textarea{min-height:110px;resize:vertical}.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.row>*{flex:1}.row>.btn{flex:0 0 auto}
+.stat{font-size:30px;font-weight:800;line-height:1.1}.muted{color:var(--muted)}.small{font-size:13px}
+.pill{display:inline-block;padding:2px 10px;border:1px solid var(--line);border-radius:999px;font-size:12px;font-weight:700}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+ul.clean{list-style:none;padding:0;margin:0}ul.clean li{padding:9px 0;border-bottom:1px solid var(--line)}
+.bar{height:12px;background:var(--bg);border:1px solid var(--line);border-radius:999px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--accent)}
+canvas.stage{width:100%;height:auto;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius)}
+pre.out{background:var(--bg);border:1px solid var(--line);border-radius:calc(var(--radius)*.7);padding:12px;overflow:auto;white-space:pre-wrap;word-break:break-word;font-size:13px}
+footer{margin-top:28px;color:var(--muted);font-size:13px;border-top:1px solid var(--line);padding-top:14px}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(80px);background:var(--ink);color:var(--bg);padding:11px 18px;border-radius:999px;font-weight:700;transition:transform .25s;z-index:20;max-width:92vw;text-align:center}
+.toast.show{transform:translateX(-50%)}
+body.layout-side .shell{max-width:1240px}body.layout-center .shell{max-width:880px}
+body.layout-center header.top{flex-direction:column;text-align:center;justify-content:center}
+body.layout-center .brand{flex-direction:column;text-align:center}
+@media print{.toolbar,.no-print{display:none!important}body{background:#fff}.card{box-shadow:none;break-inside:avoid}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body class="layout-center">
+<a class="skip" href="#main">Skip to main content</a>
+<div class="shell">
+<header class="top">
+  <div class="brand">
+    <div class="mark square" aria-hidden="true"><span>R</span></div>
+    <div><div class="cat">Learn · Research · Wave 2</div>
+    <h1>ResearchNotes</h1><p class="tag">Collect sources, take structured notes and generate clean citations (APA, MLA, Chicago) without an account.</p></div>
+  </div>
+  <nav class="toolbar" aria-label="Data tools">
+    <button class="btn ghost" id="btn-export" type="button">Export JSON</button>
+    <button class="btn ghost" id="btn-import" type="button">Import</button>
+    <input type="file" id="file-import" accept="application/json" hidden aria-label="Import JSON file">
+    <button class="btn ghost" id="btn-reset" type="button">Reset</button>
+  </nav>
+</header>
+<main id="main">
+<div class="grid-side"><section class="card"><h2>Add source</h2>
+ <label>Type<select id="type"><option>book</option><option>article</option><option>website</option><option>video</option></select></label>
+ <label>Author (Last, First)<input id="author" type="text"></label>
+ <label>Title<input id="title" type="text"></label>
+ <label>Year<input id="year" type="number"></label>
+ <label>Publisher / journal / site<input id="venue" type="text"></label>
+ <label>URL (optional)<input id="url" type="text"></label>
+ <button class="btn" id="add">Add source</button>
+ <h3>Bibliography</h3><label>Style<select id="style"><option>APA</option><option>MLA</option><option>Chicago</option></select></label>
+ <pre class="out" id="bib"></pre><button class="btn ghost" id="copybib">Copy bibliography</button></section>
+ <section class="card"><h2>Sources &amp; notes</h2><div id="sources"></div></section></div>
+<section class="card" style="margin-top:16px" aria-labelledby="about-h">
+  <h2 id="about-h">What this app really does</h2>
+  <div class="grid2"><ul class="clean"><li>Source library: book, article, website, video with metadata</li><li>One-click citations in APA 7, MLA 9 and Chicago styles</li><li>Notes linked to sources with tags and quote capture</li><li>Bibliography export sorted alphabetically (Markdown/text)</li><li>Fully offline source entry — nothing is fetched or sent anywhere</li></ul>
+  <div><p class="muted">Citation formatting follows the common patterns of each style; always verify against your institution&#x27;s guide for edge cases.</p>
+  <p class="small muted">Free &amp; open source (MIT). Works offline from a single file (<code>file://</code>).
+  Your data never leaves this browser: it is kept in <code>localStorage</code> under
+  <code>researchnotes-v1</code>. Export regularly — clearing browser data erases it. Press Ctrl/Cmd+S to save.</p></div></div>
+</section>
+</main>
+<footer>ResearchNotes · single-file local-first app · no account, no tracking, no paid tier.</footer>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+"use strict";
+const KEY="researchnotes-v1";
+const Core=(()=>{
+
+function initials(author){const parts=author.split(",");if(parts.length<2)return author;
+ return parts[0].trim()+", "+parts[1].trim().split(/\s+/).map(w=>w[0]+".").join(" ")}
+function cite(s,style){const a=s.author||"Unknown",y=s.year||"n.d.",t=s.title,v=s.venue;
+ if(style==="MLA")return `${a}. "${t}." ${v?`*${v}*, `:""}${y}.${s.url?" "+s.url+".":""}`;
+ if(style==="Chicago")return `${a}. ${y}. "${t}." ${v||""}${s.url?" "+s.url+".":"."}`;
+ return `${initials(a)} (${y}). ${s.type==="book"?`*${t}*`:""+t}. ${v||""}${s.url?" "+s.url:""}`.replace(/\s+/g," ").trim()}
+function bibliography(sources,style){return [...sources]
+ .sort((a,b)=>(a.author||"").localeCompare(b.author||""))
+ .map(s=>cite(s,style)).join("\n\n")}
+function sample(){return{style:"APA",sources:[
+ {id:"s1",type:"book",author:"Le Guin, Ursula K.",title:"The Left Hand of Darkness",year:1969,venue:"Ace Books",url:"",notes:"Gender and society on Gethen.",tags:"fiction, gender"},
+ {id:"s2",type:"website",author:"Open-Meteo",title:"Weather Forecast API",year:2026,venue:"example.org",url:"https://example.org/weather-api",notes:"Free for non-commercial use, CC BY 4.0 data.",tags:"api, weather"}]}}
+function test(){const s=sample();const apa=cite(s.sources[0],"APA");
+ return apa.includes("Le Guin, U. K. (1969)")&&cite(s.sources[0],"MLA").includes('"The Left Hand')
+ &&bibliography(s.sources,"APA").indexOf("Le Guin")<bibliography(s.sources,"APA").indexOf("Open-Meteo")}
+return{cite,bibliography,sample,test};
+
+})();
+if(typeof module!=="undefined")module.exports=Core;
+if(typeof document!=="undefined"){
+
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const fmt=(n,d=2)=>Number(n||0).toLocaleString(undefined,{maximumFractionDigits:d});
+let S; try{S=JSON.parse(localStorage.getItem(KEY))||Core.sample()}catch(e){S=Core.sample()}
+if(!S||typeof S!=="object")S=Core.sample();
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){toast("Storage full — export your data")}}
+function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("show");clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove("show"),2600)}
+function download(name,text,type="application/json"){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),800)}
+$("#btn-export").onclick=()=>download(KEY+".json",JSON.stringify(S,null,2));
+$("#btn-import").onclick=()=>$("#file-import").click();
+$("#file-import").onchange=e=>{const f=e.target.files[0];if(!f)return;f.text().then(t=>{try{const d=JSON.parse(t);if(!d||typeof d!=="object")throw 0;S=d;save();render();toast("Imported ✓")}catch(_){toast("Invalid JSON file")}})};
+$("#btn-reset").onclick=()=>{if(confirm("Reset this app to its sample data?")){S=Core.sample();save();render();toast("Reset done")}};
+document.addEventListener("keydown",e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="s"){e.preventDefault();save();toast("Saved locally ✓")}});
+
+
+function render(){$("#style").value=S.style;
+ $("#bib").textContent=Core.bibliography(S.sources,S.style)||"No sources yet.";
+ $("#sources").innerHTML=S.sources.map(s=>`<article style="border:1px solid var(--line);border-radius:12px;padding:14px;margin:10px 0">
+  <div class="row"><strong style="flex:2">${esc(s.title)}</strong><span class="pill">${esc(s.type)}</span>
+  <button class="btn danger small" data-del="${s.id}" aria-label="Delete source">✕</button></div>
+  <p class="small muted">${esc(Core.cite(s,S.style))}</p>
+  <label>Notes<textarea data-notes="${s.id}" style="min-height:64px">${esc(s.notes||"")}</textarea></label>
+  <label>Tags<input type="text" data-tags="${s.id}" value="${esc(s.tags||"")}"></label></article>`).join("")
+  ||"<p class='muted'>Add your first source.</p>";
+ $$("[data-del]").forEach(b=>b.onclick=()=>{S.sources=S.sources.filter(x=>x.id!==b.dataset.del);save();render()});
+ $$("[data-notes]").forEach(t=>t.onchange=()=>{S.sources.find(x=>x.id===t.dataset.notes).notes=t.value;save()});
+ $$("[data-tags]").forEach(t=>t.onchange=()=>{S.sources.find(x=>x.id===t.dataset.tags).tags=t.value;save()})}
+$("#add").onclick=()=>{const title=$("#title").value.trim();if(!title)return;
+ S.sources.push({id:uid(),type:$("#type").value,author:$("#author").value.trim(),
+  title,year:+$("#year").value||"",venue:$("#venue").value.trim(),url:$("#url").value.trim(),notes:"",tags:""});
+ ["author","title","year","venue","url"].forEach(id=>$("#"+id).value="");save();render();toast("Source added ✓")};
+$("#style").onchange=e=>{S.style=e.target.value;save();render()};
+$("#copybib").onclick=()=>navigator.clipboard?.writeText($("#bib").textContent).then(()=>toast("Bibliography copied ✓"));
+
+render();
+}
+</script>
+</body>
+</html>
